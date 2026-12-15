@@ -3,7 +3,9 @@
   display: grid;
   grid-template-columns: 48px 1fr 48px;
   align-items: center;
-  padding: 12px 20px 0;
+  /* 피그마 최종 UI의 상단바는 모두 화면 위에서 59px (휴대폰 상태바 자리).
+     키가 작은 화면에서는 이 여백부터 줄여요. */
+  padding: min(59px, 6.75dvh) 20px 0;
 }
 
 .top-bar__back,

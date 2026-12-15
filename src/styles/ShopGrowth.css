@@ -39,11 +39,12 @@
   padding: 0 24px;
 }
 
+/* 피그마: 120 × 92.7, 상단바 바로 아래(108px)에서 시작해 레벨 글자(200px)에 붙어 있어요 */
 .growth__hero-shop {
-  width: min(120px, 11dvh);
-  height: auto;
+  height: min(92.73px, 10.6dvh);
+  width: auto;
   aspect-ratio: 44 / 34;
-  margin-bottom: -6px;
+  margin: 1px 0 -6px; /* 아래 -6px: 레벨 줄과의 6px 간격을 없애서 피그마처럼 붙여요 */
 }
 
 .growth__level {
@@ -87,7 +88,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: min(32px, 3.5dvh) 24px 0;
+  padding: min(32px, 3.7dvh) 24px 0; /* 피그마: 탭이 338px에서 시작 */
 }
 
 .growth__tabs {
