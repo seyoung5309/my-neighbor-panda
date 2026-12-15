@@ -14,6 +14,9 @@ import TabLayout from "./layouts/TabLayout.jsx";
 import MyShopPage from "./pages/shop/MyShopPage.jsx";
 import ShopDisplayPage from "./pages/shop/ShopDisplayPage.jsx";
 import ShopGrowthPage from "./pages/shop/ShopGrowthPage.jsx";
+import StoragePage from "./pages/storage/StoragePage.jsx";
+import StorageNewPage from "./pages/storage/StorageNewPage.jsx";
+import StorageEditPage from "./pages/storage/StorageEditPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -44,16 +47,17 @@ function App() {
             {/* 하단 탭 화면: TabLayout이 아래에 탭바를 붙여요 */}
             <Route element={<TabLayout />}>
               <Route path={PATHS.home} element={<MyShopPage />} />
-              <Route path={PATHS.storage} element={<PlaceholderPage title="보관함" tab />} />
+              <Route path={PATHS.storage} element={<StoragePage />} />
               <Route path={PATHS.village} element={<PlaceholderPage title="마을" tab />} />
               <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" tab />} />
               <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" tab />} />
             </Route>
 
-            {/* 메인에서 이동하는 화면 (아직 자리만) */}
+            {/* 탭 화면에서 이동하는 화면 (탭바 없음) */}
             <Route path={PATHS.shop.display} element={<ShopDisplayPage />} />
             <Route path={PATHS.shop.growth} element={<ShopGrowthPage />} />
-            <Route path={PATHS.storageNew} element={<PlaceholderPage title="식자재 등록" />} />
+            <Route path={PATHS.storageNew} element={<StorageNewPage />} />
+            <Route path={PATHS.storageEdit} element={<StorageEditPage />} />
             <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />
             <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
           </Route>

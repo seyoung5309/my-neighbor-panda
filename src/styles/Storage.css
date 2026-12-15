@@ -1,0 +1,870 @@
+/* 보관함 P-01~07 (피그마 "3 · 보관함", 402×874 기준) */
+
+/* 한글이 단어 중간에서 줄바꿈되지 않게 */
+.photo-step__tip,
+.pantry-sheet__notice,
+.delete-popup__desc,
+.delete-popup__notice,
+.register-done__desc {
+  word-break: keep-all;
+}
+
+/* ---------- P-01 보관함 탭 ---------- */
+.storage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: min(60px, 6.9dvh);
+}
+
+.storage__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 24px;
+}
+
+.storage__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.storage__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.storage__add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+  color: var(--color-ivory);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.storage__summary {
+  min-height: 21px;
+  color: var(--color-gray-300);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+/* 분류 칩: 넘치면 옆으로 밀어서 봐요 */
+.storage__filters {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  margin-top: min(32px, 3.6dvh);
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.storage__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 2px solid var(--color-ivory);
+  border-radius: var(--radius-pill);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.filter-chip--active {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  font-weight: 700;
+}
+
+/* 카드 목록만 스크롤돼요 */
+.storage__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: min(20px, 2.3dvh);
+  padding: 0 24px 24px;
+}
+
+.storage__message {
+  padding: 40px 0;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.storage__retry {
+  margin-top: 12px;
+  padding: 6px 16px;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--radius-pill);
+  color: var(--color-gray-600);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 3칸 그리드 (피그마: 110px 카드 3개를 350px 안에 양끝 정렬, 줄 간격 14px) */
+.pantry-grid {
+  max-width: 350px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 110px));
+  justify-content: space-between;
+  row-gap: 14px;
+  list-style: none;
+}
+
+.pantry-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pantry-card__box {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  border: 3px solid var(--color-ivory);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+}
+
+.pantry-card__food {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+}
+
+.pantry-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 왼쪽 위 배지: 임박·지남(코랄) / 그 외(글자만) */
+.pantry-card__badge {
+  position: absolute;
+  top: 1px; /* 피그마 4px - 테두리 3px */
+  left: 1px;
+  padding: 2px 4px;
+  border-radius: var(--radius-pill);
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pantry-card__badge--urgent {
+  padding: 2px 6px;
+  background: var(--color-red);
+  color: var(--color-ivory);
+}
+
+.pantry-card__count {
+  position: absolute;
+  right: 5px; /* 피그마 8px - 테두리 3px */
+  bottom: 1px;
+  color: #000;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.pantry-card__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 공통 버튼 · 배지 ---------- */
+.pantry-button {
+  flex: 1;
+  width: 100%;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: transform 0.1s;
+}
+
+.pantry-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pantry-button:disabled {
+  cursor: default;
+}
+
+.pantry-button--main {
+  flex: none;
+  background: var(--color-main);
+  color: var(--color-white);
+  box-shadow: 0 4px 0 var(--color-main-dark);
+}
+
+.pantry-button--main:disabled {
+  background: var(--color-gray-200);
+  box-shadow: none;
+}
+
+.pantry-button--outline {
+  border: 3px solid var(--color-main);
+  background: var(--color-white);
+  color: var(--color-main);
+  box-shadow: 0 2px 0 var(--color-main-dark);
+}
+
+.pantry-button--ghost {
+  border: 3px solid var(--color-gray-100);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+}
+
+.pantry-button--gray {
+  border: 3px solid var(--color-gray-200);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+}
+
+.pantry-button--danger {
+  background: var(--color-red);
+  color: var(--color-ivory);
+}
+
+.pantry-button--danger:disabled {
+  opacity: 0.6;
+}
+
+.pantry-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pantry-badge--lime {
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+.pantry-badge--coral {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.pantry-badge--light {
+  background: #f0f2ed;
+  color: #6a6d62;
+}
+
+/* ---------- P-05 식자재 상세 시트 (틀은 ShelfItemSheet.css) ---------- */
+.pantry-sheet__header {
+  align-items: center;
+}
+
+.pantry-sheet__heading {
+  gap: 4px;
+}
+
+.pantry-sheet__photo {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: var(--radius-input);
+  object-fit: cover;
+}
+
+.pantry-sheet__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.pantry-sheet__badge {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+}
+
+.pantry-sheet__info {
+  margin-top: 6px; /* 피그마: 머리와 정보 사이 20px */
+}
+
+.pantry-sheet__urgent {
+  color: var(--color-red) !important;
+}
+
+.pantry-sheet__bottom {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px; /* 피그마: 정보와 아래 묶음 사이 24px */
+}
+
+.pantry-sheet__notice {
+  padding: min(12px, 1.4dvh) 14px;
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pantry-sheet__error {
+  padding-bottom: 8px;
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-align: center;
+}
+
+.pantry-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pantry-sheet__row,
+.pantry-popup__row {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- P-04 등록 완료 · P-07 삭제 확인 팝업 ---------- */
+.pantry-popup {
+  width: 100%;
+  max-width: 354px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--color-white);
+}
+
+.pantry-popup--done {
+  gap: 24px;
+}
+
+.pantry-popup__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pantry-popup__buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* P-04 */
+.register-done__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.register-done__visual {
+  width: min(130px, 15dvh);
+  height: min(130px, 15dvh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-done__visual img {
+  width: 46%;
+  height: 46%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.register-done__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.register-done__desc {
+  margin-top: 16px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* P-07 */
+.delete-popup__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.delete-popup__visual {
+  position: relative;
+  width: 84px;
+  height: 84px;
+}
+
+.delete-popup__circle {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-red-light);
+}
+
+.delete-popup__food {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.delete-popup__x {
+  position: absolute;
+  top: 56px;
+  left: 56px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+}
+
+.delete-popup__desc {
+  margin-top: 4px;
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.delete-popup__notice {
+  padding: 12px;
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- P-02 · P-03 · P-06 화면 틀 ---------- */
+.pantry-page {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pantry-page__status {
+  flex: 1;
+}
+
+/* P-02 사진 */
+.photo-step {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: min(32px, 3.6dvh) 24px 0;
+}
+
+.photo-step__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+/* 사진 자리: 화면이 작으면 이 칸이 줄어들어요 (최대 300px) */
+.photo-step__frame {
+  flex: 0 1 300px;
+  min-height: 110px;
+  margin-top: min(24px, 2.7dvh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 2px dashed #d3d6ca;
+  border-radius: 24px;
+  background: var(--color-white);
+}
+
+.photo-step__frame--filled {
+  border-style: solid;
+  border-color: var(--color-gray-100);
+}
+
+.photo-step__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-step__camera {
+  width: 40px;
+  height: 36px;
+}
+
+.photo-step__placeholder {
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.photo-step__buttons {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  margin-top: min(24px, 2.7dvh);
+}
+
+.photo-step__tip {
+  flex-shrink: 0;
+  margin-top: min(20px, 2.3dvh);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f1fad3;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+/* P-03 · P-06 입력 폼: 입력칸만 스크롤되고 아래 버튼은 항상 보여요 */
+.pantry-form {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pantry-form__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 24px 16px;
+}
+
+.pantry-form__name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pantry-form__name-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pantry-form__thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-input);
+  background: var(--color-ivory);
+}
+
+.pantry-form__thumb-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.pantry-form__thumb-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pantry-form__name-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pantry-form__name-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.pantry-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.16px;
+  transition: border-color 0.15s;
+}
+
+.pantry-input:focus {
+  border-color: var(--color-main);
+  outline: none;
+}
+
+.pantry-input::placeholder {
+  color: var(--color-gray-400);
+}
+
+.pantry-form__variants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.pantry-form__variants-label {
+  margin-right: 2px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+}
+
+.pantry-form__group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pantry-form__label {
+  display: block;
+  padding: 0;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+/* fieldset 안 legend는 flex gap이 안 먹어서 아래 여백을 따로 줘요 */
+fieldset.pantry-form__group > legend {
+  margin-bottom: 8px;
+}
+
+.pantry-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pantry-chip {
+  padding: 6px 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.pantry-chip--active {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-gray-100);
+  font-weight: 700;
+}
+
+.pantry-form__hint {
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+}
+
+.pantry-stepper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pantry-stepper__button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-gray-400);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pantry-stepper__button:disabled {
+  color: var(--color-gray-200);
+  cursor: default;
+}
+
+.pantry-stepper__value {
+  min-width: 16px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  text-align: center;
+}
+
+.pantry-form__dates {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pantry-form__expiry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.pantry-form__error {
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  text-align: center;
+}
+
+.pantry-form__footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 24px min(40px, 4.6dvh);
+}
+
+.pantry-form__footer .step-progress {
+  padding-left: 4px;
+}
