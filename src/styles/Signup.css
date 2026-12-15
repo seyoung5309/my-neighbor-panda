@@ -173,7 +173,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 26px 16px;
+  padding: min(20px, 2dvh) 26px min(16px, 1.5dvh);
 }
 
 .signup-character__title {
@@ -222,14 +222,16 @@
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px 24px 40px 26px;
+  /* 키가 작은 화면에서는 색 고르기 칸의 여백과 동그라미를 줄여서 판다를 크게 보여줘요 */
+  gap: min(16px, 1.8dvh);
+  padding: min(24px, 2.8dvh) 24px min(40px, 4.6dvh) 26px;
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--color-white);
 }
 
 .signup-character__start {
-  margin-top: clamp(16px, 6dvh, 56px);
+  /* 874px 높이에서 약 52px, 667px에서 약 28px */
+  margin-top: clamp(12px, 12dvh - 52px, 56px);
 }
 
 .color-picker {
@@ -240,7 +242,7 @@
 }
 
 .color-picker__label {
-  padding: 0 2px 8px;
+  padding: 0 2px min(8px, 0.9dvh);
   color: var(--color-black);
   font-family: var(--font-title);
   font-size: 18px;
@@ -250,12 +252,16 @@
 }
 
 .color-picker__list {
+  /* 동그라미 크기: 작은 화면에서는 높이에 맞춰 줄어요 (874px 높이 64px, 667px 39px, 최소 38px) */
+  --swatch: min(16vw, clamp(38px, 12dvh - 41px, 64px));
   display: flex;
-  justify-content: space-between;
+  /* 큰 화면은 지금처럼 줄을 꽉 채우고, 동그라미가 작아지면 간격도 같이 좁혀서 가운데에 모아요 */
+  justify-content: center;
+  gap: min((100% - 5 * var(--swatch)) / 4, var(--swatch) * 0.3);
 }
 
 .color-picker__swatch {
-  width: min(64px, 16vw);
+  width: var(--swatch);
   aspect-ratio: 1;
   border-radius: var(--radius-pill);
   transition: box-shadow 0.15s;
