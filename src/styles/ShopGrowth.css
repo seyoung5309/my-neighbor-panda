@@ -1,0 +1,237 @@
+/* S-07 상점 성장 정보 */
+.growth {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.growth__status {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.growth__retry {
+  height: 40px;
+  padding: 0 20px;
+  border: 2px solid var(--color-main);
+  border-radius: var(--radius-pill);
+  color: var(--color-main-dark);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 위: 단계 그림 + 레벨 + 게이지 */
+.growth__hero {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 24px;
+}
+
+.growth__hero-shop {
+  width: min(120px, 11dvh);
+  height: auto;
+  aspect-ratio: 44 / 34;
+  margin-bottom: -6px;
+}
+
+.growth__level {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.32px;
+  line-height: 1.5;
+}
+
+.growth__gauge {
+  position: relative;
+  width: 250px;
+  max-width: 100%;
+  height: 23px;
+  border-radius: var(--radius-pill);
+  background: #898e7a;
+  overflow: hidden;
+}
+
+.growth__gauge-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+}
+
+.growth__point {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+/* 아래: 탭 + 목록 (목록만 스크롤) */
+.growth__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: min(32px, 3.5dvh) 24px 0;
+}
+
+.growth__tabs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+}
+
+.growth-chip {
+  padding: 6px 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.growth-chip--selected {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  font-weight: 700;
+}
+
+.growth__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 24px;
+  scrollbar-width: none;
+}
+
+.growth__list::-webkit-scrollbar {
+  display: none;
+}
+
+.growth__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.growth-row {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 10px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: 14px;
+  background: var(--color-white);
+}
+
+.growth-row--current {
+  border-color: var(--color-main);
+}
+
+.growth-row__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.growth-row__shop {
+  width: 44px;
+  height: 34px;
+}
+
+.growth-row__lock {
+  width: 26px;
+  height: 26px;
+}
+
+.growth-row__name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-gray-600);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.growth-row--current .growth-row__name {
+  color: var(--color-main);
+}
+
+.growth-row--next .growth-row__name,
+.growth-row--done .growth-row__name,
+.growth-row__name--history {
+  color: var(--color-black);
+}
+
+.growth-row__name--history {
+  padding-left: 4px;
+}
+
+.growth-row__meta {
+  flex-shrink: 0;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.growth-row__badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+}
+
+.growth-row__badge--next {
+  background: #ffee2e;
+  color: var(--color-black);
+}
+
+.growth-row__plus {
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: right;
+  color: var(--color-main-dark);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.growth__empty {
+  padding: 24px 0;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: center;
+}

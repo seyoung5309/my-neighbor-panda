@@ -1,0 +1,96 @@
+/* S-08 레벨업 팝업 (.popup-dim은 PricePopup.css에 있어요) */
+.levelup-popup {
+  width: 100%;
+  max-width: 354px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--color-white);
+  animation: levelup-pop 0.25s ease-out;
+}
+
+@keyframes levelup-pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+.levelup-popup__headline {
+  color: var(--color-red);
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.36px;
+  line-height: 1.5;
+}
+
+.levelup-popup__visual {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.levelup-popup__panda {
+  width: 82px;
+  height: 96px;
+  display: flex;
+  justify-content: center;
+}
+
+.levelup-popup__panda svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.levelup-popup__shop {
+  width: 110px;
+  height: 85px;
+}
+
+.levelup-popup__title {
+  margin-top: 6px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+.levelup-popup__desc {
+  margin-top: 12px;
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.levelup-popup__confirm {
+  width: 100%;
+  height: 55px;
+  margin-top: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+  box-shadow: 0 4px 0 var(--color-main-dark);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.levelup-popup__link {
+  margin-top: 12px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}

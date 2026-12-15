@@ -13,6 +13,7 @@ import SignupWelcomePage from "./pages/signup/SignupWelcomePage.jsx";
 import TabLayout from "./layouts/TabLayout.jsx";
 import MyShopPage from "./pages/shop/MyShopPage.jsx";
 import ShopDisplayPage from "./pages/shop/ShopDisplayPage.jsx";
+import ShopGrowthPage from "./pages/shop/ShopGrowthPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -51,7 +52,7 @@ function App() {
 
             {/* 메인에서 이동하는 화면 (아직 자리만) */}
             <Route path={PATHS.shop.display} element={<ShopDisplayPage />} />
-            <Route path={PATHS.shop.growth} element={<PlaceholderPage title="상점 성장 정보" />} />
+            <Route path={PATHS.shop.growth} element={<ShopGrowthPage />} />
             <Route path={PATHS.storageNew} element={<PlaceholderPage title="식자재 등록" />} />
             <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />
             <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />

@@ -12,6 +12,7 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
  *   coins: number,                      // 보유 코인 (120 → "120M")
  *   cheekColor: string, apronColor: string, // 내 판다 색 (pandaColors.js key)
  *   unreadPicks: UnreadPick[],          // 아직 확인 안 한 PICK (말풍선은 이 중 하나만 골라 보여줘요)
+ *   levelUp: { level: number } | null,  // 아직 안 본 레벨업 (S-08 팝업)
  *   shelfSize: number,                  // 매대 칸 수
  *   shelf: Array<{ id: string, food: string, share?: boolean, price?: number }>
  * }>}
@@ -26,6 +27,8 @@ export async function getMyShop() {
     cheekColor: "yellow",
     apronColor: "green",
     unreadPicks: collectUnreadPicks(),
+    // 레벨업 팝업 미리보기: 주소 끝에 ?levelup 을 붙이면 떠요 (예: /home?levelup)
+    levelUp: new URLSearchParams(window.location.search).has("levelup") ? { level: 2 } : null,
     shelfSize: 4,
     shelf: [
       { id: "item-1", food: "lettuce", share: true },
@@ -163,4 +166,32 @@ export async function rejectPick(pickId) {
   console.log("[mock] PICK 거절", { pickId });
   Object.values(SHELF_DETAILS).forEach((d) => (d.picks = d.picks.filter((p) => p.id !== pickId)));
   return { pickId };
+}
+
+/**
+ * S-07 상점 성장 정보
+ * @returns {Promise<{
+ *   point: number,   // 누적 포인트 (단계는 constants/shopLevels.js로 계산해요)
+ *   history: Array<{ id: string, label: string, point: number, date: string }>  // 포인트 기록 (최근 순)
+ * }>}
+ */
+export async function getShopGrowth() {
+  await wait();
+  return {
+    point: 36,
+    history: [
+      { id: "h-1", label: "사과 나눔 완료", point: 10, date: "12월 14일" },
+      { id: "h-2", label: "당근 거래 완료", point: 8, date: "12월 12일" },
+      { id: "h-3", label: "첫 진열", point: 5, date: "12월 10일" },
+      { id: "h-4", label: "상추 나눔 완료", point: 10, date: "12월 9일" },
+      { id: "h-5", label: "마을 입주", point: 3, date: "12월 8일" },
+    ],
+  };
+}
+
+/** S-08 레벨업 팝업을 봤다고 알려요 (다시 뜨지 않게) */
+export async function confirmLevelUp(level) {
+  await wait(150);
+  console.log("[mock] 레벨업 확인", { level });
+  return { level };
 }

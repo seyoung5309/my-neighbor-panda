@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import PandaAvatar from "../../components/signup/PandaAvatar";
 import PandaCharacter from "../../components/signup/PandaCharacter";
 import { Button } from "../../components/common";
-import { getMyShop, getUnreadPicks } from "../../services/mock/shopApi";
+import { getMyShop, getUnreadPicks, confirmLevelUp } from "../../services/mock/shopApi";
 import { choosePickBubble } from "../../utils/pickBubble";
 import { findFood } from "../../constants/foods";
 import { PATHS } from "../../routes/paths";
@@ -15,6 +15,7 @@ import bookIcon from "../../assets/icons/book.svg";
 import cameraIcon from "../../assets/icons/camera.svg";
 import plusIcon from "../../assets/icons/plus.svg";
 import ShelfItemSheet from "./ShelfItemSheet";
+import LevelUpPopup from "./LevelUpPopup";
 import "../../styles/MyShopPage.css";
 
 // 매대 칸이 이보다 많으면 한 줄에 다 안 들어가서 옆으로 넘기게 바꿔요
@@ -74,6 +75,13 @@ function MyShopPage() {
     getUnreadPicks()
       .then((unreadPicks) => setShop((prev) => ({ ...prev, unreadPicks })))
       .catch(() => {}); // 실패하면 지금 말풍선을 그대로 둬요
+  };
+
+  // S-08: 확인하면 서버에 "봤어요"를 알리고 팝업을 내려요
+  const closeLevelUp = () => {
+    // TODO(API 연결): confirmLevelUp을 실제 백엔드 호출로 바꿔요
+    confirmLevelUp(shop.levelUp.level).catch(() => {});
+    setShop((prev) => ({ ...prev, levelUp: null }));
   };
 
   const closeSheet = () => {
@@ -205,6 +213,15 @@ function MyShopPage() {
           ))}
         </ul>
       </section>
+
+      {shop.levelUp && !openItem && (
+        <LevelUpPopup
+          level={shop.levelUp.level}
+          cheekColor={shop.cheekColor}
+          apronColor={shop.apronColor}
+          onClose={closeLevelUp}
+        />
+      )}
 
       {openItem && (
         <ShelfItemSheet
