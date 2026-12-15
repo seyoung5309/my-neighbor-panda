@@ -1,38 +1,54 @@
 /*
- * 위치 값은 피그마 402 x 874 프레임 기준이에요.
- * 세로 위치는 화면 높이에 맞춰 %로 바꿔서, 휴대폰 크기가 달라도 비율이 유지돼요.
+ * 피그마(402 x 874) 배치를 위에서 아래로 쌓는 방식으로 옮겼어요.
+ * 로고 → 판다 → 시작하기 버튼 순서로 놓고, 화면 높이가 낮은 휴대폰에서는
+ * 여백과 판다 크기가 같이 줄어들어서 서로 겹치지 않아요.
+ * dvh = 화면 높이의 1%. clamp(최소, 기본, 최대)
  */
 .splash {
   position: relative;
-  flex: 1;
-  min-height: 100dvh;
+  flex: none;
+  height: 100dvh; /* 화면 높이에 딱 맞춰야 판다가 줄어들 수 있어요 */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(40px, 18.6dvh, 163px) 24px clamp(32px, 16.7dvh, 146px);
   overflow: hidden;
-  background: url("../assets/splashBackground.png") center top / cover no-repeat;
+  background: url("../assets/splashBackground.png") center bottom / cover no-repeat;
 }
 
 .splash__logo {
-  position: absolute;
-  top: 18.65%; /* 163px / 874px */
-  left: 50%;
-  transform: translateX(-50%);
+  flex-shrink: 0;
 }
 
+/* 낮은 화면에서는 로고도 조금 작게 */
+.splash .brand-logo--large {
+  width: min(230px, 26dvh);
+}
+
+.splash .brand-logo--large.brand-logo--text {
+  width: auto; /* 글자 로고는 글자 크기만큼만 */
+  font-size: min(84px, 9.6dvh);
+}
+
+/* 남는 높이만큼만 차지하고, 최대 피그마 크기(305 x 389)까지 커져요 */
 .splash__panda {
-  position: absolute;
-  top: 39.8%; /* 348px / 874px */
-  left: calc(50% + 8px);
+  flex: 0 1 389px;
+  min-height: 0;
   width: 305px;
-  transform: translateX(-50%);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  margin-left: 16px; /* 피그마에서 판다가 가운데보다 살짝 오른쪽 */
 }
 
 /* 피그마 "시작하기" 버튼: 아이보리 바탕 + 진한 연두 테두리와 그림자 */
 .splash__start {
-  position: absolute;
-  top: 75.4%; /* 659px / 874px */
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 48px);
+  position: relative; /* 판다 위로 올라오게 */
+  flex-shrink: 0;
+  width: 100%;
   max-width: 354px;
+  margin-top: max(-77px, -8.8dvh); /* 판다 아랫부분을 버튼이 살짝 덮어요 */
   padding: 8px 20px;
   border: 6px solid var(--color-main-dark);
   border-radius: var(--radius-pill);
@@ -49,6 +65,6 @@
 
 /* 누르면 그림자만큼 내려가서 눌리는 느낌 */
 .splash__start:active {
-  transform: translateX(-50%) translateY(4px);
+  transform: translateY(4px);
   box-shadow: 0 0 0 var(--color-main-dark);
 }
