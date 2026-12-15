@@ -4,7 +4,8 @@ import SignupStepLayout from "../../components/signup/SignupStepLayout";
 import PandaAvatar from "../../components/signup/PandaAvatar";
 import { TextField } from "../../components/common";
 import { useSignup } from "../../context/signupContext";
-import { findVillage, searchAddress } from "../../services/mock/signupApi";
+import { searchAddress } from "../../services/addressApi";
+import { findVillage } from "../../services/mock/signupApi";
 import { PATHS } from "../../routes/paths";
 import "../../styles/Signup.css";
 
@@ -14,18 +15,37 @@ function SignupLocationPage() {
   const { form, updateForm } = useSignup();
   const [keyword, setKeyword] = useState(form.address?.dong ?? "");
   const [results, setResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState("");
   const [selected, setSelected] = useState(form.address);
   const [village, setVillage] = useState(form.village);
 
   // 검색어가 바뀌고 0.3초 동안 더 입력이 없으면 검색해요 (글자마다 요청하지 않게)
+  // 새 검색이 시작되면 이전 요청은 끊어서, 늦게 온 옛날 결과가 덮어쓰지 않게 해요
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     const timer = setTimeout(async () => {
-      const list = await searchAddress(keyword);
-      if (!cancelled) setResults(list);
+      if (!keyword.trim()) {
+        setResults([]);
+        setSearchError("");
+        setSearching(false);
+        return;
+      }
+      setSearching(true);
+      try {
+        const list = await searchAddress(keyword, controller.signal);
+        setResults(list);
+        setSearchError("");
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        setResults([]);
+        setSearchError(error.message || "주소를 찾지 못했어요. 잠시 후 다시 시도해 주세요");
+      } finally {
+        if (!controller.signal.aborted) setSearching(false);
+      }
     }, 300);
     return () => {
-      cancelled = true;
+      controller.abort();
       clearTimeout(timer);
     };
   }, [keyword]);
@@ -84,7 +104,17 @@ function SignupLocationPage() {
           </ul>
         )}
 
-        {keyword.trim() && results.length === 0 && (
+        {searching && results.length === 0 && (
+          <p className="signup-location__empty text-caption">주소를 찾고 있어요…</p>
+        )}
+
+        {searchError && (
+          <p className="signup-location__empty signup-location__empty--error text-caption" role="alert">
+            {searchError}
+          </p>
+        )}
+
+        {keyword.trim() && !searching && !searchError && results.length === 0 && (
           <p className="signup-location__empty text-caption">검색 결과가 없어요</p>
         )}
       </div>

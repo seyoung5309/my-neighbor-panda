@@ -43,6 +43,10 @@
   color: var(--color-gray-400);
 }
 
+.signup-location__empty--error {
+  color: var(--color-red);
+}
+
 .address-list {
   list-style: none;
   display: flex;
