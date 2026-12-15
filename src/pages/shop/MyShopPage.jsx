@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import PandaAvatar from "../../components/signup/PandaAvatar";
+import MyPandaAvatar from "../../components/MyPandaAvatar";
 import PandaCharacter from "../../components/signup/PandaCharacter";
 import { Button } from "../../components/common";
 import { getMyShop, getUnreadPicks, confirmLevelUp } from "../../services/mock/shopApi";
@@ -121,7 +121,7 @@ function MyShopPage() {
     <div className="home" style={{ "--village-bg": `url(${villageBackground})` }}>
       <section className="home__hero">
         <header className="home__header">
-          <PandaAvatar size={56} color="#FFEE2E" className="home__avatar" />
+          <MyPandaAvatar size={56} className="home__avatar" />
           <div className="home__shop">
             <h1 className="home__shop-name">{shop.shopName}</h1>
             <Link to={PATHS.shop.growth} className="home__exp" aria-label="상점 성장 정보 보기">

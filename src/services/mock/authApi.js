@@ -9,7 +9,7 @@ const wait = (ms = 500) => new Promise((resolve) => setTimeout(resolve, ms));
 const WRONG_PASSWORD_FOR_TEST = "wrong1234";
 
 /**
- * 이메일 로그인 → { token, user: { id, email, nickname } }
+ * 이메일 로그인 → { token, user: { id, email, nickname, cheekColor, apronColor } }
  * @throws {Error} 이메일이나 비밀번호가 틀리면
  */
 export async function login({ email, password }) {
@@ -17,5 +17,9 @@ export async function login({ email, password }) {
   if (password === WRONG_PASSWORD_FOR_TEST) {
     throw new Error("이메일 또는 비밀번호가 맞지 않아요.");
   }
-  return { token: "mock-token", user: { id: "mock-user-1", email, nickname: "이웃" } };
+  // 가짜 로그인은 저장된 색이 없어서 기본색을 줘요. 실제 서버는 회원가입 때 고른 색을 돌려줘야 해요.
+  return {
+    token: "mock-token",
+    user: { id: "mock-user-1", email, nickname: "이웃", cheekColor: "yellow", apronColor: "green" },
+  };
 }

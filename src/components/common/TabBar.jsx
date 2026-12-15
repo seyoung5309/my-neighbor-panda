@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import PandaAvatar from "../signup/PandaAvatar";
+import MyPandaAvatar from "../MyPandaAvatar";
 import { PATHS } from "../../routes/paths";
 import shopIcon from "../../assets/icons/shop.svg";
 import villageIcon from "../../assets/icons/village.svg";
@@ -12,7 +12,7 @@ const TABS = [
   { to: PATHS.village, label: "마을", icon: villageIcon },
   { to: PATHS.chat, label: "채팅", icon: chatIcon },
   { to: PATHS.storage, label: "보관함", icon: fridgeIcon },
-  { to: PATHS.mypage, label: "마이" }, // 아이콘 대신 내 판다 얼굴
+  { to: PATHS.mypage, label: "마이" }, // 아이콘 대신 내 판다 얼굴 (회원가입 때 고른 볼 색)
 ];
 
 /**
@@ -33,7 +33,7 @@ function TabBar() {
             {tab.icon ? (
               <img src={tab.icon} alt="" />
             ) : (
-              <PandaAvatar size={42} color="#FFEE2E" className="tab-bar__avatar" />
+              <MyPandaAvatar size={42} className="tab-bar__avatar" />
             )}
           </span>
           <span className="tab-bar__label">{tab.label}</span>

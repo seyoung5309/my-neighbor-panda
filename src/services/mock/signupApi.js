@@ -57,6 +57,12 @@ export async function signUp(form) {
   console.log("[mock] 회원가입 요청", { ...form, password: "********" });
   return {
     token: "mock-token",
-    user: { id: "mock-user-1", email: form.email, nickname: form.nickname },
+    user: {
+      id: "mock-user-1",
+      email: form.email,
+      nickname: form.nickname,
+      cheekColor: form.cheekColor, // 회원가입 때 고른 판다 색. 탭바·내 상점 판다가 이 색을 써요
+      apronColor: form.apronColor,
+    },
   };
 }

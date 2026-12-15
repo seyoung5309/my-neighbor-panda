@@ -2,6 +2,9 @@
 // TODO(API 연결): 백엔드 API가 나오면 이 함수 안만 fetch 호출로 바꿔요.
 // 화면은 아래 반환 모양만 알고 있어요.
 
+import { loadSession } from "../authStorage";
+import { DEFAULT_APRON, DEFAULT_CHEEK } from "../../constants/pandaColors";
+
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // 레벨업 팝업 미리보기: 주소 끝에 ?levelup 을 붙이면 바구니(Lv.2)가 된 직후 상태가 돼요 (예: /home?levelup)
@@ -26,11 +29,13 @@ let levelUpSeen = false; // 레벨업 팝업에서 확인을 눌렀는지 (서�
 export async function getMyShop() {
   await wait();
   return {
-    shopName: "서현이네 상점",
+    // 가짜 API는 닉네임으로 상점 이름을 만들어요 (실제 서버가 주는 이름을 그대로 보여줘요)
+    shopName: `${loadSession()?.user?.nickname ?? "서현이"}네 상점`,
     point: MY_POINT,
     coins: 120,
-    cheekColor: "yellow",
-    apronColor: "green",
+    // 내 판다 색: 실제 서버는 회원가입 때 저장한 색을 줘요. 가짜 API는 로그인 정보에서 꺼내요
+    cheekColor: loadSession()?.user?.cheekColor ?? DEFAULT_CHEEK,
+    apronColor: loadSession()?.user?.apronColor ?? DEFAULT_APRON,
     unreadPicks: collectUnreadPicks(),
     levelUp: PREVIEW_LEVEL_UP && !levelUpSeen ? { level: 2 } : null,
     shelfSize: 4,
