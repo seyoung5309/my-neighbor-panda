@@ -87,7 +87,11 @@ function GrowthContent({ growth, tab, onTabChange }) {
           aria-valuemax={100}
           aria-label="다음 단계까지"
         >
-          <span className="growth__gauge-fill" style={{ width: `${percent}%` }} />
+          {/* 조금만 차도 둥근 끝이 보이게 최소 23px */}
+          <span
+            className="growth__gauge-fill"
+            style={{ width: percent > 0 ? `max(23px, ${percent}%)` : 0 }}
+          />
         </div>
         <p className="growth__point">
           {next

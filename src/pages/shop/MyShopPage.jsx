@@ -5,6 +5,7 @@ import PandaCharacter from "../../components/signup/PandaCharacter";
 import { Button } from "../../components/common";
 import { getMyShop, getUnreadPicks, confirmLevelUp } from "../../services/mock/shopApi";
 import { choosePickBubble } from "../../utils/pickBubble";
+import { levelProgress } from "../../constants/shopLevels";
 import { findFood } from "../../constants/foods";
 import { PATHS } from "../../routes/paths";
 import villageBackground from "../../assets/villageBackground.png";
@@ -110,7 +111,8 @@ function MyShopPage() {
 
   // 확인 안 한 PICK 중 하나만 골라 말풍선에 띄워요 (기준은 utils/pickBubble.js)
   const pickBubble = choosePickBubble(shop.unreadPicks);
-  const expPercent = Math.min(100, (shop.exp / shop.expMax) * 100);
+  // 경험치 바: 지금 단계에서 다음 단계까지 (S-07과 같은 계산)
+  const { next, percent: expPercent } = levelProgress(shop.point);
   // 매대 칸 수만큼 채우고, 남는 칸은 "빈 칸"으로 보여줘요
   const emptyCount = Math.max(0, shop.shelfSize - shop.shelf.length);
   const totalSlots = shop.shelf.length + emptyCount;
@@ -124,10 +126,14 @@ function MyShopPage() {
             <h1 className="home__shop-name">{shop.shopName}</h1>
             <Link to={PATHS.shop.growth} className="home__exp" aria-label="상점 성장 정보 보기">
               <span className="home__exp-bar">
-                <span className="home__exp-fill" style={{ width: `${expPercent}%` }} />
+                {/* 조금만 차도 둥근 끝이 보이게 최소 19px */}
+                <span
+                  className="home__exp-fill"
+                  style={{ width: expPercent > 0 ? `max(19px, ${expPercent}%)` : 0 }}
+                />
               </span>
               <span className="home__exp-text">
-                {shop.exp}/{shop.expMax}
+                {next ? `${shop.point}/${next.minPoint}` : shop.point}
               </span>
             </Link>
           </div>

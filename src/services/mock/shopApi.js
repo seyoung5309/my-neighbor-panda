@@ -4,11 +4,17 @@
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// 레벨업 팝업 미리보기: 주소 끝에 ?levelup 을 붙이면 바구니(Lv.2)가 된 직후 상태가 돼요 (예: /home?levelup)
+const PREVIEW_LEVEL_UP = new URLSearchParams(window.location.search).has("levelup");
+// 누적 포인트. 내 상점 경험치 바와 S-07 성장 정보가 같은 값을 써요
+const MY_POINT = PREVIEW_LEVEL_UP ? 62 : 36;
+let levelUpSeen = false; // 레벨업 팝업에서 확인을 눌렀는지 (서버가 기억하는 값 흉내)
+
 /**
  * 내 상점 정보
  * @returns {Promise<{
  *   shopName: string,
- *   exp: number, expMax: number,        // 상점 성장 경험치 (36/60)
+ *   point: number,                      // 누적 포인트 (레벨·경험치 바는 constants/shopLevels.js로 계산해요)
  *   coins: number,                      // 보유 코인 (120 → "120M")
  *   cheekColor: string, apronColor: string, // 내 판다 색 (pandaColors.js key)
  *   unreadPicks: UnreadPick[],          // 아직 확인 안 한 PICK (말풍선은 이 중 하나만 골라 보여줘요)
@@ -21,14 +27,12 @@ export async function getMyShop() {
   await wait();
   return {
     shopName: "서현이네 상점",
-    exp: 36,
-    expMax: 60,
+    point: MY_POINT,
     coins: 120,
     cheekColor: "yellow",
     apronColor: "green",
     unreadPicks: collectUnreadPicks(),
-    // 레벨업 팝업 미리보기: 주소 끝에 ?levelup 을 붙이면 떠요 (예: /home?levelup)
-    levelUp: new URLSearchParams(window.location.search).has("levelup") ? { level: 2 } : null,
+    levelUp: PREVIEW_LEVEL_UP && !levelUpSeen ? { level: 2 } : null,
     shelfSize: 4,
     shelf: [
       { id: "item-1", food: "lettuce", share: true },
@@ -178,7 +182,7 @@ export async function rejectPick(pickId) {
 export async function getShopGrowth() {
   await wait();
   return {
-    point: 36,
+    point: MY_POINT,
     history: [
       { id: "h-1", label: "사과 나눔 완료", point: 10, date: "12월 14일" },
       { id: "h-2", label: "당근 거래 완료", point: 8, date: "12월 12일" },
@@ -193,5 +197,6 @@ export async function getShopGrowth() {
 export async function confirmLevelUp(level) {
   await wait(150);
   console.log("[mock] 레벨업 확인", { level });
+  levelUpSeen = true;
   return { level };
 }
