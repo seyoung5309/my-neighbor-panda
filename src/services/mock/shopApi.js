@@ -61,3 +61,54 @@ export async function displayItem({ itemId, quantity, price }) {
   console.log("[mock] 진열 요청", { itemId, quantity, price });
   return { id: `shelf-${itemId}` };
 }
+
+// 매대 상품 상세 가짜 데이터 (getMyShop의 shelf id와 맞춰 둬요)
+const SHELF_DETAILS = {
+  "item-1": {
+    food: "lettuce", quantity: 1, price: 0, status: "waiting", displayedDays: 1,
+    category: "채소 › 잎채소", purchasedAt: "12월 10일", expiresAt: "12월 18일", dDay: 3,
+    storage: "냉장", picks: [],
+  },
+  "item-2": {
+    food: "egg", quantity: 4, price: 20, status: "waiting", displayedDays: 2,
+    category: "기타 › 달걀", purchasedAt: "12월 1일", expiresAt: "12월 13일", dDay: 3,
+    storage: "냉장",
+    picks: [
+      { id: "p-1", nickname: "토마토할머니", level: 4, levelName: "손수레", minutesAgo: 10, color: "#FF9D93" },
+      { id: "p-2", nickname: "초록이네", level: 3, levelName: "돗자리", minutesAgo: 32, color: "#C0EBAC" },
+    ],
+  },
+  "item-3": {
+    food: "apple", quantity: 3, price: 15, status: "waiting", displayedDays: 0,
+    category: "과일 › 사과", purchasedAt: "12월 8일", expiresAt: "12월 22일", dDay: 7,
+    storage: "냉장", picks: [],
+  },
+};
+
+/**
+ * S-04 내 진열 상품 상세
+ * @returns {Promise<{
+ *   id: string, food: string, quantity: number,
+ *   price: number,                 // 0 = 나눔
+ *   status: "waiting" | "trading", // 대기중 / 거래 신청중
+ *   displayedDays: number,         // 진열한 지 n일
+ *   category: string, purchasedAt: string, expiresAt: string, dDay: number, storage: string,
+ *   picks: Array<{ id: string, nickname: string, level: number, levelName: string, minutesAgo: number, color: string }>
+ * }>}
+ */
+export async function getShelfItem(id) {
+  await wait();
+  const detail = SHELF_DETAILS[id];
+  if (!detail) throw new Error("매대에 없는 상품이에요");
+  return { id, ...detail };
+}
+
+/**
+ * S-06 진열 취소 (보관함으로 되돌리기). 받은 PICK도 함께 취소돼요.
+ * 거래 신청중인 상품은 백엔드가 거절해요.
+ */
+export async function cancelDisplay(id) {
+  await wait(400);
+  console.log("[mock] 진열 취소 요청", { id });
+  return { id };
+}

@@ -13,6 +13,7 @@ import bellIcon from "../../assets/icons/bell.svg";
 import bookIcon from "../../assets/icons/book.svg";
 import cameraIcon from "../../assets/icons/camera.svg";
 import plusIcon from "../../assets/icons/plus.svg";
+import ShelfItemSheet from "./ShelfItemSheet";
 import "../../styles/MyShopPage.css";
 
 // 매대 칸이 이보다 많으면 한 줄에 다 안 들어가서 옆으로 넘기게 바꿔요
@@ -34,6 +35,7 @@ function MyShopPage() {
   const [status, setStatus] = useState("loading"); // loading → done / error
 
   const [retryCount, setRetryCount] = useState(0); // 바뀌면 다시 불러와요
+  const [openItemId, setOpenItemId] = useState(null); // S-04 상세 시트로 연 매대 상품
 
   useEffect(() => {
     let cancelled = false; // 화면을 떠난 뒤 늦게 온 응답은 무시해요
@@ -55,6 +57,12 @@ function MyShopPage() {
   const retry = () => {
     setStatus("loading");
     setRetryCount((n) => n + 1);
+  };
+
+  // S-06에서 진열을 취소하면 시트를 닫고 매대에서 바로 빼요 (다시 불러오지 않아도 되게)
+  const handleCanceled = () => {
+    setShop((prev) => ({ ...prev, shelf: prev.shelf.filter((item) => item.id !== openItemId) }));
+    setOpenItemId(null);
   };
 
   if (status !== "done") {
@@ -144,7 +152,12 @@ function MyShopPage() {
             const food = findFood(item.food);
             return (
               <li key={item.id}>
-                <Link to={PATHS.shop.item(item.id)} className="shelf-slot">
+                <button
+                  type="button"
+                  className="shelf-slot"
+                  onClick={() => setOpenItemId(item.id)}
+                  aria-label={`${food.name} 상세 보기`}
+                >
                   <span className="shelf-slot__card" style={{ background: food.background }}>
                     {food.icon && <img src={food.icon} alt="" className="shelf-slot__food" />}
                     {item.share ? (
@@ -154,7 +167,7 @@ function MyShopPage() {
                     )}
                   </span>
                   <span className="shelf-slot__name">{food.name}</span>
-                </Link>
+                </button>
               </li>
             );
           })}
@@ -170,6 +183,14 @@ function MyShopPage() {
           ))}
         </ul>
       </section>
+
+      {openItemId && (
+        <ShelfItemSheet
+          itemId={openItemId}
+          onClose={() => setOpenItemId(null)}
+          onCanceled={handleCanceled}
+        />
+      )}
     </div>
   );
 }

@@ -21,7 +21,7 @@ export const PATHS = {
   // 메인에서 이동하는 화면들 (아직 자리만 있어요)
   shop: {
     display: "/shop/display", // S-02 진열할 식자재 고르기 (+ S-03 가격 정하기 팝업)
-    item: (id = ":itemId") => `/shop/items/${id}`, // S-04 내 진열 상품 상세
+    // S-04 내 진열 상품 상세 / S-06 진열 취소는 내 상점(/home) 위 시트·팝업이라 주소가 없어요
     picks: "/shop/picks", // S-05 받은 PICK 확인
     growth: "/shop/growth", // S-07 상점 성장 정보
   },

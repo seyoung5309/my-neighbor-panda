@@ -298,6 +298,7 @@
 }
 
 .shelf-slot {
+  padding: 0;
   width: 84px;
   display: flex;
   flex-direction: column;
