@@ -10,10 +10,18 @@ import {
   formatCollectionNo,
 } from "../../constants/foodCatalog";
 import { findFood } from "../../constants/foods";
+import { today } from "../../utils/date";
 import { expiryOf } from "./expiry";
+import DateField from "./DateField";
 import "../../styles/Storage.css";
 
 const MAX_QUANTITY = 99;
+
+// 구매 날짜 달력 위 빠른 선택 칩 (오늘 기준 며칠 뒤)
+const PURCHASE_PICKS = [
+  { label: "오늘", days: 0 },
+  { label: "어제", days: -1 },
+];
 
 /**
  * P-03 등록 정보 입력 · P-06 수정이 같이 쓰는 입력 폼.
@@ -167,7 +175,7 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
               disabled={quantity <= 1}
               aria-label="하나 빼기"
             >
-              −
+              <StepIcon />
             </button>
             <span className="pantry-stepper__value" aria-live="polite">
               {quantity}
@@ -179,7 +187,7 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
               disabled={quantity >= MAX_QUANTITY}
               aria-label="하나 더하기"
             >
-              +
+              <StepIcon plus />
             </button>
           </div>
         </fieldset>
@@ -196,30 +204,19 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
         </fieldset>
 
         <div className="pantry-form__dates">
-          <div className="pantry-form__group">
-            <label className="pantry-form__label" htmlFor="pantry-purchased">
-              구매 날짜
-            </label>
-            <input
-              id="pantry-purchased"
-              type="date"
-              className="pantry-input"
-              value={purchasedAt}
-              onChange={(e) => setPurchasedAt(e.target.value)}
-            />
-          </div>
-          <div className="pantry-form__group">
-            <label className="pantry-form__label" htmlFor="pantry-expires">
-              소비기한
-            </label>
-            <input
-              id="pantry-expires"
-              type="date"
-              className="pantry-input"
-              value={expiresAt}
-              onChange={(e) => setExpiresAt(e.target.value)}
-            />
-          </div>
+          <DateField
+            label="구매 날짜"
+            value={purchasedAt}
+            onChange={setPurchasedAt}
+            max={today()}
+            quickPicks={PURCHASE_PICKS}
+          />
+          <DateField
+            label="소비기한"
+            value={expiresAt}
+            onChange={setExpiresAt}
+            min={purchasedAt || undefined}
+          />
         </div>
 
         <p className="pantry-form__expiry">
@@ -255,6 +252,18 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
         </Button>
       </div>
     </form>
+  );
+}
+
+/**
+ * 수량 −/+ 아이콘. 글자(−, +)는 폰트마다 위아래 여백이 달라 가운데가 안 맞아서 SVG로 그려요.
+ */
+function StepIcon({ plus = false }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M2 7h10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      {plus && <path d="M7 2v10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />}
+    </svg>
   );
 }
 

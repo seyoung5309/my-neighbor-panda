@@ -802,18 +802,17 @@ fieldset.pantry-form__group > legend {
 }
 
 .pantry-stepper__button {
-  width: 40px;
-  height: 40px;
+  flex-shrink: 0;
+  width: 35px; /* 피그마 40px에서 5px 줄였어요 */
+  height: 35px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
   border: 2px solid var(--color-gray-200);
   border-radius: var(--radius-pill);
   background: var(--color-white);
   color: var(--color-gray-400);
-  font-family: var(--font-title);
-  font-size: 24px;
-  font-weight: 700;
 }
 
 .pantry-stepper__button:disabled {
@@ -823,6 +822,7 @@ fieldset.pantry-form__group > legend {
 
 .pantry-stepper__value {
   min-width: 16px;
+  line-height: 1;
   color: var(--color-black);
   font-family: var(--font-title);
   font-size: 24px;
@@ -867,4 +867,244 @@ fieldset.pantry-form__group > legend {
 
 .pantry-form__footer .step-progress {
   padding-left: 4px;
+}
+
+/* ---------- 날짜 입력칸 + 달력 시트 (DateField) ---------- */
+.date-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--color-black);
+}
+
+.date-field svg {
+  flex-shrink: 0;
+  color: var(--color-gray-400);
+}
+
+.date-field--empty {
+  color: var(--color-gray-400);
+  font-weight: 400;
+}
+
+.date-field:focus-visible {
+  border-color: var(--color-main);
+  outline: none;
+}
+
+.calendar-sheet {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: min(16px, 1.8dvh);
+  padding: 28px 24px min(36px, 4dvh);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-white);
+  animation: item-sheet-up 0.2s ease-out;
+}
+
+.calendar-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-sheet__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+.calendar-sheet__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.calendar-sheet__quick .pantry-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.calendar-sheet__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+}
+
+.calendar-sheet__month-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+}
+
+.calendar-sheet__month-label:hover {
+  background: #f1fad3;
+}
+
+/* 연월 옆 작은 화살표: 아래(닫힘) / 위(연도·월 고르는 중) */
+.calendar-sheet__caret {
+  display: flex;
+  color: var(--color-gray-400);
+  transform: rotate(-90deg) scale(0.8);
+  transition: transform 0.15s;
+}
+
+.calendar-sheet__caret--open {
+  transform: rotate(90deg) scale(0.8);
+}
+
+.calendar-sheet__nav {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+}
+
+.calendar-sheet__nav--next svg {
+  transform: scaleX(-1);
+}
+
+/* 7칸 달력: 칸 크기는 화면 폭에 맞춰 줄어요 (최대 44px) */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  row-gap: min(4px, 0.5dvh);
+}
+
+.calendar-grid__weekday {
+  padding-bottom: 4px;
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calendar-grid__weekday--sun {
+  color: var(--color-red);
+}
+
+.calendar-grid__day {
+  width: min(44px, 11vw, 5.4dvh);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.calendar-grid__day:hover:not(:disabled) {
+  background: #f1fad3;
+}
+
+.calendar-grid__day--today {
+  border-color: var(--color-main);
+}
+
+.calendar-grid__day--selected,
+.calendar-grid__day--selected:hover:not(:disabled) {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+.calendar-grid__day:disabled {
+  color: var(--color-gray-200);
+  cursor: default;
+}
+
+/* 연도·월 휠: 위아래로 밀어서 가운데 칸을 골라요 (한 칸 40px × 5칸) */
+.wheel-picker {
+  --wheel-item: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: min(16px, 1.8dvh);
+}
+
+.wheel-picker__columns {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  height: calc(var(--wheel-item) * 5);
+  /* 위아래 끝은 흐리게 */
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+
+/* 가운데 고른 줄 배경 */
+.wheel-picker__band {
+  position: absolute;
+  top: calc(var(--wheel-item) * 2);
+  left: 0;
+  right: 0;
+  height: var(--wheel-item);
+  border-radius: var(--radius-pill);
+  background: #f1fad3;
+  pointer-events: none;
+}
+
+.wheel-picker__column {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  /* 첫 칸과 끝 칸도 가운데까지 올 수 있게 위아래 2칸씩 여백 */
+  padding: calc(var(--wheel-item) * 2) 0;
+  overscroll-behavior: contain;
+}
+
+.wheel-picker__column::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-picker__column:focus-visible {
+  outline: 2px solid var(--color-main);
+  border-radius: 12px;
+}
+
+.wheel-picker__item {
+  width: 100%;
+  height: var(--wheel-item);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  color: var(--color-gray-400);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+}
+
+.wheel-picker__item--selected {
+  color: var(--color-black);
+  font-size: 20px;
 }
