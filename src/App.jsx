@@ -10,6 +10,7 @@ import SignupCharacterPage from "./pages/signup/SignupCharacterPage.jsx";
 import SignupWelcomePage from "./pages/signup/SignupWelcomePage.jsx";
 import TabLayout from "./layouts/TabLayout.jsx";
 import MyShopPage from "./pages/shop/MyShopPage.jsx";
+import ShopDisplayPage from "./pages/shop/ShopDisplayPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -42,7 +43,7 @@ function App() {
         </Route>
 
         {/* 메인에서 이동하는 화면 (아직 자리만) */}
-        <Route path={PATHS.shop.display} element={<PlaceholderPage title="진열할 식자재 고르기" />} />
+        <Route path={PATHS.shop.display} element={<ShopDisplayPage />} />
         <Route path={PATHS.shop.item()} element={<PlaceholderPage title="내 진열 상품 상세" />} />
         <Route path={PATHS.shop.picks} element={<PlaceholderPage title="받은 PICK 확인" />} />
         <Route path={PATHS.shop.growth} element={<PlaceholderPage title="상점 성장 정보" />} />

@@ -34,3 +34,30 @@ export async function getMyShop() {
     ],
   };
 }
+
+/**
+ * 진열할 수 있는 보관함 식자재 (소비기한 임박순, 지난 것은 빼고)
+ * @returns {Promise<Array<{ id: string, food: string, count: number, dDay: number, storage: string }>>}
+ */
+export async function getDisplayableItems() {
+  await wait();
+  const items = [
+    { id: "s-1", food: "milk", count: 2, dDay: 1, storage: "냉장" },
+    { id: "s-2", food: "tomato", count: 3, dDay: 2, storage: "냉장" },
+    { id: "s-3", food: "carrot", count: 2, dDay: 3, storage: "냉장" },
+    { id: "s-4", food: "mushroom", count: 1, dDay: 4, storage: "냉장" },
+    { id: "s-5", food: "cheese", count: 1, dDay: 6, storage: "냉장" },
+    { id: "s-6", food: "pork", count: 1, dDay: 9, storage: "냉동" },
+  ];
+  return items.filter((item) => item.dDay >= 0).sort((a, b) => a.dDay - b.dDay);
+}
+
+/**
+ * 매대에 진열하기 (price 0 = 나눔)
+ * @returns {Promise<{ id: string }>}
+ */
+export async function displayItem({ itemId, quantity, price }) {
+  await wait(400);
+  console.log("[mock] 진열 요청", { itemId, quantity, price });
+  return { id: `shelf-${itemId}` };
+}

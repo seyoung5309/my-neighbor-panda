@@ -1,0 +1,170 @@
+/* S-03 가격 정하기 팝업 */
+.popup-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  background: rgba(46, 46, 46, 0.5);
+}
+
+.price-popup {
+  width: 100%;
+  max-width: 354px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--color-white);
+}
+
+.price-popup__head {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-popup__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+.price-popup__summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  background: var(--color-ivory);
+}
+
+.price-popup__summary img {
+  width: 32px;
+  height: 32px;
+}
+
+.price-popup__summary-name {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.price-popup__summary-meta,
+.price-popup__note {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.price-popup__summary-meta {
+  font-size: 14px;
+  letter-spacing: -0.14px;
+}
+
+.price-popup__note {
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  text-align: center;
+}
+
+.price-popup__price-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.price-popup__price {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.stepper__button--large {
+  width: 44px;
+  height: 44px;
+}
+
+.price-popup__value {
+  min-width: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.36px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.price-popup__value img {
+  width: 29px;
+  height: 29px;
+}
+
+.price-popup__chips {
+  display: flex;
+  gap: 4px;
+}
+
+.price-chip {
+  padding: 6px 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.price-chip--selected {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.price-popup__actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.price-popup__cancel {
+  flex: 1;
+  height: 55px;
+  border: 3px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.price-popup__confirm {
+  flex: 1;
+  box-shadow: 0 4px 0 var(--color-main-dark);
+}
