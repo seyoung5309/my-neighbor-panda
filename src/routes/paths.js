@@ -12,9 +12,20 @@ export const PATHS = {
   },
 
   // 하단 탭 화면들
-  home: "/home",
+  home: "/home", // 내 상점(메인)
   storage: "/storage", // 보관함
-  village: "/village", // 마을 시장
+  village: "/village", // 마을
   chat: "/chat",
   mypage: "/mypage",
+
+  // 메인에서 이동하는 화면들 (아직 자리만 있어요)
+  shop: {
+    display: "/shop/display", // S-02 진열할 식자재 고르기
+    item: (id = ":itemId") => `/shop/items/${id}`, // S-04 내 진열 상품 상세
+    picks: "/shop/picks", // S-05 받은 PICK 확인
+    growth: "/shop/growth", // S-07 상점 성장 정보
+  },
+  storageNew: "/storage/new", // P-02 식자재 등록: 사진
+  notifications: "/notifications", // N-01 알림함
+  collection: "/collection", // K-01 식자재 도감
 };

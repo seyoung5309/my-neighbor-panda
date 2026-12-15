@@ -8,6 +8,8 @@ import SignupNicknamePage from "./pages/signup/SignupNicknamePage.jsx";
 import SignupLocationPage from "./pages/signup/SignupLocationPage.jsx";
 import SignupCharacterPage from "./pages/signup/SignupCharacterPage.jsx";
 import SignupWelcomePage from "./pages/signup/SignupWelcomePage.jsx";
+import TabLayout from "./layouts/TabLayout.jsx";
+import MyShopPage from "./pages/shop/MyShopPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -30,12 +32,23 @@ function App() {
           <Route path={PATHS.signup.welcome} element={<SignupWelcomePage />} />
         </Route>
 
-        {/* 하단 탭 화면 (다른 파트) */}
-        <Route path={PATHS.home} element={<PlaceholderPage title="메인" />} />
-        <Route path={PATHS.storage} element={<PlaceholderPage title="보관함" />} />
-        <Route path={PATHS.village} element={<PlaceholderPage title="마을 시장" />} />
-        <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" />} />
-        <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" />} />
+        {/* 하단 탭 화면: TabLayout이 아래에 탭바를 붙여요 */}
+        <Route element={<TabLayout />}>
+          <Route path={PATHS.home} element={<MyShopPage />} />
+          <Route path={PATHS.storage} element={<PlaceholderPage title="보관함" tab />} />
+          <Route path={PATHS.village} element={<PlaceholderPage title="마을" tab />} />
+          <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" tab />} />
+          <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" tab />} />
+        </Route>
+
+        {/* 메인에서 이동하는 화면 (아직 자리만) */}
+        <Route path={PATHS.shop.display} element={<PlaceholderPage title="진열할 식자재 고르기" />} />
+        <Route path={PATHS.shop.item()} element={<PlaceholderPage title="내 진열 상품 상세" />} />
+        <Route path={PATHS.shop.picks} element={<PlaceholderPage title="받은 PICK 확인" />} />
+        <Route path={PATHS.shop.growth} element={<PlaceholderPage title="상점 성장 정보" />} />
+        <Route path={PATHS.storageNew} element={<PlaceholderPage title="식자재 등록" />} />
+        <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />
+        <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
 
         {/* 개발용: 공통 컴포넌트 미리보기 */}
         <Route path="/dev/components" element={<ComponentsPreview />} />

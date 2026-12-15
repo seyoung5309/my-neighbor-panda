@@ -1,0 +1,317 @@
+/* 내 상점 · 메인 (피그마 "메인", 402×874 기준) */
+.home {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 피그마: 719.6px 너비 마을 그림을 가운데에서 9px 왼쪽, 위로 396px 올려 배치 */
+  background: var(--village-bg) calc(50% - 9.18px) -396px / 719.642px auto no-repeat;
+}
+
+.home--loading {
+  background-color: var(--color-ivory);
+}
+
+/* ---------- 위쪽: 상점 정보 + 판다 ---------- */
+.home__hero {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: min(60px, 6.9dvh) 24px 0;
+}
+
+.home__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.home__avatar {
+  border: 3px solid var(--color-ivory);
+}
+
+.home__shop {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.home__shop-name {
+  margin-bottom: -2px;
+  color: #000;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.home__exp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.home__exp-bar {
+  position: relative;
+  width: 109px;
+  height: 19px;
+  border-radius: var(--radius-pill);
+  background: #898e7a;
+  overflow: hidden;
+}
+
+.home__exp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+}
+
+.home__exp-text {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.home__coins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  color: #000;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.home__coins img {
+  width: 29px;
+  height: 29px;
+}
+
+/* 말풍선 + 판다: 매대 바로 위에 붙고, 화면이 낮으면 판다가 줄어들어요 */
+.home__stage {
+  flex: 1;
+  min-height: 0;
+  width: 203px;
+  margin-left: 37px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 12px 0 min(43px, 3dvh);
+}
+
+.home__bubble {
+  position: relative;
+  flex-shrink: 0;
+  width: 203px;
+  height: 64.41px;
+}
+
+.home__bubble img {
+  display: block;
+  width: 203px;
+  height: 66.41px;
+}
+
+.home__bubble-text {
+  position: absolute;
+  top: 7px;
+  left: calc(50% - 1.5px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #000;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.home__bubble-text em {
+  font-style: normal;
+  color: var(--color-red);
+}
+
+.home__panda {
+  flex: 0 1 224px;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.home__panda svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 155px;
+}
+
+/* 오른쪽 바로가기 (알람, 도감, 등록) */
+.home__side {
+  --side-size: min(70px, 7.5dvh);
+  position: absolute;
+  top: min(119px, 13.6dvh);
+  right: 22px;
+  width: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.home__side-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.home__side-button {
+  width: var(--side-size);
+  height: var(--side-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--color-black);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  box-shadow: 0 2px 0 var(--color-black);
+}
+
+.home__side-button img {
+  width: calc(var(--side-size) * 48 / 70);
+  height: calc(var(--side-size) * 48 / 70);
+}
+
+.home__side-label {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+/* ---------- 아래쪽: 내 매대 ---------- */
+.home__shelf {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  padding: 24px 24px 20px;
+  border-radius: 24px 24px 0 0;
+  background: var(--color-white);
+}
+
+.home__shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home__shelf-title {
+  color: #000;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.home__display-button {
+  padding: 4px 10px;
+  border: 3px solid var(--color-main-dark);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  box-shadow: 0 2px 0 var(--color-main-dark);
+  color: var(--color-main-dark);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.home__slots {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.shelf-slot {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.shelf-slot__card {
+  position: relative;
+  width: 82px;
+  height: 90px;
+  border: 3px solid var(--color-ivory);
+  border-radius: var(--radius-input);
+  overflow: hidden;
+}
+
+.shelf-slot__card--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+}
+
+.shelf-slot__food {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  width: 54px;
+  height: 54px;
+}
+
+.shelf-slot__plus {
+  width: 34px;
+  height: 34px;
+}
+
+.shelf-slot__badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-ivory);
+  font-family: var(--font-title);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.shelf-slot__badge--share {
+  background: var(--color-main);
+  letter-spacing: -1px;
+}
+
+.shelf-slot__name {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}

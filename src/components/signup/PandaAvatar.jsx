@@ -17,8 +17,9 @@ const ORIGINAL_CIRCLE = /#FFEE2E/gi;
  *
  * @param {number} size 지름(px)
  * @param {string} color 동그라미 색 (#으로 시작하는 색 값)
+ * @param {string} [className] 테두리 등 화면별 꾸밈을 더할 때
  */
-function PandaAvatar({ size = 78, color = "#FFEE2E" }) {
+function PandaAvatar({ size = 78, color = "#FFEE2E", className = "" }) {
   const svg = useMemo(
     () => faceSvg?.replace(ORIGINAL_CIRCLE, color),
     [color]
@@ -28,7 +29,7 @@ function PandaAvatar({ size = 78, color = "#FFEE2E" }) {
     // pandaFace.svg가 없을 때 자리표시
     return (
       <div
-        className="panda-avatar panda-avatar--placeholder"
+        className={`panda-avatar panda-avatar--placeholder ${className}`}
         style={{ "--avatar-size": `${size}px`, background: color }}
         aria-hidden="true"
       >
@@ -39,7 +40,7 @@ function PandaAvatar({ size = 78, color = "#FFEE2E" }) {
 
   return (
     <div
-      className="panda-avatar"
+      className={`panda-avatar ${className}`}
       style={{ "--avatar-size": `${size}px` }}
       aria-hidden="true"
       // 우리 프로젝트 assets 폴더의 SVG만 넣기 때문에 안전해요
