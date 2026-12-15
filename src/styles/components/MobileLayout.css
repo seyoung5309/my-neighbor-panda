@@ -1,0 +1,11 @@
+.mobile-layout {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  min-height: 100dvh; /* 모바일 사파리 주소창 높이까지 고려 */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  overflow-x: hidden;
+}

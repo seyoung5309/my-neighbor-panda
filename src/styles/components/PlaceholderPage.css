@@ -1,0 +1,33 @@
+.placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.placeholder__name {
+  color: var(--color-black);
+}
+
+.placeholder__note {
+  color: var(--color-gray-400);
+}
+
+/* /dev/components 미리보기 */
+.components-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 26px 40px;
+}
+
+.components-preview__small-button {
+  flex-shrink: 0;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: var(--radius-input);
+  background: var(--color-main);
+  color: var(--color-white);
+}

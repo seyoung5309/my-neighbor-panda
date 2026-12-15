@@ -1,0 +1,75 @@
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.text-field__label {
+  padding: 0 8px;
+  color: var(--color-main);
+}
+
+.text-field__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.text-field__box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  background: var(--color-white);
+  border: 2px solid var(--color-gray-100);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.text-field__box--rounded {
+  border-radius: var(--radius-input);
+}
+
+.text-field__box--pill {
+  border-radius: var(--radius-pill);
+}
+
+.text-field__box:focus-within {
+  border-color: var(--color-main);
+}
+
+/* 에러 상태는 포커스보다 우선 */
+.text-field__box--error,
+.text-field__box--error:focus-within {
+  background: var(--color-red-light);
+  border-color: var(--color-red);
+}
+
+.text-field__input {
+  width: 100%;
+  color: var(--color-black);
+}
+
+.text-field__input--rounded::placeholder {
+  color: var(--color-gray-400);
+}
+
+.text-field__input--pill::placeholder {
+  color: var(--color-gray-600);
+}
+
+.text-field__message {
+  padding: 0 8px;
+}
+
+.text-field__message--helper {
+  color: var(--color-gray-400);
+}
+
+.text-field__message--error {
+  color: var(--color-red);
+}
+
+.text-field__message--success {
+  color: var(--color-main);
+}

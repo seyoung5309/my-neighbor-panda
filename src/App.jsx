@@ -1,13 +1,38 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import LoginPage from './pages/LoginPage.jsx';
-import AuthCallback from './pages/AuthCallback.jsx';
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { PATHS } from "./routes/paths";
+import LoginPage from "./pages/LoginPage.jsx";
+import AuthCallback from "./pages/AuthCallback.jsx";
+import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
+import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
+// 각 화면을 만들면 PlaceholderPage를 실제 페이지 컴포넌트로 바꿔 주세요.
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<LoginPage />} />
+        {/* 인증 (스플래시는 아직 없어서 로그인 화면을 첫 화면으로 둬요) */}
+        <Route path={PATHS.splash} element={<LoginPage />} />
+        <Route path={PATHS.login} element={<LoginPage />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
+
+        {/* 회원가입 1~4단계 */}
+        <Route path="/signup" element={<Navigate to={PATHS.signup.account} replace />} />
+        <Route path={PATHS.signup.account} element={<PlaceholderPage title="회원가입 1/4" />} />
+        <Route path={PATHS.signup.nickname} element={<PlaceholderPage title="회원가입 2/4" />} />
+        <Route path={PATHS.signup.location} element={<PlaceholderPage title="회원가입 3/4" />} />
+        <Route path={PATHS.signup.character} element={<PlaceholderPage title="회원가입 4/4" />} />
+
+        {/* 하단 탭 화면 (다른 파트) */}
+        <Route path={PATHS.home} element={<PlaceholderPage title="메인" />} />
+        <Route path={PATHS.storage} element={<PlaceholderPage title="보관함" />} />
+        <Route path={PATHS.village} element={<PlaceholderPage title="마을 시장" />} />
+        <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" />} />
+        <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" />} />
+
+        {/* 개발용: 공통 컴포넌트 미리보기 */}
+        <Route path="/dev/components" element={<ComponentsPreview />} />
+
+        <Route path="*" element={<Navigate to={PATHS.splash} replace />} />
       </Routes>
     </BrowserRouter>
   );

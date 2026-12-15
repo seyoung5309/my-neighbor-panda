@@ -1,0 +1,25 @@
+/* 3칸 그리드(48px / 제목 / 48px)라 제목이 항상 정확히 가운데에 와요 */
+.top-bar {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  padding: 12px 20px 0;
+}
+
+.top-bar__back,
+.top-bar__spacer {
+  width: 48px;
+  height: 48px;
+}
+
+.top-bar__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-black);
+}
+
+.top-bar__title {
+  text-align: center;
+  color: var(--color-black);
+}

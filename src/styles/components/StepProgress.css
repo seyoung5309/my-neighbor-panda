@@ -1,0 +1,24 @@
+.step-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-progress__track {
+  width: 109px;
+  height: 19px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-200);
+  overflow: hidden;
+}
+
+.step-progress__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+  transition: width 0.3s ease;
+}
+
+.step-progress__count {
+  color: var(--color-gray-200);
+}
