@@ -3,6 +3,11 @@ import { PATHS } from "./routes/paths";
 import SplashPage from "./pages/SplashPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import AuthCallback from "./pages/AuthCallback.jsx";
+import SignupProvider from "./context/SignupProvider.jsx";
+import SignupAccountPage from "./pages/signup/SignupAccountPage.jsx";
+import SignupNicknamePage from "./pages/signup/SignupNicknamePage.jsx";
+import SignupLocationPage from "./pages/signup/SignupLocationPage.jsx";
+import SignupCharacterPage from "./pages/signup/SignupCharacterPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -16,12 +21,14 @@ function App() {
         <Route path={PATHS.login} element={<LoginPage />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
 
-        {/* 회원가입 1~4단계 */}
-        <Route path="/signup" element={<Navigate to={PATHS.signup.account} replace />} />
-        <Route path={PATHS.signup.account} element={<PlaceholderPage title="회원가입 1/4" />} />
-        <Route path={PATHS.signup.nickname} element={<PlaceholderPage title="회원가입 2/4" />} />
-        <Route path={PATHS.signup.location} element={<PlaceholderPage title="회원가입 3/4" />} />
-        <Route path={PATHS.signup.character} element={<PlaceholderPage title="회원가입 4/4" />} />
+        {/* 회원가입 1~4단계: SignupProvider가 감싸서 단계 사이 입력값을 유지해요 */}
+        <Route element={<SignupProvider />}>
+          <Route path="/signup" element={<Navigate to={PATHS.signup.account} replace />} />
+          <Route path={PATHS.signup.account} element={<SignupAccountPage />} />
+          <Route path={PATHS.signup.nickname} element={<SignupNicknamePage />} />
+          <Route path={PATHS.signup.location} element={<SignupLocationPage />} />
+          <Route path={PATHS.signup.character} element={<SignupCharacterPage />} />
+        </Route>
 
         {/* 하단 탭 화면 (다른 파트) */}
         <Route path={PATHS.home} element={<PlaceholderPage title="메인" />} />

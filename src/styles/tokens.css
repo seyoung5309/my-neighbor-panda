@@ -52,6 +52,7 @@
 :root {
   /* ---------- 색상 ---------- */
   --color-main: #b3e820;
+  --color-sub: #ffee2e; /* 피그마 Sub: 닉네임 화면 노란 원 */
   --color-main-dark: #9ad100; /* 스플래시 버튼 테두리·글자 */
   --color-black: #2e2e2e;
   --color-red: #ff7e61;

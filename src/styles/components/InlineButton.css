@@ -1,0 +1,18 @@
+.inline-button {
+  flex-shrink: 0;
+  width: 110px;
+  align-self: stretch; /* 옆 입력창과 높이를 맞춰요 */
+  border-radius: var(--radius-input);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.inline-button:disabled {
+  background: var(--color-gray-200);
+  cursor: default;
+}

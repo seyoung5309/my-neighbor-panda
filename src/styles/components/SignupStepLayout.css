@@ -1,0 +1,31 @@
+.signup-step {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 가운데 내용 영역: 남는 높이를 다 쓰고, 넘치면 여기만 스크롤 */
+.signup-step__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 20px 26px 24px;
+}
+
+.signup-step__title {
+  color: var(--color-black);
+}
+
+.signup-step__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 8px 24px 40px;
+}
+
+.signup-step__footer .step-progress {
+  padding-left: 4px;
+}

@@ -45,6 +45,13 @@
   border-color: var(--color-red);
 }
 
+.text-field__prefix {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 12px;
+  color: var(--color-black);
+}
+
 .text-field__input {
   width: 100%;
   color: var(--color-black);
