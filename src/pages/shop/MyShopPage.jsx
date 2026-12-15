@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PandaAvatar from "../../components/signup/PandaAvatar";
 import PandaCharacter from "../../components/signup/PandaCharacter";
+import { Button } from "../../components/common";
 import { getMyShop } from "../../services/mock/shopApi";
 import { findFood } from "../../constants/foods";
 import { PATHS } from "../../routes/paths";
@@ -13,6 +14,9 @@ import bookIcon from "../../assets/icons/book.svg";
 import cameraIcon from "../../assets/icons/camera.svg";
 import plusIcon from "../../assets/icons/plus.svg";
 import "../../styles/MyShopPage.css";
+
+// 매대 칸이 이보다 많으면 한 줄에 다 안 들어가서 옆으로 넘기게 바꿔요
+const SLOTS_PER_VIEW = 4;
 
 const SIDE_MENU = [
   { to: PATHS.notifications, label: "알람", icon: bellIcon },
@@ -27,24 +31,55 @@ const SIDE_MENU = [
  */
 function MyShopPage() {
   const [shop, setShop] = useState(null);
+  const [status, setStatus] = useState("loading"); // loading → done / error
+
+  const [retryCount, setRetryCount] = useState(0); // 바뀌면 다시 불러와요
 
   useEffect(() => {
-    let cancelled = false;
-    getMyShop().then((data) => {
-      if (!cancelled) setShop(data);
-    });
+    let cancelled = false; // 화면을 떠난 뒤 늦게 온 응답은 무시해요
+    // TODO(API 연결): getMyShop을 실제 백엔드 호출로 바꿔요
+    getMyShop()
+      .then((data) => {
+        if (cancelled) return;
+        setShop(data);
+        setStatus("done");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("error");
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
 
-  if (!shop) {
-    return <div className="home home--loading" aria-busy="true" />;
+  const retry = () => {
+    setStatus("loading");
+    setRetryCount((n) => n + 1);
+  };
+
+  if (status !== "done") {
+    return (
+      <div className="home home--status" style={{ "--village-bg": `url(${villageBackground})` }}>
+        {status === "loading" ? (
+          <p className="home__status-text" role="status">
+            상점 문을 여는 중이에요…
+          </p>
+        ) : (
+          <div className="home__status-box" role="alert">
+            <p className="home__status-text">상점 정보를 불러오지 못했어요.</p>
+            <Button className="home__retry" onClick={retry}>
+              다시 시도
+            </Button>
+          </div>
+        )}
+      </div>
+    );
   }
 
   const expPercent = Math.min(100, (shop.exp / shop.expMax) * 100);
   // 매대 칸 수만큼 채우고, 남는 칸은 "빈 칸"으로 보여줘요
   const emptyCount = Math.max(0, shop.shelfSize - shop.shelf.length);
+  const totalSlots = shop.shelf.length + emptyCount;
 
   return (
     <div className="home" style={{ "--village-bg": `url(${villageBackground})` }}>
@@ -104,7 +139,7 @@ function MyShopPage() {
           </Link>
         </div>
 
-        <ul className="home__slots">
+        <ul className={`home__slots${totalSlots > SLOTS_PER_VIEW ? " home__slots--scroll" : ""}`}>
           {shop.shelf.map((item) => {
             const food = findFood(item.food);
             return (
