@@ -5,8 +5,11 @@ import BrandLogo from "../components/auth/BrandLogo";
 import SocialLoginButtons from "../components/SocialLoginButtons";
 import { Button, TextField } from "../components/common";
 import { pandaImage } from "../constants/brandAssets";
+import { login } from "../services/mock/authApi";
 import { PATHS } from "../routes/paths";
 import "../styles/LoginPage.css";
+
+const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * 로그인 (피그마 "로그인").
@@ -17,18 +20,32 @@ function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault(); // 폼 제출 시 페이지 새로고침 막기
+    if (submitting) return; // 버튼 연타로 요청이 여러 번 가지 않게
 
     if (!email.trim() || !password) {
       setError("이메일과 비밀번호를 입력해 주세요.");
       return;
     }
+    if (!EMAIL_RULE.test(email.trim())) {
+      setError("이메일 형식이 올바르지 않아요.");
+      return;
+    }
 
     setError("");
-    // TODO(4단계): 백엔드 로그인 API 연결. 지금은 바로 메인으로 이동해요.
-    navigate(PATHS.home);
+    setSubmitting(true);
+    try {
+      // TODO(4단계): authApi.login을 실제 백엔드 호출로 바꾸고, 받은 토큰/유저 정보를 저장해요
+      await login({ email: email.trim(), password });
+      navigate(PATHS.home, { replace: true }); // 뒤로가기로 로그인 화면에 돌아오지 않게
+    } catch (err) {
+      setError(err.message || "로그인하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleSocialLogin = (provider) => {
@@ -67,7 +84,10 @@ function LoginPage() {
                 autoComplete="email"
                 aria-label="이메일"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError(""); // 다시 입력하기 시작하면 에러 문구를 지워요
+                }}
               />
               <TextField
                 variant="pill"
@@ -76,11 +96,16 @@ function LoginPage() {
                 autoComplete="current-password"
                 aria-label="비밀번호"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError("");
+                }}
                 error={error || undefined}
               />
             </div>
-            <Button type="submit">로그인</Button>
+            <Button type="submit" disabled={submitting}>
+              {submitting ? "로그인하는 중…" : "로그인"}
+            </Button>
           </form>
 
           <SocialLoginButtons onSelect={handleSocialLogin} />

@@ -2,7 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { PATHS } from "./routes/paths";
 import SplashPage from "./pages/SplashPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
-import AuthCallback from "./pages/AuthCallback.jsx";
 import SignupProvider from "./context/SignupProvider.jsx";
 import SignupAccountPage from "./pages/signup/SignupAccountPage.jsx";
 import SignupNicknamePage from "./pages/signup/SignupNicknamePage.jsx";
@@ -19,7 +18,6 @@ function App() {
         {/* 인증 */}
         <Route path={PATHS.splash} element={<SplashPage />} />
         <Route path={PATHS.login} element={<LoginPage />} />
-        <Route path="/auth/callback" element={<AuthCallback />} />
 
         {/* 회원가입 1~4단계: SignupProvider가 감싸서 단계 사이 입력값을 유지해요 */}
         <Route element={<SignupProvider />}>

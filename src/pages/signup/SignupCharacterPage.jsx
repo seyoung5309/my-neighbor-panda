@@ -12,19 +12,23 @@ import "../../styles/Signup.css";
 /** 회원가입 4/4: 볼 색, 앞치마 색 고르기 → 가입 완료 */
 function SignupCharacterPage() {
   const navigate = useNavigate();
-  const { form, updateForm, resetForm } = useSignup();
+  const { form, updateForm } = useSignup();
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   const cheek = findColor(form.cheekColor);
   const apron = findColor(form.apronColor);
 
   const handleStart = async () => {
     setSubmitting(true);
+    setError("");
     try {
+      // TODO(4단계): signUp을 실제 백엔드 회원가입 API로 바꿔요
       await signUp(form);
-      resetForm();
+      // 회원가입 화면을 벗어나면 SignupProvider가 사라지면서 입력값도 같이 지워져요
       navigate(PATHS.home, { replace: true }); // 뒤로가기로 회원가입에 돌아오지 않게
-    } finally {
+    } catch (err) {
+      setError(err.message || "가입하지 못했어요. 잠시 후 다시 시도해 주세요.");
       setSubmitting(false);
     }
   };
@@ -56,6 +60,11 @@ function SignupCharacterPage() {
             value={form.apronColor}
             onChange={(key) => updateForm({ apronColor: key })}
           />
+          {error && (
+            <p className="signup-character__error text-caption" role="alert">
+              {error}
+            </p>
+          )}
           <Button
             className="signup-character__start"
             onClick={handleStart}

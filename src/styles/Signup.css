@@ -265,3 +265,9 @@
 .color-picker__swatch--selected {
   box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-main);
 }
+
+.signup-character__error {
+  margin: 0;
+  text-align: center;
+  color: var(--color-red);
+}

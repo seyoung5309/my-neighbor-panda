@@ -16,7 +16,7 @@ function SignupNicknamePage() {
   const navigate = useNavigate();
   const { form, updateForm } = useSignup();
   const [nickname, setNickname] = useState(form.nickname);
-  // idle(확인 전) → checking → available / taken
+  // idle(확인 전) → checking → available / taken / failed(연결 실패)
   const [status, setStatus] = useState(form.nickname ? "available" : "idle");
 
   const trimmed = nickname.trim();
@@ -29,8 +29,13 @@ function SignupNicknamePage() {
 
   const handleCheck = async () => {
     setStatus("checking");
-    const { available } = await checkNickname(trimmed);
-    setStatus(available ? "available" : "taken");
+    try {
+      // TODO(4단계): checkNickname을 실제 백엔드 중복 확인 API로 바꿔요
+      const { available } = await checkNickname(trimmed);
+      setStatus(available ? "available" : "taken");
+    } catch {
+      setStatus("failed");
+    }
   };
 
   const handleNext = () => {
@@ -43,6 +48,7 @@ function SignupNicknamePage() {
   let helper = `${MIN}~${MAX}자로 정해 주세요`;
   if (nickname && !lengthOk) error = `${MIN}~${MAX}자로 정해 주세요`;
   else if (status === "taken") error = "이미 쓰고 있는 닉네임이에요";
+  else if (status === "failed") error = "확인하지 못했어요. 다시 눌러 주세요";
   else if (status === "available") success = "사용할 수 있는 닉네임이에요";
   else if (status === "checking") helper = "확인하고 있어요…";
 
