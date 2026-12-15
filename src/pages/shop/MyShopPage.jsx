@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import PandaAvatar from "../../components/signup/PandaAvatar";
 import PandaCharacter from "../../components/signup/PandaCharacter";
 import { Button } from "../../components/common";
-import { getMyShop } from "../../services/mock/shopApi";
+import { getMyShop, getUnreadPicks } from "../../services/mock/shopApi";
+import { choosePickBubble } from "../../utils/pickBubble";
 import { findFood } from "../../constants/foods";
 import { PATHS } from "../../routes/paths";
 import villageBackground from "../../assets/villageBackground.png";
@@ -35,7 +36,8 @@ function MyShopPage() {
   const [status, setStatus] = useState("loading"); // loading → done / error
 
   const [retryCount, setRetryCount] = useState(0); // 바뀌면 다시 불러와요
-  const [openItemId, setOpenItemId] = useState(null); // S-04 상세 시트로 연 매대 상품
+  // S-04 상세 시트로 연 매대 상품 { id, pickId? } (pickId가 있으면 S-05 팝업부터 보여줘요)
+  const [openItem, setOpenItem] = useState(null);
 
   useEffect(() => {
     let cancelled = false; // 화면을 떠난 뒤 늦게 온 응답은 무시해요
@@ -61,8 +63,22 @@ function MyShopPage() {
 
   // S-06에서 진열을 취소하면 시트를 닫고 매대에서 바로 빼요 (다시 불러오지 않아도 되게)
   const handleCanceled = () => {
-    setShop((prev) => ({ ...prev, shelf: prev.shelf.filter((item) => item.id !== openItemId) }));
-    setOpenItemId(null);
+    setShop((prev) => ({ ...prev, shelf: prev.shelf.filter((item) => item.id !== openItem.id) }));
+    setOpenItem(null);
+    refreshUnreadPicks(); // 취소한 상품의 PICK도 같이 사라져요
+  };
+
+  // PICK을 확인·거절했거나 시트를 닫으면, 확인 안 한 PICK을 다시 받아 말풍선을 바꿔요
+  const refreshUnreadPicks = () => {
+    // TODO(API 연결): getUnreadPicks를 실제 백엔드 호출로 바꿔요
+    getUnreadPicks()
+      .then((unreadPicks) => setShop((prev) => ({ ...prev, unreadPicks })))
+      .catch(() => {}); // 실패하면 지금 말풍선을 그대로 둬요
+  };
+
+  const closeSheet = () => {
+    setOpenItem(null);
+    refreshUnreadPicks();
   };
 
   if (status !== "done") {
@@ -84,6 +100,8 @@ function MyShopPage() {
     );
   }
 
+  // 확인 안 한 PICK 중 하나만 골라 말풍선에 띄워요 (기준은 utils/pickBubble.js)
+  const pickBubble = choosePickBubble(shop.unreadPicks);
   const expPercent = Math.min(100, (shop.exp / shop.expMax) * 100);
   // 매대 칸 수만큼 채우고, 남는 칸은 "빈 칸"으로 보여줘요
   const emptyCount = Math.max(0, shop.shelfSize - shop.shelf.length);
@@ -112,13 +130,17 @@ function MyShopPage() {
         </header>
 
         <div className="home__stage">
-          {shop.pick && (
-            <Link to={PATHS.shop.picks} className="home__bubble">
+          {pickBubble && (
+            <button
+              type="button"
+              className="home__bubble"
+              onClick={() => setOpenItem({ id: pickBubble.itemId, pickId: pickBubble.pickId })}
+            >
               <img src={speechBubble} alt="" />
               <span className="home__bubble-text">
-                {shop.pick.itemName}에 <em>PICK</em> {shop.pick.count}건!
+                {pickBubble.itemName}에 <em>PICK</em> {pickBubble.count}건!
               </span>
-            </Link>
+            </button>
           )}
           <PandaCharacter
             className="home__panda"
@@ -155,7 +177,7 @@ function MyShopPage() {
                 <button
                   type="button"
                   className="shelf-slot"
-                  onClick={() => setOpenItemId(item.id)}
+                  onClick={() => setOpenItem({ id: item.id })}
                   aria-label={`${food.name} 상세 보기`}
                 >
                   <span className="shelf-slot__card" style={{ background: food.background }}>
@@ -184,11 +206,14 @@ function MyShopPage() {
         </ul>
       </section>
 
-      {openItemId && (
+      {openItem && (
         <ShelfItemSheet
-          itemId={openItemId}
-          onClose={() => setOpenItemId(null)}
+          key={`${openItem.id}-${openItem.pickId ?? ""}`}
+          itemId={openItem.id}
+          initialPickId={openItem.pickId}
+          onClose={closeSheet}
           onCanceled={handleCanceled}
+          onPicksChanged={refreshUnreadPicks}
         />
       )}
     </div>

@@ -51,7 +51,6 @@ function App() {
 
             {/* 메인에서 이동하는 화면 (아직 자리만) */}
             <Route path={PATHS.shop.display} element={<ShopDisplayPage />} />
-            <Route path={PATHS.shop.picks} element={<PlaceholderPage title="받은 PICK 확인" />} />
             <Route path={PATHS.shop.growth} element={<PlaceholderPage title="상점 성장 정보" />} />
             <Route path={PATHS.storageNew} element={<PlaceholderPage title="식자재 등록" />} />
             <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />

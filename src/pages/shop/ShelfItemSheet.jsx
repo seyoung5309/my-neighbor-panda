@@ -1,36 +1,43 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import PandaAvatar from "../../components/signup/PandaAvatar";
-import { getShelfItem, cancelDisplay } from "../../services/mock/shopApi";
+import {
+  getShelfItem,
+  cancelDisplay,
+  acceptPick,
+  rejectPick,
+  markPickSeen,
+} from "../../services/mock/shopApi";
 import { findFood, formatDDay, dDayTone } from "../../constants/foods";
 import { PATHS } from "../../routes/paths";
 import closeIcon from "../../assets/icons/close.svg";
 import CancelDisplayPopup from "./CancelDisplayPopup";
+import PickPopup from "./PickPopup";
+import { timeAgo } from "../../utils/timeAgo";
 import "../../styles/ShelfItemSheet.css";
 
 const STATUS_LABEL = { waiting: "대기중", trading: "거래 신청중" };
 
-const timeAgo = (minutes) => {
-  if (minutes < 1) return "방금";
-  if (minutes < 60) return `${minutes}분 전`;
-  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)}시간 전`;
-  return `${Math.floor(minutes / (60 * 24))}일 전`;
-};
-
 /**
  * S-04 내 진열 상품 상세 (내 상점 위에 올라오는 바텀시트).
- * "진열 취소"를 누르면 S-06 확인 팝업을 띄워요.
+ * "진열 취소"를 누르면 S-06 확인 팝업을, PICK의 "확인"을 누르면 S-05 팝업을 띄워요.
  *
  * @param {string} itemId 매대 상품 id
  * @param {() => void} onClose 시트 닫기
- * @param {() => void} onCanceled 진열 취소가 끝났을 때 (매대를 다시 불러와요)
+ * @param {string} [initialPickId] 처음부터 이 PICK의 S-05 팝업을 띄울 때 (말풍선을 눌렀을 때)
+ * @param {() => void} onCanceled 진열 취소가 끝났을 때 (매대에서 빼요)
+ * @param {() => void} onPicksChanged PICK을 확인·거절했을 때 (말풍선을 다시 골라요)
  */
-function ShelfItemSheet({ itemId, onClose, onCanceled }) {
+function ShelfItemSheet({ itemId, initialPickId, onClose, onCanceled, onPicksChanged }) {
+  const navigate = useNavigate();
   const [item, setItem] = useState(null);
   const [status, setStatus] = useState("loading"); // loading → done / error
   const [confirming, setConfirming] = useState(false); // S-06 팝업
   const [canceling, setCanceling] = useState(false);
   const [error, setError] = useState("");
+  const [pickId, setPickId] = useState(initialPickId ?? null); // S-05 팝업으로 보는 PICK
+  const [pickSubmitting, setPickSubmitting] = useState(null); // "accept" | "reject" | null
+  const [pickError, setPickError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -64,7 +71,76 @@ function ShelfItemSheet({ itemId, onClose, onCanceled }) {
     }
   };
 
+  const openPick = (id) => {
+    setPickError("");
+    setPickId(id);
+  };
+
+  const handleRejectPick = async () => {
+    setPickSubmitting("reject");
+    setPickError("");
+    try {
+      // TODO(API 연결): rejectPick을 실제 백엔드 호출로 바꿔요
+      await rejectPick(pickId);
+      // 목록에서 빼고 상세 시트로 돌아가요 (피그마: 거절 → S-04)
+      setItem((prev) => ({ ...prev, picks: prev.picks.filter((p) => p.id !== pickId) }));
+      onPicksChanged?.();
+      setPickId(null);
+    } catch {
+      setPickError("거절하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      setPickSubmitting(null);
+    }
+  };
+
+  const handleAcceptPick = async () => {
+    setPickSubmitting("accept");
+    setPickError("");
+    try {
+      // TODO(API 연결): acceptPick을 실제 백엔드 호출로 바꿔요
+      const { chatRoomId } = await acceptPick(pickId);
+      // TODO(채팅 연결): 채팅방 화면이 생기면 그 방으로 바로 보내요 (지금은 채팅 탭)
+      navigate(PATHS.chat, { state: { chatRoomId } });
+    } catch {
+      setPickError("수락하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      setPickSubmitting(null);
+    }
+  };
+
   const food = item ? findFood(item.food) : null;
+  const pick = item?.picks.find((p) => p.id === pickId);
+  const unseenPickId = pick && !pick.seen ? pick.id : null;
+
+  // S-05 팝업으로 본 PICK은 "확인함"으로 표시해요 → 말풍선에 다음 PICK이 떠요
+  useEffect(() => {
+    if (!unseenPickId) return;
+    // TODO(API 연결): markPickSeen을 실제 백엔드 호출로 바꿔요
+    markPickSeen(unseenPickId)
+      .then(() => {
+        // 여기서도 확인함으로 바꿔 둬야 같은 PICK을 또 표시하지 않아요
+        setItem((prev) => ({
+          ...prev,
+          picks: prev.picks.map((p) => (p.id === unseenPickId ? { ...p, seen: true } : p)),
+        }));
+        onPicksChanged?.();
+      })
+      .catch(() => {}); // 실패해도 팝업은 그대로 보여줘요
+  }, [unseenPickId, onPicksChanged]);
+
+  // S-05: 시트 대신 내 상점 위에 받은 PICK 팝업만 띄워요 (S-06과 같은 방식)
+  if (pick) {
+    return (
+      <PickPopup
+        item={item}
+        pick={pick}
+        submitting={pickSubmitting}
+        error={pickError}
+        onClose={() => setPickId(null)}
+        onReject={handleRejectPick}
+        onAccept={handleAcceptPick}
+      />
+    );
+  }
 
   // S-06: 피그마처럼 시트를 잠시 내리고 내 상점 위에 확인 팝업만 띄워요.
   // 컴포넌트는 그대로라 "아니요"를 누르면 불러온 상세 정보 그대로 시트가 다시 보여요.
@@ -168,9 +244,13 @@ function ShelfItemSheet({ itemId, onClose, onCanceled }) {
                             Lv.{pick.level} {pick.levelName} · {timeAgo(pick.minutesAgo)} PICK
                           </p>
                         </div>
-                        <Link to={PATHS.shop.picks} className="pick-row__button">
+                        <button
+                          type="button"
+                          className="pick-row__button"
+                          onClick={() => openPick(pick.id)}
+                        >
                           확인
-                        </Link>
+                        </button>
                       </li>
                     ))}
                   </ul>

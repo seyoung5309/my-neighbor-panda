@@ -140,6 +140,7 @@
 
 .home__bubble {
   position: relative;
+  padding: 0;
   flex-shrink: 0;
   width: 203px;
   height: 64.41px;
