@@ -7,6 +7,7 @@ import SignupAccountPage from "./pages/signup/SignupAccountPage.jsx";
 import SignupNicknamePage from "./pages/signup/SignupNicknamePage.jsx";
 import SignupLocationPage from "./pages/signup/SignupLocationPage.jsx";
 import SignupCharacterPage from "./pages/signup/SignupCharacterPage.jsx";
+import SignupWelcomePage from "./pages/signup/SignupWelcomePage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -26,6 +27,7 @@ function App() {
           <Route path={PATHS.signup.nickname} element={<SignupNicknamePage />} />
           <Route path={PATHS.signup.location} element={<SignupLocationPage />} />
           <Route path={PATHS.signup.character} element={<SignupCharacterPage />} />
+          <Route path={PATHS.signup.welcome} element={<SignupWelcomePage />} />
         </Route>
 
         {/* 하단 탭 화면 (다른 파트) */}

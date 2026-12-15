@@ -12,6 +12,7 @@ const INITIAL_FORM = {
   village: null, // { id, name, neighborCount, storeCount }
   cheekColor: DEFAULT_CHEEK,
   apronColor: DEFAULT_APRON,
+  completed: false, // 가입 요청이 성공했는지 (마을 입주 화면은 이게 true일 때만 보여요)
 };
 
 // 단계 순서와, 그 단계를 "끝냈다"고 볼 조건
@@ -19,7 +20,8 @@ const STEPS = [
   { path: PATHS.signup.account, done: (f) => !!f.email && !!f.password },
   { path: PATHS.signup.nickname, done: (f) => !!f.nickname },
   { path: PATHS.signup.location, done: (f) => !!f.address && !!f.village },
-  { path: PATHS.signup.character, done: () => true },
+  { path: PATHS.signup.character, done: (f) => f.completed },
+  { path: PATHS.signup.welcome, done: () => true },
 ];
 
 /** 아직 안 끝낸 첫 단계의 경로 */

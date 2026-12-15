@@ -25,8 +25,8 @@ function SignupCharacterPage() {
     try {
       // TODO(4단계): signUp을 실제 백엔드 회원가입 API로 바꿔요
       await signUp(form);
-      // 회원가입 화면을 벗어나면 SignupProvider가 사라지면서 입력값도 같이 지워져요
-      navigate(PATHS.home, { replace: true }); // 뒤로가기로 회원가입에 돌아오지 않게
+      updateForm({ completed: true });
+      navigate(PATHS.signup.welcome, { replace: true }); // 마을 입주 화면으로
     } catch (err) {
       setError(err.message || "가입하지 못했어요. 잠시 후 다시 시도해 주세요.");
       setSubmitting(false);

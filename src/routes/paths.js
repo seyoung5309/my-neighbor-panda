@@ -8,6 +8,7 @@ export const PATHS = {
     nickname: "/signup/nickname", // 2/4 닉네임
     location: "/signup/location", // 3/4 우리 동네
     character: "/signup/character", // 4/4 캐릭터 꾸미기
+    welcome: "/signup/welcome", // 가입 완료 · 마을 입주
   },
 
   // 하단 탭 화면들

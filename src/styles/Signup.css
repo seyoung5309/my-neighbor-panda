@@ -271,3 +271,160 @@
   text-align: center;
   color: var(--color-red);
 }
+
+/* ---------- 가입 완료 · 마을 입주 (E-07) ---------- */
+.signup-welcome {
+  flex: none;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 피그마: 858px 너비 마을 그림을 가운데에서 16px 오른쪽, 위로 146px 올려 배치 */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.05)),
+    var(--village-bg) calc(50% + 16px) -146px / 858px auto no-repeat;
+  background-blend-mode: multiply, normal;
+}
+
+/* 판다 영역: 남는 높이를 다 쓰고, 화면이 낮으면 판다가 줄어들어요 */
+.signup-welcome__hero {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  padding: clamp(24px, 12.5dvh, 110px) 0 24px;
+}
+
+.signup-welcome__stage {
+  position: relative;
+  height: min(224px, 100%);
+  aspect-ratio: 155 / 224;
+}
+
+.signup-welcome__panda,
+.signup-welcome__panda svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.signup-welcome__spark {
+  position: absolute;
+}
+
+/* 피그마 기준 판다(124,110)에서 왼쪽 별(70,150), 오른쪽 별(320,220) */
+.signup-welcome__spark--left {
+  width: 28px;
+  height: 28px;
+  left: -54px;
+  top: 40px;
+}
+
+.signup-welcome__spark--right {
+  width: 20px;
+  height: 20px;
+  right: -41px;
+  top: 110px;
+}
+
+.signup-welcome__sheet {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.7dvh, 32px);
+  padding: 36px 24px 40px;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-white);
+  filter: drop-shadow(0 -4px 2px rgba(78, 104, 5, 0.05));
+}
+
+.signup-welcome__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signup-welcome__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.5;
+}
+
+.signup-welcome__eyebrow {
+  margin-bottom: -4px;
+  color: var(--color-main-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.16px;
+}
+
+.signup-welcome__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.36px;
+}
+
+.signup-welcome__card-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.village-card--welcome {
+  width: 100%;
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.village-card--welcome .village-card__info {
+  gap: 2px;
+}
+
+.village-card__address {
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+}
+
+.village-card--welcome .village-card__name {
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+}
+
+.village-card--welcome .village-card__count {
+  color: var(--color-main-dark);
+  font-weight: 700;
+}
+
+.signup-welcome__note,
+.signup-welcome__browse {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+.signup-welcome__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.signup-welcome__start {
+  box-shadow: 0 4px 0 var(--color-main-dark);
+}
+
+.village-card--welcome .panda-avatar {
+  border: 3.4px solid var(--color-ivory);
+}
