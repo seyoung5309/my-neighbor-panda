@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import MobileLayout from "../layouts/MobileLayout";
 import BrandLogo from "../components/auth/BrandLogo";
 import SocialLoginButtons from "../components/SocialLoginButtons";
 import { Button, TextField } from "../components/common";
 import { pandaImage } from "../constants/brandAssets";
 import { login } from "../services/mock/authApi";
+import { useAuth } from "../context/authContext";
 import { PATHS } from "../routes/paths";
 import "../styles/LoginPage.css";
 
@@ -17,6 +18,8 @@ const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  */
 function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -38,9 +41,12 @@ function LoginPage() {
     setError("");
     setSubmitting(true);
     try {
-      // TODO(4단계): authApi.login을 실제 백엔드 호출로 바꾸고, 받은 토큰/유저 정보를 저장해요
-      await login({ email: email.trim(), password });
-      navigate(PATHS.home, { replace: true }); // 뒤로가기로 로그인 화면에 돌아오지 않게
+      // TODO(4단계): authApi.login을 실제 백엔드 호출로 바꿔요
+      const session = await login({ email: email.trim(), password });
+      signIn(session); // 토큰과 내 정보를 저장해요
+      // 로그인이 필요해서 넘어온 거면 원래 가려던 화면으로, 아니면 내 상점으로
+      // replace: 뒤로가기로 로그인 화면에 돌아오지 않게
+      navigate(location.state?.from ?? PATHS.home, { replace: true });
     } catch (err) {
       setError(err.message || "로그인하지 못했어요. 잠시 후 다시 시도해 주세요.");
     } finally {

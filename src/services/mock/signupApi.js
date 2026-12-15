@@ -51,9 +51,12 @@ export async function findVillage(address) {
   );
 }
 
-/** 회원가입 완료 → { userId } */
+/** 회원가입 완료 → 바로 로그인된 상태가 되도록 { token, user } */
 export async function signUp(form) {
   await wait(500);
   console.log("[mock] 회원가입 요청", { ...form, password: "********" });
-  return { userId: "mock-user-1" };
+  return {
+    token: "mock-token",
+    user: { id: "mock-user-1", email: form.email, nickname: form.nickname },
+  };
 }

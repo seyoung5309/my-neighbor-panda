@@ -4,6 +4,7 @@ import MobileLayout from "../../layouts/MobileLayout";
 import PandaCharacter from "../../components/signup/PandaCharacter";
 import { Button, TopBar } from "../../components/common";
 import { useSignup } from "../../context/signupContext";
+import { useAuth } from "../../context/authContext";
 import { PANDA_COLORS, findColor } from "../../constants/pandaColors";
 import { signUp } from "../../services/mock/signupApi";
 import { PATHS } from "../../routes/paths";
@@ -13,6 +14,7 @@ import "../../styles/Signup.css";
 function SignupCharacterPage() {
   const navigate = useNavigate();
   const { form, updateForm } = useSignup();
+  const { signIn } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -24,7 +26,8 @@ function SignupCharacterPage() {
     setError("");
     try {
       // TODO(4단계): signUp을 실제 백엔드 회원가입 API로 바꿔요
-      await signUp(form);
+      const session = await signUp(form);
+      signIn(session); // 가입하면 바로 로그인된 상태로
       updateForm({ completed: true });
       navigate(PATHS.signup.welcome, { replace: true }); // 마을 입주 화면으로
     } catch (err) {

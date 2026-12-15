@@ -2,7 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { PATHS } from "./routes/paths";
 import SplashPage from "./pages/SplashPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import AuthProvider from "./context/AuthProvider.jsx";
 import SignupProvider from "./context/SignupProvider.jsx";
+import { GuestOnly, RequireAuth } from "./routes/RequireAuth.jsx";
 import SignupAccountPage from "./pages/signup/SignupAccountPage.jsx";
 import SignupNicknamePage from "./pages/signup/SignupNicknamePage.jsx";
 import SignupLocationPage from "./pages/signup/SignupLocationPage.jsx";
@@ -17,45 +19,52 @@ import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 // 각 화면을 만들면 PlaceholderPage를 실제 페이지 컴포넌트로 바꿔 주세요.
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* 인증 */}
-        <Route path={PATHS.splash} element={<SplashPage />} />
-        <Route path={PATHS.login} element={<LoginPage />} />
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* 인증: 이미 로그인했으면 내 상점으로 */}
+          <Route element={<GuestOnly />}>
+            <Route path={PATHS.splash} element={<SplashPage />} />
+            <Route path={PATHS.login} element={<LoginPage />} />
+          </Route>
 
-        {/* 회원가입 1~4단계: SignupProvider가 감싸서 단계 사이 입력값을 유지해요 */}
-        <Route element={<SignupProvider />}>
-          <Route path="/signup" element={<Navigate to={PATHS.signup.account} replace />} />
-          <Route path={PATHS.signup.account} element={<SignupAccountPage />} />
-          <Route path={PATHS.signup.nickname} element={<SignupNicknamePage />} />
-          <Route path={PATHS.signup.location} element={<SignupLocationPage />} />
-          <Route path={PATHS.signup.character} element={<SignupCharacterPage />} />
-          <Route path={PATHS.signup.welcome} element={<SignupWelcomePage />} />
-        </Route>
+          {/* 회원가입 1~4단계: SignupProvider가 감싸서 단계 사이 입력값을 유지해요 */}
+          <Route element={<SignupProvider />}>
+            <Route path="/signup" element={<Navigate to={PATHS.signup.account} replace />} />
+            <Route path={PATHS.signup.account} element={<SignupAccountPage />} />
+            <Route path={PATHS.signup.nickname} element={<SignupNicknamePage />} />
+            <Route path={PATHS.signup.location} element={<SignupLocationPage />} />
+            <Route path={PATHS.signup.character} element={<SignupCharacterPage />} />
+            <Route path={PATHS.signup.welcome} element={<SignupWelcomePage />} />
+          </Route>
 
-        {/* 하단 탭 화면: TabLayout이 아래에 탭바를 붙여요 */}
-        <Route element={<TabLayout />}>
-          <Route path={PATHS.home} element={<MyShopPage />} />
-          <Route path={PATHS.storage} element={<PlaceholderPage title="보관함" tab />} />
-          <Route path={PATHS.village} element={<PlaceholderPage title="마을" tab />} />
-          <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" tab />} />
-          <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" tab />} />
-        </Route>
+          {/* 여기부터는 로그인해야 볼 수 있어요 */}
+          <Route element={<RequireAuth />}>
+            {/* 하단 탭 화면: TabLayout이 아래에 탭바를 붙여요 */}
+            <Route element={<TabLayout />}>
+              <Route path={PATHS.home} element={<MyShopPage />} />
+              <Route path={PATHS.storage} element={<PlaceholderPage title="보관함" tab />} />
+              <Route path={PATHS.village} element={<PlaceholderPage title="마을" tab />} />
+              <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" tab />} />
+              <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" tab />} />
+            </Route>
 
-        {/* 메인에서 이동하는 화면 (아직 자리만) */}
-        <Route path={PATHS.shop.display} element={<ShopDisplayPage />} />
-        <Route path={PATHS.shop.picks} element={<PlaceholderPage title="받은 PICK 확인" />} />
-        <Route path={PATHS.shop.growth} element={<PlaceholderPage title="상점 성장 정보" />} />
-        <Route path={PATHS.storageNew} element={<PlaceholderPage title="식자재 등록" />} />
-        <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />
-        <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
+            {/* 메인에서 이동하는 화면 (아직 자리만) */}
+            <Route path={PATHS.shop.display} element={<ShopDisplayPage />} />
+            <Route path={PATHS.shop.picks} element={<PlaceholderPage title="받은 PICK 확인" />} />
+            <Route path={PATHS.shop.growth} element={<PlaceholderPage title="상점 성장 정보" />} />
+            <Route path={PATHS.storageNew} element={<PlaceholderPage title="식자재 등록" />} />
+            <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />
+            <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
+          </Route>
 
-        {/* 개발용: 공통 컴포넌트 미리보기 */}
-        <Route path="/dev/components" element={<ComponentsPreview />} />
+          {/* 개발용: 공통 컴포넌트 미리보기 */}
+          <Route path="/dev/components" element={<ComponentsPreview />} />
 
-        <Route path="*" element={<Navigate to={PATHS.splash} replace />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="*" element={<Navigate to={PATHS.splash} replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

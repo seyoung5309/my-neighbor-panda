@@ -17,6 +17,7 @@ function ShopDisplayPage() {
   const navigate = useNavigate();
   const [items, setItems] = useState(null); // null: 불러오는 중
   const [error, setError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0); // 바뀌면 다시 불러와요
   const [selectedId, setSelectedId] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [pricing, setPricing] = useState(false); // 가격 정하기 팝업이 열려 있는지
@@ -32,7 +33,13 @@ function ShopDisplayPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retryCount]);
+
+  const retry = () => {
+    setError(false);
+    setItems(null); // 다시 "여는 중"으로
+    setRetryCount((n) => n + 1);
+  };
 
   const selected = items?.find((item) => item.id === selectedId);
 
@@ -66,7 +73,14 @@ function ShopDisplayPage() {
             <span className="shop-display__sort">소비기한 임박순</span>
           </div>
 
-          {error && <p className="shop-display__message">보관함을 불러오지 못했어요.</p>}
+          {error && (
+            <div className="shop-display__message" role="alert">
+              <p>보관함을 불러오지 못했어요.</p>
+              <button type="button" className="shop-display__retry" onClick={retry}>
+                다시 시도
+              </button>
+            </div>
+          )}
           {!error && !items && <p className="shop-display__message">보관함을 여는 중이에요…</p>}
           {items?.length === 0 && (
             <p className="shop-display__message">진열할 수 있는 식자재가 없어요.</p>
