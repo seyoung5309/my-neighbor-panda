@@ -40,7 +40,7 @@ function PricePopup({ item, quantity, submitting, onCancel, onConfirm }) {
             {food.icon && <img src={food.icon} alt="" />}
             <div>
               <p className="price-popup__summary-name">
-                {food.name} {quantity}개 진열
+                {item.name ?? food.name} {quantity}개 진열
               </p>
               <p className="price-popup__summary-meta">
                 소비기한 {formatDDay(item.dDay)}

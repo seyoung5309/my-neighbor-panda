@@ -4,6 +4,7 @@
 
 import { loadSession } from "../authStorage";
 import { DEFAULT_APRON, DEFAULT_CHEEK } from "../../constants/pandaColors";
+import { getDisplayableStorageItems, returnFromDisplay, takeOutForDisplay } from "./storageApi";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -66,19 +67,11 @@ export async function markPickSeen(pickId) {
 
 /**
  * 진열할 수 있는 보관함 식자재 (소비기한 임박순, 지난 것은 빼고)
- * @returns {Promise<Array<{ id: string, food: string, count: number, dDay: number, storage: string }>>}
+ * 보관함 가짜 API(storageApi.js)와 같은 목록을 써서, 보관함에 새로 넣은 식자재도 바로 보여요.
+ * @returns {Promise<Array<{ id: string, name: string, food: string | null, count: number, dDay: number, storage: string }>>}
  */
-export async function getDisplayableItems() {
-  await wait();
-  const items = [
-    { id: "s-1", food: "milk", count: 2, dDay: 1, storage: "냉장" },
-    { id: "s-2", food: "tomato", count: 3, dDay: 2, storage: "냉장" },
-    { id: "s-3", food: "carrot", count: 2, dDay: 3, storage: "냉장" },
-    { id: "s-4", food: "mushroom", count: 1, dDay: 4, storage: "냉장" },
-    { id: "s-5", food: "cheese", count: 1, dDay: 6, storage: "냉장" },
-    { id: "s-6", food: "pork", count: 1, dDay: 9, storage: "냉동" },
-  ];
-  return items.filter((item) => item.dDay >= 0).sort((a, b) => a.dDay - b.dDay);
+export function getDisplayableItems() {
+  return getDisplayableStorageItems();
 }
 
 /**
@@ -88,6 +81,7 @@ export async function getDisplayableItems() {
 export async function displayItem({ itemId, quantity, price }) {
   await wait(400);
   console.log("[mock] 진열 요청", { itemId, quantity, price });
+  takeOutForDisplay(itemId, quantity); // 진열한 수량만큼 보관함에서 빠져요
   return { id: `shelf-${itemId}` };
 }
 
@@ -155,6 +149,7 @@ export async function getShelfItem(id) {
 export async function cancelDisplay(id) {
   await wait(400);
   console.log("[mock] 진열 취소 요청", { id });
+  if (SHELF_DETAILS[id]) returnFromDisplay(SHELF_DETAILS[id]); // 보관함으로 다시 들어가요
   delete SHELF_DETAILS[id];
   return { id };
 }

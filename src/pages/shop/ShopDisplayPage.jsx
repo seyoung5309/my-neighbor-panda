@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import MobileLayout from "../../layouts/MobileLayout";
 import { Button, TopBar } from "../../components/common";
 import PricePopup from "./PricePopup";
@@ -15,11 +15,14 @@ import "../../styles/ShopDisplay.css";
  */
 function ShopDisplayPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // 보관함(P-04 바로 진열하기 · P-05 상점에 진열하기)에서 오면 그 식자재를 미리 골라 둬요
+  const presetId = location.state?.itemId ?? null;
   const [items, setItems] = useState(null); // null: 불러오는 중
   const [error, setError] = useState(false);
   const [retryCount, setRetryCount] = useState(0); // 바뀌면 다시 불러와요
-  const [selectedId, setSelectedId] = useState(null);
-  const [quantity, setQuantity] = useState(1);
+  const [selectedId, setSelectedId] = useState(presetId);
+  const [quantity, setQuantity] = useState(null); // null: 아직 안 바꿈 → 가진 만큼 전부
   const [pricing, setPricing] = useState(false); // 가격 정하기 팝업이 열려 있는지
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -35,6 +38,12 @@ function ShopDisplayPage() {
     };
   }, [retryCount]);
 
+  // 보관함에서 골라 온 식자재가 목록 아래쪽에 있으면 보이게 스크롤해요
+  useEffect(() => {
+    if (!presetId || !items) return;
+    document.querySelector(".storage-card--selected")?.scrollIntoView({ block: "nearest" });
+  }, [presetId, items]);
+
   const retry = () => {
     setError(false);
     setItems(null); // 다시 "여는 중"으로
@@ -42,10 +51,11 @@ function ShopDisplayPage() {
   };
 
   const selected = items?.find((item) => item.id === selectedId);
+  const displayQuantity = quantity ?? selected?.count ?? 1;
 
   const handleSelect = (item) => {
     setSelectedId(item.id);
-    setQuantity(item.count); // 처음엔 가진 만큼 전부 (피그마: 2개 중 2개)
+    setQuantity(null); // 처음엔 가진 만큼 전부 (피그마: 2개 중 2개)
   };
 
   const handleConfirm = async (price) => {
@@ -53,7 +63,7 @@ function ShopDisplayPage() {
     setSubmitError("");
     try {
       // TODO(API 연결): displayItem을 실제 진열 API로 바꿔요
-      await displayItem({ itemId: selected.id, quantity, price });
+      await displayItem({ itemId: selected.id, quantity: displayQuantity, price });
       navigate(PATHS.home, { replace: true }); // 진열이 끝나면 내 상점으로
     } catch {
       setSubmitError("진열하지 못했어요. 잠시 후 다시 시도해 주세요.");
@@ -90,6 +100,7 @@ function ShopDisplayPage() {
             <ul className="storage-grid">
               {items.map((item) => {
                 const food = findFood(item.food);
+                const name = item.name ?? food.name;
                 const isSelected = item.id === selectedId;
                 return (
                   <li key={item.id}>
@@ -111,7 +122,7 @@ function ShopDisplayPage() {
                           </span>
                         )}
                       </span>
-                      <span className="storage-card__name">{food.name}</span>
+                      <span className="storage-card__name">{name}</span>
                     </button>
                   </li>
                 );
@@ -129,10 +140,10 @@ function ShopDisplayPage() {
             <>
               <div className="picked-food">
                 <span className="picked-food__circle">
-                  <img src={findFood(selected.food).icon} alt="" />
+                  {findFood(selected.food).icon && <img src={findFood(selected.food).icon} alt="" />}
                 </span>
                 <div className="picked-food__info">
-                  <p className="picked-food__name">{findFood(selected.food).name}</p>
+                  <p className="picked-food__name">{selected.name ?? findFood(selected.food).name}</p>
                   <p className="picked-food__meta">
                     보관함 {selected.count}개 · 소비기한 {formatDDay(selected.dDay)}
                   </p>
@@ -145,18 +156,18 @@ function ShopDisplayPage() {
                   <button
                     type="button"
                     className="stepper__button"
-                    onClick={() => setQuantity((n) => n - 1)}
-                    disabled={quantity <= 1}
+                    onClick={() => setQuantity(displayQuantity - 1)}
+                    disabled={displayQuantity <= 1}
                     aria-label="하나 빼기"
                   >
                     −
                   </button>
-                  <span className="stepper__value">{quantity}개</span>
+                  <span className="stepper__value">{displayQuantity}개</span>
                   <button
                     type="button"
                     className="stepper__button"
-                    onClick={() => setQuantity((n) => n + 1)}
-                    disabled={quantity >= selected.count}
+                    onClick={() => setQuantity(displayQuantity + 1)}
+                    disabled={displayQuantity >= selected.count}
                     aria-label="하나 더하기"
                   >
                     +
@@ -181,7 +192,7 @@ function ShopDisplayPage() {
         {pricing && selected && (
           <PricePopup
             item={selected}
-            quantity={quantity}
+            quantity={displayQuantity}
             submitting={submitting}
             onCancel={() => setPricing(false)}
             onConfirm={handleConfirm}
