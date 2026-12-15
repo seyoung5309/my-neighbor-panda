@@ -1,0 +1,25 @@
+.brand-logo--large {
+  width: 230px;
+}
+
+.brand-logo--small {
+  width: 144px;
+}
+
+/* logo.svg가 없을 때 쓰는 글자 로고 */
+.brand-logo--text {
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  text-align: center;
+}
+
+.brand-logo--large.brand-logo--text {
+  font-size: 84px;
+}
+
+.brand-logo--small.brand-logo--text {
+  font-size: 52px;
+}

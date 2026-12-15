@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { PATHS } from "./routes/paths";
+import SplashPage from "./pages/SplashPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import AuthCallback from "./pages/AuthCallback.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
@@ -10,8 +11,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* 인증 (스플래시는 아직 없어서 로그인 화면을 첫 화면으로 둬요) */}
-        <Route path={PATHS.splash} element={<LoginPage />} />
+        {/* 인증 */}
+        <Route path={PATHS.splash} element={<SplashPage />} />
         <Route path={PATHS.login} element={<LoginPage />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
 
