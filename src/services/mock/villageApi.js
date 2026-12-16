@@ -2,7 +2,7 @@
 // TODO(API 연결): 백엔드 API가 나오면 이 함수들 안만 api.get/post 호출로 바꿔요.
 // 화면은 아래 반환 모양만 알고 있어요. 상점 단계 이름·그림은 프론트(constants/shopLevels.js)가 level로 찾아요.
 
-import { addDays } from "../../utils/date";
+import { addDays, today } from "../../utils/date";
 import { getBalance } from "./walletStore";
 import { getMyVillageName } from "./mypageApi";
 
@@ -39,10 +39,62 @@ const SHOPS = [
  *   neighborCount: number, storeCount: number,
  *   coins: number,                // 내 마일리지
  *   myLevel: number,              // 내 상점 단계 (지도 가운데 "내 상점" 그림)
- *   mapShops: VillageShop[],      // 지도에 보여줄 이웃 상점 (앞에서 4곳만 그려요)
+ *   mapShops: VillageShop[],      // 지도 길 끝 상점 최대 4곳 (새 상품 상점 최신순 → 나머지 랜덤, 하루 동안 유지)
  *   newShops: VillageShop[],      // 최근 새 상품이 올라온 상점 (recentCount > 0, 새 상품순, 최대 3곳)
  * }>}
  */
+// ---------- 마을 지도 규칙 (정해짐) ----------
+// 마을 = 행정동 하나. 같은 동 코드 상점이 한 마을 (동을 가르는 건 서버 몫이라 가짜 데이터는 모두 같은 동이에요).
+// 지도: 가운데 내 상점 + 길 끝 4곳. 4곳 고르는 순서:
+//   ① 새 상품이 올라온 상점 (recentCount > 0) 최신순
+//   ② 모자라면 같은 동 나머지 상점 중 랜덤 (내 상점 제외 — SHOPS에는 내 상점이 없어요)
+// 고른 구성은 하루 동안 그대로 둬요. 4곳보다 적으면 있는 만큼만 주고 빈 자리는 화면이 비워 둬요.
+// TODO(API 연결): 실제로는 서버가 이 순서로 골라 mapShops에 담아 줘요. 화면은 받은 순서대로 그리기만 해요.
+const MAP_SIZE = 4;
+const MAP_STORE_KEY = "neighborPanda.mock.villageMap"; // 새로고침해도 오늘 구성을 유지하려고 저장해요
+
+/** 날짜 문자열로 정한 랜덤 (같은 날이면 같은 결과) */
+function seededRandom(seedText) {
+  let seed = [...seedText].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  return () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+}
+
+function pickMapShopIds(day) {
+  const fresh = SHOPS.filter((s) => s.recentCount > 0).sort((a, b) => (b.newAt ?? "").localeCompare(a.newAt ?? ""));
+  const rest = SHOPS.filter((s) => !fresh.includes(s));
+  const random = seededRandom(day);
+  // 피셔-예이츠 섞기
+  for (let i = rest.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  return [...fresh, ...rest].slice(0, MAP_SIZE).map((s) => s.id);
+}
+
+/** 오늘의 지도 상점 4곳 (하루에 한 번 고르고, 그날은 같은 구성) */
+function getMapShops() {
+  const day = today();
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(MAP_STORE_KEY) ?? "null");
+  } catch {
+    saved = null; // 저장값이 깨졌으면 새로 골라요
+  }
+  if (saved?.day !== day || !Array.isArray(saved.ids)) {
+    saved = { day, ids: pickMapShopIds(day) };
+    try {
+      localStorage.setItem(MAP_STORE_KEY, JSON.stringify(saved));
+    } catch {
+      // 저장이 안 돼도 지도는 보여줘요
+    }
+  }
+  // 그 사이 사라진 상점은 빼요 (자리는 비워 둬요)
+  return saved.ids.map((id) => SHOPS.find((s) => s.id === id)).filter(Boolean);
+}
+
 export async function getMyVillage() {
   await wait();
   const byNew = [...SHOPS].sort((a, b) => (b.newAt ?? "").localeCompare(a.newAt ?? ""));
@@ -53,7 +105,7 @@ export async function getMyVillage() {
     storeCount: 18,
     coins: getBalance(), // 내 상점 · 채팅과 같은 지갑
     myLevel: 1,
-    mapShops: byNew.slice(0, 4),
+    mapShops: getMapShops(),
     // 내가 열어 본 상점도 빼지 않아요 (NEW 배지만 사라지고 "상품 n개"로 보여요)
     newShops: byNew.filter((s) => s.recentCount > 0).slice(0, 3),
   });
