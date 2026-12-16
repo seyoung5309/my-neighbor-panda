@@ -8,11 +8,12 @@ import { countStorageItems } from "./storageApi";
 import { getMyPoint } from "./shopApi";
 import { listTrades } from "./chatApi";
 import { getCollectionSummary } from "./collectionApi";
+import { searchAddress } from "../addressApi";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // 서버가 기억하는 값 흉내 (새로고침하면 처음으로 돌아가요)
-let myVillage = { id: "v-mangwon", name: "망원동 마을", dong: "망원동", address: "서울 마포구", neighborCount: 23 };
+let myVillage = { id: "v-mangwon", name: "망원동 마을", dong: "망원동", address: "서울특별시 마포구 망원동", neighborCount: 23 };
 let notificationSettings = {
   pick: true, // PICK 받음
   pickResult: true, // 내가 보낸 PICK이 수락·거절됨
@@ -154,15 +155,51 @@ export async function getVillageMoveInfo() {
   };
 }
 
+/** 검색용으로 글자 맞추기: 띄어쓰기를 없애고, "서울특별시"도 "서울"로 찾을 수 있게 줄임말을 붙여요 */
+function searchText(address) {
+  const short = address.replace(/(특별자치시|특별자치도|특별시|광역시)/g, "");
+  return `${address}${short}`.replace(/\s+/g, "");
+}
+
+// 검색에서 찾은 마을 (옮기기 할 때 id로 다시 찾아요)
+const foundVillages = new Map(VILLAGES.map((v) => [v.id, v]));
+
+/** 주소 검색 결과 한 줄 → 마을 (같은 시·구·동이면 같은 마을) */
+function addressToVillage(address) {
+  const full = `${address.sido} ${address.sigungu} ${address.dong}`;
+  const known = VILLAGES.find((v) => v.address === full);
+  if (known) return known;
+  return { id: `v-${address.sigungu}-${address.dong}`, name: `${address.dong} 마을`, dong: address.dong, address: full, neighborCount: 0 };
+}
+
 /**
- * M-05 동네 이름으로 마을 찾기 ("마포구", "서교")
+ * M-05 동네 이름으로 마을 찾기 ("마포구", "서교", "서울 마포구 서교동")
+ * 1) 가짜 마을 목록에서 띄어쓰기 상관없이 찾고
+ * 2) 주소 검색(회원가입과 같은 행안부 API, 키가 없으면 가짜 주소)에서 나온 동도 마을로 보여줘요. 없던 동이면 "새 마을".
+ * TODO(API 연결): 실제로는 서버가 행정동 목록에서 찾아 줘요 (GET /villages?q=)
  * @returns {Promise<Array<{ id, name, dong, address, neighborCount: number }>>} neighborCount 0이면 "새 마을"
  */
 export async function searchVillages(query) {
   await wait(250);
-  const q = query.trim();
+  const q = query.trim().replace(/\s+/g, "");
   if (!q) return [];
-  return structuredClone(VILLAGES.filter((v) => v.id !== myVillage.id && v.address.includes(q)));
+
+  const local = VILLAGES.filter((v) => searchText(v.address).includes(q));
+  let fromAddress = [];
+  try {
+    fromAddress = (await searchAddress(query)).map(addressToVillage);
+  } catch (error) {
+    // 주소 검색이 실패해도 가짜 마을 목록에서 찾은 게 있으면 그걸 보여줘요
+    if (local.length === 0) throw error;
+  }
+
+  const byAddress = new Map();
+  [...local, ...fromAddress].forEach((v) => {
+    if (v.id !== myVillage.id && v.address !== myVillage.address && !byAddress.has(v.address)) byAddress.set(v.address, v);
+  });
+  const list = [...byAddress.values()];
+  list.forEach((v) => foundVillages.set(v.id, v));
+  return structuredClone(list);
 }
 
 /**
@@ -174,7 +211,7 @@ export async function changeVillage(villageId) {
   if (listTrades().some((t) => t.status === "trading")) {
     throw new Error("진행 중인 거래가 끝나야 마을을 옮길 수 있어요.");
   }
-  const next = VILLAGES.find((v) => v.id === villageId);
+  const next = foundVillages.get(villageId);
   if (!next) throw new Error("마을을 찾을 수 없어요.");
   myVillage = { ...next };
   return { village: { ...myVillage } };

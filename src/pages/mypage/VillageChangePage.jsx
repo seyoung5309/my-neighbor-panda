@@ -20,6 +20,7 @@ function VillageChangePage() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [searched, setSearched] = useState(""); // 결과가 어떤 검색어 것인지
+  const [searchError, setSearchError] = useState(""); // 검색이 실패했을 때 문구
   const [selected, setSelected] = useState(null);
   const [moving, setMoving] = useState(false);
   const [error, setError] = useState("");
@@ -46,11 +47,13 @@ function VillageChangePage() {
         .then((list) => {
           if (cancelled) return;
           setResults(list);
+          setSearchError("");
           setSearched(q);
         })
-        .catch(() => {
+        .catch((error) => {
           if (cancelled) return;
           setResults([]);
+          setSearchError(error.message || "마을을 찾지 못했어요. 잠시 뒤 다시 찾아 주세요.");
           setSearched(q);
         });
     }, 300);
@@ -134,7 +137,12 @@ function VillageChangePage() {
                   placeholder="동 이름으로 찾아보세요 (예: 서교동)"
                   aria-label="옮길 동네 찾기"
                 />
-                {showResults && results.length === 0 && (
+                {showResults && searchError && (
+                  <p className="village-search__empty" role="alert">
+                    {searchError}
+                  </p>
+                )}
+                {showResults && !searchError && results.length === 0 && (
                   <p className="village-search__empty">"{searched}"에 맞는 마을이 없어요.</p>
                 )}
                 {showResults && results.length > 0 && (
