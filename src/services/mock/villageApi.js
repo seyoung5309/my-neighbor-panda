@@ -4,6 +4,7 @@
 
 import { addDays } from "../../utils/date";
 import { getBalance } from "./walletStore";
+import { getMyVillageName } from "./mypageApi";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -47,7 +48,7 @@ export async function getMyVillage() {
   const byNew = [...SHOPS].sort((a, b) => (b.newAt ?? "").localeCompare(a.newAt ?? ""));
   return structuredClone({
     // 가짜 API는 회원가입 때 고른 마을과 상관없이 망원동이에요 (실제 서버는 내 마을을 줘요)
-    name: "망원동 마을",
+    name: getMyVillageName(), // M-05에서 옮기면 바뀌어요
     neighborCount: 23,
     storeCount: 18,
     coins: getBalance(), // 내 상점 · 채팅과 같은 지갑
@@ -72,7 +73,7 @@ const SORTS = {
 export async function getVillageShops(sort = "new") {
   await wait();
   return structuredClone({
-    villageName: "망원동 마을",
+    villageName: getMyVillageName(),
     storeCount: 18,
     shops: [...SHOPS].sort(SORTS[sort] ?? SORTS.new),
   });

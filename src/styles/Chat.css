@@ -668,6 +668,8 @@
 }
 
 .reward__panda {
+  flex: none; /* Signup.css의 .panda-character 기본 크기를 덮어써요 */
+  margin-top: 0;
   width: 82px;
   height: 92px;
 }

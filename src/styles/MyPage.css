@@ -680,3 +680,414 @@
     padding-bottom: 8px;
   }
 }
+
+/* ---------- M-05 마을 변경 ---------- */
+.village-change,
+.withdraw {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.village-change__content,
+.withdraw__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 24px 16px;
+}
+
+.current-village {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  background: var(--color-ivory);
+}
+
+.current-village__icon {
+  width: 36px;
+  height: 36px;
+}
+
+.current-village__text {
+  flex: 1;
+  min-width: 110px; /* 좁으면 오른쪽 "서울 마포구 · 이웃 23명"이 아래 줄로 내려가요 */
+  display: flex;
+  flex-direction: column;
+}
+
+.current-village__label {
+  white-space: nowrap;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.current-village__name {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.current-village__meta {
+  margin-left: auto;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.village-search {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.village-search__title,
+.move-notice__title {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.village-search__empty {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.village-results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.village-result {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  text-align: left;
+}
+
+.village-result--selected {
+  border-color: var(--color-main);
+}
+
+.village-result__pin {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.village-result__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.village-result__name {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.village-result--selected .village-result__name,
+.village-result--selected .village-result__address {
+  color: var(--color-main-dark);
+}
+
+.village-result__address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.village-result__count {
+  flex-shrink: 0;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.move-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 8px;
+  color: var(--color-red);
+}
+
+.move-notice__title {
+  color: var(--color-red);
+  font-size: 15px;
+}
+
+.move-notice__list {
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.move-notice__list li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.move-notice__list li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+}
+
+.village-change__footer,
+.withdraw__footer {
+  padding: 8px 24px max(32px, env(safe-area-inset-bottom));
+}
+
+.village-change__route {
+  margin-bottom: 10px;
+  color: var(--color-main-dark);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- M-08 회원 탈퇴 ---------- */
+.withdraw__hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.withdraw__panda {
+  flex: none; /* Signup.css의 .panda-character 기본 크기(235px)를 덮어써요 */
+  margin-top: 0;
+  width: 100px;
+  height: 120px;
+}
+
+.withdraw__panda svg {
+  width: 100%;
+  height: 100%;
+}
+
+.withdraw__hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.withdraw__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.withdraw__desc {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.withdraw__box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+}
+
+.withdraw__box-title {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.withdraw__items {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.withdraw__item {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.withdraw__item-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.withdraw__item-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.withdraw__warning {
+  padding: 14px 14px 12px;
+  border-radius: var(--radius-input);
+  background: #ffe9e3;
+  font-family: var(--font-body);
+  word-break: keep-all;
+}
+
+.withdraw__warning-title {
+  color: var(--color-red);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.withdraw__warning-desc {
+  color: var(--color-black);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.withdraw__warning-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--color-black);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.withdraw__agree {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.withdraw__agree input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.withdraw__checkbox {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-gray-400);
+  border-radius: 6px;
+  background: var(--color-white);
+}
+
+.withdraw__agree input:checked + .withdraw__checkbox {
+  border-color: var(--color-main);
+  background: var(--color-main)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 18px no-repeat;
+}
+
+.withdraw__agree input:focus-visible + .withdraw__checkbox {
+  outline: 2px solid var(--color-main-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 370px) {
+  .village-change__content,
+  .withdraw__content,
+  .village-change__footer,
+  .withdraw__footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .withdraw__items {
+    grid-template-columns: 1fr;
+  }
+
+  .withdraw__item {
+    white-space: normal;
+  }
+
+  .withdraw__panda {
+    width: 80px;
+    height: 96px;
+  }
+
+  .village-result {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+}

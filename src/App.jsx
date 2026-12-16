@@ -28,6 +28,8 @@ import CharacterEditPage from "./pages/mypage/CharacterEditPage.jsx";
 import TradesPage from "./pages/mypage/TradesPage.jsx";
 import SettingsPage from "./pages/mypage/SettingsPage.jsx";
 import NotificationSettingsPage from "./pages/mypage/NotificationSettingsPage.jsx";
+import VillageChangePage from "./pages/mypage/VillageChangePage.jsx";
+import WithdrawPage from "./pages/mypage/WithdrawPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -77,6 +79,8 @@ function App() {
             <Route path={PATHS.trades} element={<TradesPage />} />
             <Route path={PATHS.settings} element={<SettingsPage />} />
             <Route path={PATHS.settingsNotifications} element={<NotificationSettingsPage />} />
+            <Route path={PATHS.settingsVillage} element={<VillageChangePage />} />
+            <Route path={PATHS.withdraw} element={<WithdrawPage />} />
             <Route path={PATHS.notifications} element={<NotificationsPage />} />
             <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
             <Route path={PATHS.achievements} element={<PlaceholderPage title="업적" />} />

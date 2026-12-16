@@ -21,6 +21,11 @@ let notificationSettings = {
   achievement: false, // 업적 달성
   expiryDays: 3, // 임박 기준: 소비기한 n일 전 (1 · 3 · 5 · 7)
 };
+/** 가짜 API끼리: 지금 내 마을 이름 (마을 탭이 읽어서, M-05에서 옮기면 마을 탭 이름도 바뀌어요) */
+export function getMyVillageName() {
+  return myVillage.name;
+}
+
 // 도감 · 업적 숫자 (컬렉션 화면이 생기면 그쪽 가짜 API와 맞춰요)
 const COLLECTION = { registered: 9, total: 48 };
 const ACHIEVEMENTS = { done: 2, total: 12 };
