@@ -1,0 +1,936 @@
+/* 채팅 C-01~04 */
+
+/* 문장 단위로 줄을 나눠요: 좁은 화면에서도 문장 중간에 어색하게 끊기지 않게 */
+.chat-line {
+  display: block;
+}
+
+.chat-nowrap {
+  white-space: nowrap;
+}
+
+.chat-status {
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ---------- C-01 채팅 목록 ---------- */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  padding: 60px 0 20px;
+}
+
+.chat-list__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 24px 16px;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.chat-list__head-text {
+  min-width: 0;
+}
+
+.chat-list__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+.chat-list__sub {
+  color: var(--color-gray-300);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.chat-list__coins {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chat-list__coins img {
+  width: 29px;
+  height: 29px;
+}
+
+.chat-rooms {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
+
+.chat-room-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-gray-200);
+  color: inherit;
+  text-decoration: none;
+}
+
+.chat-room-row__avatar {
+  flex-shrink: 0;
+}
+
+.chat-room-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-room-row__top,
+.chat-room-row__middle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-room-row__name,
+.chat-room-row__message {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-room-row__name {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.chat-room-row__time {
+  flex-shrink: 0;
+  color: var(--color-gray-300);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chat-room-row__message {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.chat-room-row__unread {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.chat-room-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+}
+
+.chat-room-row__meta > span {
+  white-space: nowrap;
+}
+
+.chat-room-row__status--trading {
+  color: var(--color-red);
+}
+
+/* 완료된 방은 흐리게 */
+.chat-room-row--done .chat-room-row__avatar {
+  opacity: 0.6;
+}
+
+.chat-room-row--done .chat-room-row__name,
+.chat-room-row--done .chat-room-row__message,
+.chat-room-row--done .chat-room-row__meta {
+  color: var(--color-gray-300);
+}
+
+/* ---------- C-02 채팅방 ---------- */
+.chat-room {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-room__header {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  /* 다른 화면 상단바와 같은 높이 (키가 작은 화면에서는 위 여백부터 줄여요) */
+  padding: min(59px, 6.75dvh) 20px 0;
+}
+
+.chat-room__back,
+.chat-room__spacer {
+  width: 48px;
+  height: 48px;
+}
+
+.chat-room__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-black);
+}
+
+.chat-room__partner {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chat-room__partner > .panda-avatar {
+  flex-shrink: 0;
+}
+
+.chat-room__partner-text {
+  min-width: 0;
+}
+
+.chat-room__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.4;
+}
+
+.chat-room__level {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.chat-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 24px 0;
+  padding: 12px 16px;
+  border: 3px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-ivory);
+}
+
+.chat-product__food {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-product__food img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chat-product__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-product__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.chat-product__status {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+}
+
+.chat-product__status--trading {
+  color: var(--color-red);
+}
+
+.chat-product__status--done {
+  color: var(--color-gray-600);
+}
+
+.chat-product__complete {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.17px;
+  white-space: nowrap;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 16px;
+}
+
+.chat-messages__note {
+  margin: 4px 0 8px;
+  color: #d3d6ca;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.chat-bubble {
+  max-width: min(300px, 80%);
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+/* 상대: 흰 말풍선, 왼쪽 아래 모서리만 각지게 */
+.chat-bubble--partner {
+  align-self: flex-start;
+  border: 2px solid var(--color-ivory);
+  border-radius: 20px 20px 20px 0;
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* 나: 연두 말풍선, 오른쪽 아래 모서리만 각지게 */
+.chat-bubble--me {
+  align-self: flex-end;
+  border-radius: 20px 20px 0 20px;
+  background: var(--color-main);
+  color: var(--color-black);
+}
+
+.chat-bubble__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.chat-bubble:has(.chat-bubble__image) {
+  padding: 4px;
+}
+
+.chat-bubble__image {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.chat-input-area {
+  position: relative;
+  padding: 8px 20px max(24px, env(safe-area-inset-bottom));
+}
+
+.chat-input-area__error {
+  margin-bottom: 8px;
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-input__attach {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-gray-400);
+}
+
+.chat-input__attach svg {
+  transition: transform 0.15s ease;
+}
+
+/* 메뉴가 열리면 + 가 × 로 */
+.chat-input__attach--open svg {
+  transform: rotate(45deg);
+}
+
+.chat-input__field {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px; /* 16px 미만이면 아이폰에서 입력할 때 화면이 확대돼요 */
+  letter-spacing: -0.16px;
+}
+
+.chat-input__field::placeholder {
+  color: var(--color-gray-400);
+}
+
+.chat-input__field:focus {
+  outline: none;
+  border-color: var(--color-main);
+}
+
+.chat-input__send {
+  flex-shrink: 0;
+  width: 80px;
+  height: 50px;
+  border-radius: var(--radius-input);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  white-space: nowrap;
+}
+
+.chat-input__send:disabled {
+  background: var(--color-gray-200);
+  cursor: default;
+}
+
+.chat-attach {
+  position: absolute;
+  left: 20px;
+  bottom: calc(100% - 8px);
+  z-index: 2;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  box-shadow: 0 6px 20px rgba(46, 46, 46, 0.08);
+}
+
+.chat-attach__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.chat-attach__item:active {
+  background: var(--color-gray-100);
+}
+
+.chat-attach__item img {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- C-03 · C-04 팝업 ---------- */
+.chat-popup {
+  width: 100%;
+  max-width: 354px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--color-white);
+}
+
+.chat-popup__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.chat-popup__food {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-ivory);
+}
+
+.chat-popup__food img {
+  width: 44px;
+  height: 44px;
+}
+
+.chat-popup__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.chat-popup__sub {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.chat-popup__info {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-input);
+  background: var(--color-ivory);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.6;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.chat-popup__error {
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.chat-popup__actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.chat-button {
+  flex: 1;
+  width: 100%;
+  height: 55px;
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chat-button--main {
+  flex: none;
+  background: var(--color-main);
+  box-shadow: 0 4px 0 var(--color-main-dark);
+}
+
+.chat-button--coral {
+  background: var(--color-red);
+}
+
+.chat-button--ghost {
+  border: 3px solid var(--color-gray-100);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+}
+
+.chat-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* C-04 순환 보상 */
+.chat-popup--reward {
+  gap: 14px;
+}
+
+.reward__headline {
+  color: var(--color-red);
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.32px;
+  line-height: 1.4;
+}
+
+.reward__scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+}
+
+.reward__panda {
+  width: 82px;
+  height: 92px;
+}
+
+.reward__panda svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reward__food {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+}
+
+.reward__caption {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.reward__points {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reward__point-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.17px;
+  line-height: 1.5;
+}
+
+.reward__point-title img {
+  width: 24px;
+  height: 24px;
+}
+
+.reward__point-title strong {
+  color: var(--color-main-dark);
+  font-family: var(--font-title);
+  font-size: 20px;
+}
+
+.reward__gauge {
+  width: 100%;
+  height: 19px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: #898e7a;
+}
+
+.reward__gauge-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+}
+
+.reward__point-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+.reward__point-meta > * {
+  white-space: nowrap;
+}
+
+.reward__point-meta strong {
+  margin-left: auto;
+  color: var(--color-black);
+  font-weight: 800;
+}
+
+.reward__next-guide {
+  margin-top: 6px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.reward__next {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reward__next-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+}
+
+/* 이번 거래로 실제로 일어난 것 (레벨업 등)은 연두 테두리 */
+.reward__next-item--on {
+  border-color: var(--color-main);
+}
+
+.reward__next-item img {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.reward__next-title {
+  flex-shrink: 0;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.reward__next-condition {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.4;
+  text-align: right;
+  word-break: keep-all;
+}
+
+.chat-popup--reward .chat-button {
+  margin-top: 6px;
+}
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 370px) {
+  .chat-list__header,
+  .chat-rooms {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .chat-room-row {
+    gap: 12px;
+  }
+
+  .chat-room-row__avatar {
+    --avatar-size: 60px !important;
+  }
+
+  .chat-product {
+    margin: 12px 20px 0;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .chat-product__food {
+    width: 46px;
+    height: 46px;
+  }
+
+  .chat-product__title {
+    font-size: 16px;
+  }
+
+  .chat-product__complete {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .chat-input-area {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .chat-input {
+    gap: 6px;
+  }
+
+  .chat-input__attach {
+    width: 44px;
+  }
+
+  .chat-input__field {
+    padding: 0 12px;
+  }
+
+  .chat-input__send {
+    width: 62px;
+    font-size: 17px;
+  }
+
+  .reward__next-condition {
+    font-size: 13px;
+    text-wrap: balance;
+  }
+
+  .chat-popup,
+  .chat-popup--reward {
+    padding: 24px 18px 20px;
+  }
+
+  .chat-button {
+    font-size: 18px;
+  }
+
+  .reward__next-item {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-height: 760px) {
+  .chat-product__food {
+    width: 46px;
+    height: 46px;
+  }
+
+  .chat-popup--reward {
+    gap: 10px;
+  }
+
+  .reward__headline {
+    font-size: 28px;
+  }
+
+  .reward__panda {
+    width: 68px;
+    height: 76px;
+  }
+}
+
+@media (max-height: 620px) {
+  .reward__panda {
+    width: 56px;
+    height: 62px;
+  }
+
+  .reward__next-item {
+    padding: 6px 12px;
+  }
+}

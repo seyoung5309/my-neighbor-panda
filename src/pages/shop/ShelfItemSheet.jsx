@@ -9,7 +9,7 @@ import {
   markPickSeen,
 } from "../../services/mock/shopApi";
 import { findFood, formatDDay, dDayTone } from "../../constants/foods";
-import { PATHS } from "../../routes/paths";
+import { chatRoomPath } from "../../routes/paths";
 import closeIcon from "../../assets/icons/close.svg";
 import CancelDisplayPopup from "./CancelDisplayPopup";
 import PickPopup from "./PickPopup";
@@ -99,8 +99,8 @@ function ShelfItemSheet({ itemId, initialPickId, onClose, onCanceled, onPicksCha
     try {
       // TODO(API 연결): acceptPick을 실제 백엔드 호출로 바꿔요
       const { chatRoomId } = await acceptPick(pickId);
-      // TODO(채팅 연결): 채팅방 화면이 생기면 그 방으로 바로 보내요 (지금은 채팅 탭)
-      navigate(PATHS.chat, { state: { chatRoomId } });
+      // 수락하면 바로 그 채팅방(C-02)으로 가요
+      navigate(chatRoomPath(chatRoomId));
     } catch {
       setPickError("수락하지 못했어요. 잠시 후 다시 시도해 주세요.");
       setPickSubmitting(null);

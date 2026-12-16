@@ -1,0 +1,197 @@
+/* N-01 알림함 */
+.notifications {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.notifications__top {
+  position: relative;
+}
+
+/* 상단바 오른쪽 "모두 읽음" (상단바 가운데 높이에 맞춰요) */
+.notifications__read-all {
+  position: absolute;
+  right: 16px;
+  top: calc(min(59px, 6.75dvh) + 24px);
+  transform: translateY(-50%);
+  height: 36px;
+  padding: 0 12px;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+}
+
+.notifications__read-all:disabled {
+  color: var(--color-gray-300);
+  cursor: default;
+}
+
+.notifications__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 24px 32px;
+}
+
+.notifications__count {
+  margin-bottom: 12px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+.notifications__status {
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.notifications__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  text-align: left;
+}
+
+.notification--unread {
+  border-color: var(--color-main);
+}
+
+.notification__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-ivory);
+}
+
+.notification--unread .notification__icon {
+  background: var(--color-white);
+}
+
+.notification__icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.notification__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.notification__title {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.17px;
+  line-height: 1.5;
+}
+
+.notification__body {
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  /* 두 줄이 넘으면 … 으로 줄여요 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.notification--unread .notification__title,
+.notification--unread .notification__body {
+  color: var(--color-main-dark);
+}
+
+.notification__time {
+  flex-shrink: 0;
+  align-self: center;
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽어요 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 370px) {
+  .notifications__content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .notification {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .notification__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .notification__icon img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .notification__title {
+    font-size: 16px;
+  }
+
+  .notification__time {
+    font-size: 13px;
+  }
+}

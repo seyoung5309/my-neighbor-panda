@@ -15,7 +15,7 @@ export const PATHS = {
   home: "/home", // 내 상점(메인)
   storage: "/storage", // 보관함
   village: "/village", // V-01 마을
-  chat: "/chat",
+  chat: "/chat", // C-01 채팅 목록
   mypage: "/mypage",
 
   // 메인에서 이동하는 화면들 (아직 자리만 있어요)
@@ -30,6 +30,7 @@ export const PATHS = {
   villageShops: "/village/shops", // V-06 이웃 상점 전체 보기
   villageShop: "/village/shops/:id", // V-02 이웃 상점 (주소를 만들 때는 villageShopPath(id))
   // V-03 상품 상세 · V-04 PICK 확인 · V-05 PICK 보냄은 이웃 상점 위 시트·팝업이라 주소가 없어요
+  chatRoom: "/chat/:id", // C-02 채팅방 (주소를 만들 때는 chatRoomPath(id)). C-03 거래 완료 · C-04 순환 보상은 이 위 팝업이에요
   trades: "/mypage/trades", // 거래 내역 (마이페이지, 아직 자리만 있어요)
   notifications: "/notifications", // N-01 알림함
   collection: "/collection", // K-01 식자재 도감
@@ -43,4 +44,9 @@ export function storageEditPath(id) {
 /** V-02 이웃 상점 주소 만들기: villageShopPath("s-1") → "/village/shops/s-1" */
 export function villageShopPath(id) {
   return PATHS.villageShop.replace(":id", encodeURIComponent(id));
+}
+
+/** C-02 채팅방 주소 만들기: chatRoomPath("room-p-1") → "/chat/room-p-1" */
+export function chatRoomPath(id) {
+  return PATHS.chatRoom.replace(":id", encodeURIComponent(id));
 }

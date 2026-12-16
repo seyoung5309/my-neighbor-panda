@@ -5,6 +5,8 @@
 import { loadSession } from "../authStorage";
 import { DEFAULT_APRON, DEFAULT_CHEEK } from "../../constants/pandaColors";
 import { getDisplayableStorageItems, returnFromDisplay, takeOutForDisplay } from "./storageApi";
+import { openRoomFromPick } from "./chatApi";
+import { findFood } from "../../constants/foods";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -161,7 +163,19 @@ export async function cancelDisplay(id) {
 export async function acceptPick(pickId) {
   await wait(400);
   console.log("[mock] PICK 수락", { pickId });
-  return { chatRoomId: `room-${pickId}` };
+  // 가짜 API끼리: 수락한 PICK으로 채팅방을 만들고, 상품은 거래 신청중으로 바꿔요
+  const detail = Object.values(SHELF_DETAILS).find((d) => d.picks.some((p) => p.id === pickId));
+  const pick = detail?.picks.find((p) => p.id === pickId);
+  if (!pick) throw new Error("PICK을 찾을 수 없어요");
+  detail.status = "trading";
+  const chatRoomId = openRoomFromPick({
+    pickId,
+    nickname: pick.nickname,
+    level: pick.level,
+    color: pick.color,
+    product: { food: detail.food, name: findFood(detail.food).name, quantity: detail.quantity, unit: "개", price: detail.price },
+  });
+  return { chatRoomId };
 }
 
 /** S-05 PICK 거절 */
