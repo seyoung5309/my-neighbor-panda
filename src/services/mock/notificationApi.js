@@ -12,7 +12,7 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
  * - rejected: 내가 보낸 PICK이 거절됨 → 그 이웃 상점 (shopId)
  * - completed: 판매자가 거래를 완료해서 내 마일리지가 빠졌어요 (구매자에게) → 그 채팅방 (roomId)
  * - levelup: 상점 단계가 올라갔어요 → 상점 성장 정보
- * - achievement: 업적 달성 → 식자재 도감
+ * - achievement: 업적 달성 → 업적 (K-03)
  *
  * @typedef {{
  *   id: string,
@@ -90,8 +90,8 @@ const NOTIFICATIONS = [
     id: "n-7",
     type: "achievement",
     title: "업적 달성",
-    body: '"순환 10회"를 달성했어요 · +30\u00a0P',
-    minutesAgo: 60 * 24 * 15,
+    body: '"첫 나눔 성공"을 달성했어요 · 꾸미기 간판',
+    minutesAgo: 60 * 24 * 44, // collectionApi의 첫 나눔 성공 달성일과 같아요
     read: true,
   },
 ];

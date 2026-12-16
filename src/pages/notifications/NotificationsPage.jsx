@@ -23,7 +23,7 @@ const TYPES = {
   rejected: { icon: villageIcon, to: (n) => (n.shopId ? villageShopPath(n.shopId) : PATHS.village) },
   completed: { icon: coinIcon, to: (n) => (n.roomId ? chatRoomPath(n.roomId) : PATHS.chat) },
   levelup: { icon: sproutIcon, to: () => PATHS.shop.growth },
-  achievement: { icon: trophyIcon, to: () => PATHS.collection },
+  achievement: { icon: trophyIcon, to: () => PATHS.achievements },
 };
 
 /**
