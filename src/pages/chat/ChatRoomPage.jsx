@@ -14,6 +14,8 @@ import attachCameraIcon from "../../assets/icons/attachCamera.svg";
 import attachPhotoIcon from "../../assets/icons/attachPhoto.svg";
 import CompleteTradePopup from "./CompleteTradePopup";
 import TradeRewardPopup from "./TradeRewardPopup";
+import CollectionRegisteredPopup from "../collection/CollectionRegisteredPopup";
+import AchievementDonePopup from "../collection/AchievementDonePopup";
 import { TRADE_STATUS_LABEL, avatarColor, openedDayLabel, priceLabel, productTitle } from "./chatText";
 import "../../styles/Chat.css";
 
@@ -38,7 +40,8 @@ function ChatRoomPage() {
   const [sendError, setSendError] = useState("");
   const [attachOpen, setAttachOpen] = useState(false);
 
-  // 팝업 순서: confirm(C-03) → reward(C-04) → levelup(S-08, 단계가 올랐을 때만)
+  // 팝업 순서: confirm(C-03) → reward(C-04) → levelup(S-08) → collection(K-05) → achievement(K-06)
+  // 뒤의 셋은 거래 결과에 그 값이 있을 때만 떠요 (C-04 아래 "1 레벨업 · 2 도감 등록 · 3 업적 달성" 순서)
   const [popup, setPopup] = useState(null);
   const [reward, setReward] = useState(null);
 
@@ -139,7 +142,17 @@ function ChatRoomPage() {
     setPopup("reward");
   };
 
-  const closeReward = () => setPopup(reward?.levelUp ? "levelup" : null);
+  // 지금 팝업 다음에 띄울 것 (값이 없는 단계는 건너뛰어요)
+  const showNextAfter = (current) => {
+    const steps = [
+      ["levelup", reward?.levelUp],
+      ["collection", reward?.collection],
+      ["achievement", reward?.achievement],
+    ];
+    const start = steps.findIndex(([key]) => key === current) + 1;
+    const next = steps.slice(start).find(([, value]) => value);
+    setPopup(next ? next[0] : null);
+  };
 
   return (
     <MobileLayout>
@@ -251,15 +264,27 @@ function ChatRoomPage() {
           <CompleteTradePopup room={room} onClose={() => setPopup(null)} onCompleted={handleCompleted} />
         )}
         {popup === "reward" && reward && (
-          <TradeRewardPopup room={room} reward={reward} myCheek={myCheek} myApron={myApron} onClose={closeReward} />
+          <TradeRewardPopup
+            room={room}
+            reward={reward}
+            myCheek={myCheek}
+            myApron={myApron}
+            onClose={() => showNextAfter("reward")}
+          />
         )}
         {popup === "levelup" && reward?.levelUp && (
           <LevelUpPopup
             level={reward.levelUp.level}
             cheekColor={myCheek}
             apronColor={myApron}
-            onClose={() => setPopup(null)}
+            onClose={() => showNextAfter("levelup")}
           />
+        )}
+        {popup === "collection" && reward?.collection && (
+          <CollectionRegisteredPopup collection={reward.collection} onClose={() => showNextAfter("collection")} />
+        )}
+        {popup === "achievement" && reward?.achievement && (
+          <AchievementDonePopup achievement={reward.achievement} onClose={() => showNextAfter("achievement")} />
         )}
       </main>
     </MobileLayout>

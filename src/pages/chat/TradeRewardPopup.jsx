@@ -17,8 +17,7 @@ const NEXT_STEPS = [
 /**
  * C-04 순환 보상 팝업 (거래 완료 직후).
  * 내 판다 → 식자재 → 이웃 판다 그림, 성장 포인트 게이지, 받은 마일리지를 보여줘요.
- * 레벨업이면 확인을 누른 뒤 S-08 레벨업 팝업이 이어서 떠요.
- * TODO(도감·업적): 도감 등록 · 업적 달성 화면이 생기면 reward.collection / reward.achievement로 이어서 띄워요
+ * 확인을 누르면 값이 있는 것만 차례로 이어서 떠요: S-08 레벨업 → K-05 도감 등록 → K-06 업적 달성.
  *
  * @param {object} room 채팅방 (partner, product)
  * @param {{ point: number, before: number, after: number, coins: number, levelUp, collection, achievement }} reward

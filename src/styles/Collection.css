@@ -608,9 +608,25 @@
   height: 10px;
 }
 
-.collection-popup .collection-card {
-  width: 96px;
+.collection-popup__card {
+  width: 110px;
+  margin: 4px 0 0;
+  padding: 0;
   list-style: none;
+}
+
+.collection-popup__title--large {
+  font-size: 30px;
+  letter-spacing: -0.3px;
+}
+
+.collection-popup--event .collection-popup__desc {
+  font-size: 14px;
+  letter-spacing: -0.14px;
+}
+
+.collection-popup--event .collection-popup__actions {
+  margin-top: 12px;
 }
 
 .collection-popup__actions {
