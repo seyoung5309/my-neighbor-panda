@@ -6,6 +6,7 @@ import "../../styles/Collection.css";
 
 /**
  * K-06 업적 달성 팝업 (C-04 순환 보상 · K-05 도감 등록 뒤)
+ * 보상 포인트는 여기서 바로 주지 않고, 업적 화면(K-04)에서 "달성!"을 눌러야 받아요.
  * @param {{ title: string, description: string, reward: { label: string, point: number } }} achievement
  * @param {() => void} onClose 확인
  */
@@ -27,9 +28,8 @@ function AchievementDonePopup({ achievement, onClose }) {
           {achievement.title}
         </h2>
         <p className="collection-popup__desc">{achievement.description}</p>
-        <span className={`reward-badge ${achievement.reward.point > 0 ? "reward-badge--lime" : "reward-badge--yellow"}`}>
-          {achievement.reward.label}
-        </span>
+        <span className="reward-badge reward-badge--lime">{achievement.reward.label}</span>
+        <p className="collection-popup__hint">업적 보기에서 달성!을 누르면 포인트를 받아요</p>
         <div className="collection-popup__actions">
           <button type="button" className="collection-button collection-button--outline" onClick={() => navigate(PATHS.achievements)}>
             업적 보기

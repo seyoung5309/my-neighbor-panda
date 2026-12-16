@@ -14,12 +14,18 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 // 레벨업 팝업 미리보기: 주소 끝에 ?levelup 을 붙이면 바구니(Lv.2)가 된 직후 상태가 돼요 (예: /home?levelup)
 const PREVIEW_LEVEL_UP = new URLSearchParams(window.location.search).has("levelup");
 // 누적 포인트. 내 상점 경험치 바와 S-07 성장 정보가 같은 값을 써요
-const MY_POINT = PREVIEW_LEVEL_UP ? 62 : 36;
+let myPoint = PREVIEW_LEVEL_UP ? 62 : 36;
 let levelUpSeen = false; // 레벨업 팝업에서 확인을 눌렀는지 (서버가 기억하는 값 흉내)
 
 /** 가짜 API끼리: 내 누적 포인트 (마이페이지 레벨 · 탈퇴 안내가 읽어요) */
 export function getMyPoint() {
-  return MY_POINT;
+  return myPoint;
+}
+
+/** 가짜 API끼리: 업적 보상 포인트를 더해요 (collectionApi.claimAchievementReward). 더한 뒤 누적 포인트를 돌려줘요 */
+export function addMyPoint(point) {
+  myPoint += point;
+  return myPoint;
 }
 
 /**
@@ -40,7 +46,7 @@ export async function getMyShop() {
   return {
     // 가짜 API는 닉네임으로 상점 이름을 만들어요 (실제 서버가 주는 이름을 그대로 보여줘요)
     shopName: `${loadSession()?.user?.nickname ?? "서현이"}네 상점`,
-    point: MY_POINT,
+    point: myPoint,
     coins: getBalance(), // 마을 · 채팅과 같은 지갑 (거래 완료하면 늘어나요)
     // 내 판다 색: 실제 서버는 회원가입 때 저장한 색을 줘요. 가짜 API는 로그인 정보에서 꺼내요
     cheekColor: loadSession()?.user?.cheekColor ?? DEFAULT_CHEEK,
@@ -202,7 +208,7 @@ export async function rejectPick(pickId) {
 export async function getShopGrowth() {
   await wait();
   return {
-    point: MY_POINT,
+    point: myPoint,
     history: [
       { id: "h-1", label: "사과 나눔 완료", point: 10, date: "12월 14일" },
       { id: "h-2", label: "당근 거래 완료", point: 8, date: "12월 12일" },

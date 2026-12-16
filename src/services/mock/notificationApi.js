@@ -90,7 +90,7 @@ const NOTIFICATIONS = [
     id: "n-7",
     type: "achievement",
     title: "업적 달성",
-    body: '"첫 나눔 성공"을 달성했어요 · 꾸미기 간판',
+    body: '"첫 나눔 성공"을 달성했어요 · +10\u00a0P',
     minutesAgo: 60 * 24 * 44, // collectionApi의 첫 나눔 성공 달성일과 같아요
     read: true,
   },
