@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { formatMonthDay } from "../../utils/date";
 import AchievementMedal from "./AchievementMedal";
 import { achievementPercent } from "./collectionText";
@@ -6,11 +6,30 @@ import "../../styles/PricePopup.css"; // .popup-dim 같이 써요
 
 /**
  * K-04 업적 상세 팝업
- * @param {{ title, condition, status, current, goal, unit, achievedAt, reward: { label } }} achievement
+ * 달성했지만 보상을 아직 안 받았으면 "달성!" 버튼 → 누르면 보상 포인트를 받고 버튼이 "닫기"로 바뀌어요.
+ * 진행 중 · 잠김 · 이미 받은 업적은 처음부터 "닫기"예요.
+ *
+ * @param {{ id, title, condition, status, current, goal, unit, achievedAt, reward: { point, label }, claimed }} achievement
+ * @param {(id: string) => Promise<void>} onClaim 보상 받기 (실패하면 에러를 던져요)
  * @param {() => void} onClose 닫기
  */
-function AchievementDetailPopup({ achievement, onClose }) {
+function AchievementDetailPopup({ achievement, onClaim, onClose }) {
   const done = achievement.status === "done";
+  const canClaim = done && !achievement.claimed;
+  const [claiming, setClaiming] = useState(false);
+  const [error, setError] = useState("");
+
+  const claim = async () => {
+    setClaiming(true);
+    setError("");
+    try {
+      await onClaim(achievement.id); // 성공하면 achievement.claimed가 true로 바뀌어서 버튼이 "닫기"가 돼요
+    } catch (e) {
+      setError(e.message || "보상을 받지 못했어요. 다시 눌러 주세요.");
+    } finally {
+      setClaiming(false);
+    }
+  };
   const percent = achievementPercent(achievement);
   // "식자재를 10번 순환시키기 (판매, 나눔, 받기 등)" → 괄호 설명은 다음 줄로 (피그마 K-04)
   const [condition, note] = achievement.condition.split(/ (?=\()/);
@@ -65,13 +84,35 @@ function AchievementDetailPopup({ achievement, onClose }) {
             </dd>
           </div>
           <div className="collection-popup__row">
-            <dt>{done ? "받은 보상" : "받을 보상"}</dt>
+            <dt>{achievement.claimed ? "받은 보상" : "받을 보상"}</dt>
             <dd>{achievement.reward.label}</dd>
           </div>
         </dl>
-        <button type="button" className="collection-button collection-button--main" onClick={onClose} autoFocus>
-          {done ? "달성!" : "닫기"}
-        </button>
+        {achievement.claimed && (
+          <p className="collection-popup__claimed" role="status">
+            {achievement.reward.label}를 받았어요
+          </p>
+        )}
+        {error && (
+          <p className="collection-popup__error" role="alert">
+            {error}
+          </p>
+        )}
+        {canClaim ? (
+          <button
+            type="button"
+            className="collection-button collection-button--main"
+            onClick={claim}
+            disabled={claiming}
+            autoFocus
+          >
+            {claiming ? "받는 중…" : "달성!"}
+          </button>
+        ) : (
+          <button type="button" className="collection-button collection-button--main" onClick={onClose} autoFocus>
+            닫기
+          </button>
+        )}
       </div>
     </div>
   );

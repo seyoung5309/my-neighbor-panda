@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import MobileLayout from "../../layouts/MobileLayout";
 import { Button, TopBar } from "../../components/common";
-import { getAchievements } from "../../services/mock/collectionApi";
+import { claimAchievementReward, getAchievements } from "../../services/mock/collectionApi";
 import CollectionTabs from "./CollectionTabs";
 import AchievementMedal from "./AchievementMedal";
 import AchievementDetailPopup from "./AchievementDetailPopup";
@@ -14,10 +14,10 @@ const FILTERS = [
   { key: "progress", label: "진행 중" }, // 잠긴 업적도 진행 중에 들어가요
 ];
 
-// 보상 배지 색: 달성한 꾸미기 보상은 노랑, 달성한 포인트 보상은 라임, 아직이면 연한 회색 (피그마 K-03)
-function rewardTone({ status, reward }) {
+// 보상 배지 색 (보상은 모두 포인트): 달성했는데 아직 안 받았으면 노랑, 받았으면 라임, 달성 전이면 연한 회색
+function rewardTone({ status, claimed }) {
   if (status !== "done") return "";
-  return reward.point > 0 ? " reward-badge--lime" : " reward-badge--yellow";
+  return claimed ? " reward-badge--lime" : " reward-badge--yellow";
 }
 
 /**
@@ -49,6 +49,16 @@ function AchievementsPage() {
       })
     : [];
   const opened = data?.achievements.find((a) => a.id === openId);
+
+  // K-04 "달성!": 보상을 받으면 그 업적을 받음 상태로 바꿔요 (팝업 버튼이 "닫기"로 바뀌어요)
+  const claim = async (id) => {
+    // TODO(API 연결): claimAchievementReward를 실제 백엔드 호출로 바꿔요
+    await claimAchievementReward(id);
+    setData((prev) => ({
+      ...prev,
+      achievements: prev.achievements.map((a) => (a.id === id ? { ...a, claimed: true } : a)),
+    }));
+  };
 
   return (
     <MobileLayout>
@@ -109,7 +119,7 @@ function AchievementsPage() {
                         type="button"
                         className={`achievement-row${a.status === "done" ? " achievement-row--done" : ""}`}
                         onClick={() => setOpenId(a.id)}
-                        aria-label={`${a.title}, ${achievementSub(a)}, 보상 ${a.reward.label}${a.status === "locked" ? ", 잠김" : ""}`}
+                        aria-label={`${a.title}, ${achievementSub(a)}, 보상 ${a.reward.label}${a.status === "done" && !a.claimed ? " 받기 전" : ""}${a.status === "locked" ? ", 잠김" : ""}`}
                       >
                         <AchievementMedal status={a.status} />
                         <span className="achievement-row__body">
@@ -136,7 +146,7 @@ function AchievementsPage() {
         </div>
       </div>
 
-      {opened && <AchievementDetailPopup achievement={opened} onClose={() => setOpenId(null)} />}
+      {opened && <AchievementDetailPopup achievement={opened} onClaim={claim} onClose={() => setOpenId(null)} />}
     </MobileLayout>
   );
 }

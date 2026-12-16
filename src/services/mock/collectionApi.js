@@ -8,6 +8,7 @@
 
 import { CATEGORIES, FOOD_CATALOG } from "../../constants/foodCatalog";
 import { addDays, today } from "../../utils/date";
+import { addMyPoint } from "./shopApi";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -47,8 +48,9 @@ const collected = new Map([
 // 순환 통계 (마이페이지 M-01 "식량 순환 · 나눔"도 여기 숫자를 써요)
 const stats = { cycleCount: 9, shareCount: 4, noWasteDays: 12 };
 
-// 업적. tone은 받는 보상 배지 색 (yellow 꾸미기 · lime 포인트 · light 아직 못 받음)
-// TODO(API 연결): 업적 목록·조건·보상은 백엔드가 정해서 내려줘요. 피그마 K-03 예시 그대로 넣었어요.
+// 업적. 보상은 모두 성장 포인트예요 (꾸미기 간판 같은 아이템 보상은 없어요, 2026-12-16 결정).
+// 달성하면 바로 주지 않고, K-04 상세에서 "달성!" 버튼을 눌러야 포인트를 받아요.
+// TODO(API 연결): 업적 목록·조건·보상 포인트는 백엔드가 정해서 내려줘요. 제목·조건은 피그마 K-03 예시, 포인트는 임시값이에요.
 const ACHIEVEMENTS = [
   {
     id: "first-share",
@@ -58,7 +60,7 @@ const ACHIEVEMENTS = [
     unit: "회",
     goal: 1,
     progress: () => Math.min(stats.shareCount, 1),
-    reward: { label: "꾸미기 간판", point: 0 },
+    rewardPoint: 10,
   },
   {
     id: "cycle-10",
@@ -68,7 +70,7 @@ const ACHIEVEMENTS = [
     unit: "회",
     goal: 10,
     progress: () => stats.cycleCount,
-    reward: { label: "+30 P", point: 30 },
+    rewardPoint: 30,
   },
   {
     id: "collection-20",
@@ -78,7 +80,7 @@ const ACHIEVEMENTS = [
     unit: "종",
     goal: 20,
     progress: () => collected.size,
-    reward: { label: "특별 배지", point: 0 },
+    rewardPoint: 50,
   },
   {
     id: "cycle-100",
@@ -88,7 +90,7 @@ const ACHIEVEMENTS = [
     unit: "회",
     goal: 100,
     progress: () => stats.cycleCount,
-    reward: { label: "마켓 간판", point: 0 },
+    rewardPoint: 100,
   },
   {
     id: "no-waste-month",
@@ -98,13 +100,20 @@ const ACHIEVEMENTS = [
     unit: "일",
     goal: 30,
     progress: () => stats.noWasteDays,
-    reward: { label: "황금 바구니", point: 0 },
+    rewardPoint: 50,
     // 피그마 K-03: 잠긴 업적(회색 배지 + 자물쇠). 폐기율 기준이 아직 제안안이라 잠가 뒀어요
     locked: true,
   },
 ];
 // 달성한 날 (업적 id → "YYYY-MM-DD")
 const achievedAt = { "first-share": addDays(-44) };
+// 보상을 받은 업적 (K-04에서 "달성!"을 눌렀는지)
+const claimed = new Set(["first-share"]);
+
+/** 보상 모양: { point: 30, label: "+30 P" } */
+function rewardOf(item) {
+  return { point: item.rewardPoint, label: `+${item.rewardPoint} P` };
+}
 
 /** 업적 하나를 화면용 모양으로 */
 function toAchievement(item) {
@@ -120,7 +129,8 @@ function toAchievement(item) {
     goal: item.goal,
     unit: item.unit,
     achievedAt: achievedAt[item.id] ?? null,
-    reward: { ...item.reward },
+    reward: rewardOf(item),
+    claimed: claimed.has(item.id), // 달성했고 보상까지 받았으면 true
   };
 }
 
@@ -177,6 +187,7 @@ export async function markCollectionSeen(no) {
 
 /**
  * K-03 업적 목록 (피그마 순서: 달성 → 진행 중 → 잠김)
+ * 업적 하나: { id, title, condition, description, status, current, goal, unit, achievedAt, reward: { point, label }, claimed }
  * @returns {Promise<{ done: number, inProgress: number, achievements: ReturnType<typeof toAchievement>[] }>}
  */
 export async function getAchievements() {
@@ -232,9 +243,24 @@ export function recordTrade({ food, price, partner }) {
     if (achievedAt[item.id] || item.locked || item.progress() < item.goal) return;
     achievedAt[item.id] = today();
     if (!achievement) {
-      achievement = { id: item.id, title: item.title, description: item.description, reward: { ...item.reward } };
+      achievement = { id: item.id, title: item.title, description: item.description, reward: rewardOf(item) };
     }
   });
 
   return { collection, achievement };
+}
+
+/**
+ * K-04 "달성!" 버튼: 달성한 업적의 보상 포인트를 받아요 (POST /achievements/:id/claim 같은 API).
+ * 아직 달성 전이거나 이미 받았으면 서버가 400으로 거절해요.
+ * @returns {Promise<{ id: string, point: number, totalPoint: number }>} 받은 포인트와 받은 뒤 내 누적 포인트
+ */
+export async function claimAchievementReward(id) {
+  await wait(300);
+  const item = ACHIEVEMENTS.find((a) => a.id === id);
+  if (!item || !achievedAt[id]) throw new Error("아직 달성하지 않은 업적이에요");
+  if (claimed.has(id)) throw new Error("이미 보상을 받은 업적이에요");
+  claimed.add(id);
+  const totalPoint = addMyPoint(item.rewardPoint);
+  return { id, point: item.rewardPoint, totalPoint };
 }

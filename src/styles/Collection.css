@@ -377,7 +377,7 @@
   word-break: keep-all;
 }
 
-/* 보상 배지: 노랑(꾸미기) · 라임(포인트) · 연한(아직) */
+/* 보상 배지 (모두 포인트): 노랑(달성, 받기 전) · 라임(받음) · 연한(달성 전) */
 .reward-badge {
   flex: none;
   padding: 2px 7px;
@@ -591,6 +591,38 @@
   font-weight: 700;
   text-align: right;
   word-break: keep-all;
+}
+
+/* K-04 보상 받음 · 실패, K-06 안내 */
+.collection-popup__claimed {
+  color: var(--color-main-dark);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+.collection-popup__error {
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.collection-popup__hint {
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.collection-button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 /* K-05 수집률 줄 (팝업 안이라 조금 작게) */
