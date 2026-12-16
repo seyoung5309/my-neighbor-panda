@@ -28,6 +28,7 @@ const PURCHASE_PICKS = [
  * 화면 위쪽(상단바)은 각 페이지가 그리고, 이 컴포넌트는 입력칸과 아래 버튼을 그려요.
  *
  * @param {object} initial 처음 값 { name, category, sub, quantity, storage, purchasedAt, expiresAt }
+ * @param {string[]} [suggestions] 사진으로 받은 AI 추천 품목 이름 (등록할 때만. 높은 순)
  * @param {string | null} photoUrl 등록할 때 찍은 사진 (도감 그림이 없을 때 보여요)
  * @param {string} submitLabel 버튼 글자 ("보관함에 넣기" / "저장하기")
  * @param {{ current: number, total: number }} [progress] 진행바 (등록할 때만)
@@ -35,7 +36,7 @@ const PURCHASE_PICKS = [
  * @param {string} [error] 저장 실패 문구
  * @param {(values) => void} onSubmit 검사를 통과한 값 { name, food, collectionNo, category, sub, quantity, storage, purchasedAt, expiresAt }
  */
-function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, error, onSubmit }) {
+function StorageForm({ initial, suggestions = [], photoUrl, submitLabel, progress, submitting, error, onSubmit }) {
   const [name, setName] = useState(initial.name ?? "");
   const [category, setCategory] = useState(initial.category ?? "");
   const [sub, setSub] = useState(initial.sub ?? "");
@@ -46,7 +47,10 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
 
   // 이름이 도감 품목과 같으면 그림·도감 번호를 연결해요
   const catalogItem = findCatalogItem(name);
-  const variants = catalogItem ? catalogGroup(catalogItem.group) : [];
+  const variants = catalogItem ? catalogGroup(catalogItem.group).map((item) => item.name) : [];
+  // 품목 고르기 칩: 이름이 비었거나 AI 추천 중 하나면 추천을, 직접 다른 이름을 쓰면 그 묶음 품목을 보여줘요
+  const showSuggestions = suggestions.length > 0 && (!name.trim() || suggestions.includes(name.trim()));
+  const pickNames = showSuggestions ? suggestions : variants;
   const food = findFood(catalogItem?.food);
   const thumbnail = food.icon ?? photoUrl;
 
@@ -57,12 +61,14 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
     setSub(item.sub);
   };
 
-  const handleNameChange = (e) => {
-    const value = e.target.value;
+  // 칩을 누르면 도감 품목은 분류까지, 도감에 없는 이름은 이름만 채워요
+  const pickName = (value) => {
     const match = findCatalogItem(value);
     if (match) linkCatalog(match);
     else setName(value);
   };
+
+  const handleNameChange = (e) => pickName(e.target.value);
 
   const handleCategory = (value) => {
     setCategory(value);
@@ -127,12 +133,12 @@ function StorageForm({ initial, photoUrl, submitLabel, progress, submitting, err
             </div>
           </div>
 
-          {variants.length > 1 && (
+          {(showSuggestions || pickNames.length > 1) && (
             <div className="pantry-form__variants">
               <span className="pantry-form__variants-label">품목 고르기</span>
-              {variants.map((item) => (
-                <Chip key={item.name} active={item.name === name} onClick={() => linkCatalog(item)}>
-                  {item.name}
+              {pickNames.map((value) => (
+                <Chip key={value} active={value === name.trim()} onClick={() => pickName(value)}>
+                  {value}
                 </Chip>
               ))}
             </div>

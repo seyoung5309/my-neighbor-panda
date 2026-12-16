@@ -57,16 +57,26 @@ export async function getStorageItem(id) {
 }
 
 /**
- * P-02 사진 → 이름·소비기한 추측
- * TODO(API 연결): 백엔드가 사진을 읽어 주면 여기서 사진을 올리고 결과를 받아요.
- * 가짜 API는 계란이라고 추측해요. 못 알아보면 null을 돌려줘서 직접 입력하게 해요.
+ * P-02 사진 → AI 추천 품목 · 소비기한 추측
+ * TODO(API 연결): POST /storage/recognize 에 사진(FormData "photo")을 올리고 결과를 받아요.
+ * 백엔드가 AI에게 "도감 품목 목록 안에서만 골라 줘"라고 물어보고, 후보를 확신도 순으로 돌려줘요.
+ * 화면 쪽 규칙(몇 개 보여줄지, 언제 이름을 미리 넣을지)은 pages/storage/suggestions.js에 있어요.
+ * 가짜 API는 계란 사진이라고 추측해요. 못 알아보면 candidates를 빈 배열로 줘서 직접 입력하게 해요.
  * @param {File} photo
- * @returns {Promise<{ name: string, expiresAt: string } | null>}
+ * @returns {Promise<{ candidates: { name: string, confidence: number }[], expiresAt: string | null }>}
+ *   confidence: 0~1 (AI 확신도), expiresAt: 추천 소비기한 "YYYY-MM-DD" (모르면 null)
  */
 export async function recognizePhoto(photo) {
-  await wait(500);
+  await wait(800);
   console.log("[mock] 사진 인식 요청", photo?.name);
-  return { name: "계란", expiresAt: addDays(12) };
+  return {
+    candidates: [
+      { name: "계란", confidence: 0.92 },
+      { name: "메추리알", confidence: 0.41 },
+      { name: "오리알", confidence: 0.12 },
+    ],
+    expiresAt: addDays(12),
+  };
 }
 
 /**

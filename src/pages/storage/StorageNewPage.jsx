@@ -8,6 +8,7 @@ import { today } from "../../utils/date";
 import { PATHS } from "../../routes/paths";
 import cameraIcon from "../../assets/icons/cameraLine.svg";
 import StorageForm from "./StorageForm";
+import { toSuggestions } from "./suggestions";
 import "../../styles/Storage.css";
 
 /**
@@ -23,6 +24,7 @@ function StorageNewPage() {
   const [photo, setPhoto] = useState(null); // { file, url }
   const [reading, setReading] = useState(false); // 사진 읽는 중
   const [initial, setInitial] = useState(null); // P-03 처음 값
+  const [suggestions, setSuggestions] = useState([]); // AI 추천 품목 이름 (품목 고르기 칩)
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -37,23 +39,25 @@ function StorageNewPage() {
 
   const goInfo = async () => {
     setReading(true);
-    let guess;
+    let result;
     try {
       // TODO(API 연결): recognizePhoto를 실제 사진 인식 API로 바꿔요 (실패해도 직접 입력하면 돼요)
-      guess = await recognizePhoto(photo.file);
+      result = await recognizePhoto(photo.file);
     } catch {
-      guess = null;
+      result = null;
     }
-    const match = guess ? findCatalogItem(guess.name) : null;
+    const suggestion = toSuggestions(result);
+    const match = suggestion.best ? findCatalogItem(suggestion.best) : null;
     setInitial({
-      name: guess?.name ?? "",
+      name: suggestion.best ?? "",
       category: match?.category ?? "",
       sub: match?.sub ?? "",
       quantity: 1,
       storage: "냉장",
       purchasedAt: today(),
-      expiresAt: guess?.expiresAt ?? "",
+      expiresAt: suggestion.expiresAt,
     });
+    setSuggestions(suggestion.names);
     setReading(false);
     setStep(2);
   };
@@ -78,6 +82,7 @@ function StorageNewPage() {
           <TopBar title="식자재 정보" onBack={() => setStep(1)} />
           <StorageForm
             initial={initial}
+            suggestions={suggestions}
             photoUrl={photo?.url ?? null}
             submitLabel="보관함에 넣기"
             progress={{ current: 2, total: 2 }}
