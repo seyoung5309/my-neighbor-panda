@@ -17,6 +17,9 @@ import ShopGrowthPage from "./pages/shop/ShopGrowthPage.jsx";
 import StoragePage from "./pages/storage/StoragePage.jsx";
 import StorageNewPage from "./pages/storage/StorageNewPage.jsx";
 import StorageEditPage from "./pages/storage/StorageEditPage.jsx";
+import VillagePage from "./pages/village/VillagePage.jsx";
+import VillageShopsPage from "./pages/village/VillageShopsPage.jsx";
+import NeighborShopPage from "./pages/village/NeighborShopPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -48,7 +51,9 @@ function App() {
             <Route element={<TabLayout />}>
               <Route path={PATHS.home} element={<MyShopPage />} />
               <Route path={PATHS.storage} element={<StoragePage />} />
-              <Route path={PATHS.village} element={<PlaceholderPage title="마을" tab />} />
+              <Route path={PATHS.village} element={<VillagePage />} />
+              {/* V-02 이웃 상점은 피그마에서 탭바가 보여서 탭 화면 안에 둬요 (마을 탭이 켜져요) */}
+              <Route path={PATHS.villageShop} element={<NeighborShopPage />} />
               <Route path={PATHS.chat} element={<PlaceholderPage title="채팅" tab />} />
               <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" tab />} />
             </Route>
@@ -58,6 +63,8 @@ function App() {
             <Route path={PATHS.shop.growth} element={<ShopGrowthPage />} />
             <Route path={PATHS.storageNew} element={<StorageNewPage />} />
             <Route path={PATHS.storageEdit} element={<StorageEditPage />} />
+            <Route path={PATHS.villageShops} element={<VillageShopsPage />} />
+            <Route path={PATHS.trades} element={<PlaceholderPage title="거래 내역" />} />
             <Route path={PATHS.notifications} element={<PlaceholderPage title="알림함" />} />
             <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
           </Route>

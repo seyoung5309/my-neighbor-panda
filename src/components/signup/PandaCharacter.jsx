@@ -20,8 +20,9 @@ const ORIGINAL_APRON = /#B3E820/gi;
  *
  * @param {string} cheekColor 볼 색 key (pandaColors.js)
  * @param {string} apronColor 앞치마 색 key
+ * @param {string} [label] 화면 읽기 프로그램이 읽는 이름 (이웃 판다일 때 바꿔요)
  */
-function PandaCharacter({ cheekColor, apronColor, className = "" }) {
+function PandaCharacter({ cheekColor, apronColor, className = "", label = "내 판다 캐릭터" }) {
   const cheek = findColor(cheekColor).hex;
   const apron = findColor(apronColor).hex;
 
@@ -49,7 +50,7 @@ function PandaCharacter({ cheekColor, apronColor, className = "" }) {
     <div
       className={`panda-character ${className}`}
       role="img"
-      aria-label="내 판다 캐릭터"
+      aria-label={label}
       // 우리 프로젝트 assets 폴더의 SVG만 넣기 때문에 안전해요
       dangerouslySetInnerHTML={{ __html: svg }}
     />

@@ -1,0 +1,1023 @@
+/* 마을 V-01~06 */
+
+/* ---------- 공통 ---------- */
+.village-page {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 탭 화면 안(V-02)에서는 TabLayout이 높이를 정해요 */
+.village-page--tab {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.village-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.village-badge--coral,
+.village-badge--trading {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.village-badge--waiting {
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+.village-badge--done,
+.village-badge--soft {
+  background: #f0f2ed;
+  color: #6a6d62;
+}
+
+.village-badge--ink {
+  background: #6a6d62;
+  color: var(--color-white);
+}
+
+.village-badge--yellow {
+  background: #ffee2e;
+  color: #6a6d62;
+}
+
+.village-button {
+  flex: 1;
+  width: 100%;
+  height: 55px;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+  box-shadow: 0 4px 0 var(--color-main-dark);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.village-button:disabled {
+  background: var(--color-gray-200);
+  box-shadow: none;
+  cursor: default;
+}
+
+.village-button--ghost {
+  border: 3px solid var(--color-gray-100);
+  background: var(--color-white);
+  box-shadow: none;
+  color: var(--color-gray-600);
+}
+
+.village-button--ghost:disabled {
+  background: var(--color-white);
+}
+
+.village__status-text,
+.village__empty {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.village__empty {
+  padding: 24px 0;
+}
+
+.village__status-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 24px 0;
+}
+
+/* 여러 줄 안내 글: 단어 중간에서 끊기지 않고, 줄 길이가 고르게 나뉘어요 */
+.village__status-text,
+.village__empty,
+.product-sheet__guide,
+.village-popup__title,
+.village-popup__guide,
+.village-popup__desc,
+.village-popup__error {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.village-popup__line {
+  display: block;
+  text-wrap: balance;
+}
+
+/* ---------- V-01 마을 ---------- */
+.village {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 60px 24px 20px;
+}
+
+.village--status {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.village__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.village__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+.village__meta {
+  color: var(--color-gray-300);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.village__coins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+.village__coins img {
+  width: 29px;
+  height: 29px;
+}
+
+/* 지도: 배경 그림은 지도 크기에 맞춰 늘어나고, 상점 자리는 % 위치라 같이 따라가요 */
+.village-map {
+  position: relative;
+  flex-shrink: 0;
+  height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--scene) 43% 48% / 102% auto no-repeat, var(--color-main);
+}
+
+.map-shop {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  /* left/top이 동그라미 가운데가 되도록 */
+  transform: translate(-50%, -29px);
+  transform-origin: 50% 29px;
+}
+
+.map-shop__circle {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-black);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.map-shop__circle img {
+  width: 40px;
+  height: 31px;
+  object-fit: contain;
+}
+
+.map-shop__new {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.map-shop__name {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.map-shop--mine .map-shop__circle {
+  border-color: var(--color-white);
+  background: var(--color-main);
+}
+
+.map-shop--mine .map-shop__name {
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+.village__new {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.village__section-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.village__section-title {
+  white-space: nowrap;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.village__more {
+  white-space: nowrap;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+/* 상점 한 줄 (V-01, V-06) */
+.shop-list,
+.product-list {
+  list-style: none;
+}
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-list--loading {
+  opacity: 0.5;
+}
+
+.shop-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+}
+
+.shop-row__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-ivory);
+}
+
+.shop-row__icon img {
+  width: 36px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.shop-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-row__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.shop-row__meta {
+  overflow: hidden;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shop-row__chevron {
+  flex-shrink: 0;
+  color: var(--color-gray-600);
+}
+
+/* ---------- V-06 이웃 상점 전체 보기 ---------- */
+.village-shops {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 24px 24px;
+}
+
+.village-shops__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.village-shops__meta {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.village-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.village-chip {
+  padding: 6px 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+}
+
+.village-chip--active {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-gray-100);
+  font-weight: 700;
+}
+
+/* ---------- V-02 이웃 상점 ---------- */
+.neighbor-shop {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 24px 20px;
+}
+
+.yard {
+  position: relative;
+  flex-shrink: 0;
+  height: 200px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--scene) 50% 46% / 101.7% auto no-repeat, #f1fad3;
+}
+
+.yard__panda {
+  position: absolute;
+  left: 17%;
+  top: 34px;
+  width: 82px;
+  height: 96px;
+}
+
+.yard__panda svg {
+  width: 100%;
+  height: 100%;
+}
+
+.yard__shop {
+  position: absolute;
+  left: 42.4%;
+  top: 30px;
+  width: 150px;
+  height: 116px;
+  object-fit: contain;
+}
+
+.yard__owner {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+}
+
+.yard__avatar {
+  flex-shrink: 0;
+  border: 2px solid var(--color-ivory);
+}
+
+.yard__owner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.yard__owner-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.yard__owner-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.neighbor-shop__shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.neighbor-shop__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+}
+
+.product-row--blocked {
+  opacity: 0.6;
+}
+
+.product-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.product-row__icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--color-ivory);
+}
+
+.product-row__icon img {
+  width: 36px;
+  height: 36px;
+}
+
+.product-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-row__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 자리가 모자라면 배지가 D-day 아래 줄로 내려가요 (가격·버튼과 겹치지 않게) */
+.product-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.product-row__d-day {
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+}
+
+/* 가격 + PICK 버튼. 좁은 화면에서는 위아래로 쌓아서 이름 칸 자리를 넓혀요 */
+.product-row__side {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-row__price {
+  flex-shrink: 0;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pick-button {
+  flex-shrink: 0;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pick-button--off {
+  background: var(--color-gray-200);
+}
+
+/* ---------- V-03 상품 상세 시트 (.item-sheet 바탕은 ShelfItemSheet.css) ---------- */
+.product-sheet {
+  gap: 12px;
+}
+
+.product-sheet__close {
+  align-self: flex-end;
+}
+
+.product-sheet__photo {
+  position: relative;
+  flex-shrink: 0;
+  height: 182px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  background: var(--color-ivory);
+}
+
+.product-sheet__photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-sheet__photo-icon {
+  width: 96px;
+  height: 96px;
+}
+
+.product-sheet__photo-badge {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+}
+
+.product-sheet__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-sheet__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.5;
+}
+
+.product-sheet__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.product-sheet__seller {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.product-sheet__guide {
+  margin-top: 12px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.product-sheet .village-button {
+  flex: none;
+  margin-top: 12px;
+}
+
+/* ---------- V-04 · V-05 팝업 (.popup-dim은 PricePopup.css) ---------- */
+.village-popup {
+  width: 100%;
+  max-width: 354px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--color-white);
+}
+
+.village-popup__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.village-popup__food {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-ivory);
+}
+
+.village-popup__food img {
+  width: 44px;
+  height: 44px;
+}
+
+.village-popup__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 26px;
+}
+
+.village-popup__sub {
+  margin-top: 4px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.village-popup__guide,
+.village-popup__desc {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.village-popup__desc {
+  margin-top: 4px;
+  color: #6a6d62;
+  font-size: 15px;
+}
+
+.village-popup__error {
+  color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.village-popup__actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pick-price {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-input);
+  background: var(--color-ivory);
+}
+
+.pick-price__row {
+  display: flex;
+  flex-wrap: wrap; /* 좁으면 금액이 아래 줄 오른쪽으로 내려가요 */
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pick-price__row dt {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+.pick-price__coin {
+  width: 29px;
+  height: 29px;
+}
+
+.pick-price__row dd {
+  margin-left: auto;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pick-price__row dd.pick-price__short {
+  color: var(--color-red);
+}
+
+/* V-05 */
+.village-popup--sent {
+  gap: 32px;
+}
+
+.village-popup__pin {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.village-popup__pin img {
+  width: 23px;
+  height: 37px;
+}
+
+.village-popup--sent .village-popup__title {
+  line-height: 1.5;
+}
+
+.village-popup__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.village-popup__sent-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.village-popup__sent-actions .village-button {
+  flex: none;
+}
+
+.village-popup__link {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+/* ---------- 작은 화면: 지도·마당을 줄여 한 화면에 더 들어오게 ---------- */
+@media (max-height: 760px) {
+  .village {
+    padding-top: 32px;
+    gap: 10px;
+  }
+
+  .village-map {
+    height: 240px;
+  }
+
+  .map-shop {
+    transform: translate(-50%, -29px) scale(0.82);
+  }
+
+  .yard {
+    height: 180px;
+  }
+
+  .yard__panda {
+    top: 12px;
+    width: 72px;
+    height: 84px;
+  }
+
+  .yard__shop {
+    top: 14px;
+    height: 96px;
+  }
+
+  .product-sheet__photo {
+    height: 140px;
+  }
+}
+
+@media (max-width: 400px) {
+  .product-row__side {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .product-row__price {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 370px) {
+  .product-row,
+  .product-row__main {
+    gap: 8px;
+  }
+
+  .product-row__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .product-row__icon img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .product-row__name,
+  /* 가격 + PICK 버튼. 좁은 화면에서는 위아래로 쌓아서 이름 칸 자리를 넓혀요 */
+.product-row__side {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-row__price {
+    font-size: 16px;
+  }
+
+  .pick-button {
+    padding: 0 10px;
+    font-size: 16px;
+  }
+
+  .pick-price {
+    padding: 12px 14px;
+  }
+
+  .village-button {
+    padding: 0 8px;
+    font-size: 18px;
+  }
+
+  .village__section-title {
+    font-size: 16px;
+  }
+
+  .village__more {
+    font-size: 13px;
+  }
+
+  .pick-price__row dd {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 340px) {
+  .village-popup {
+    padding: 24px 18px 20px;
+  }
+
+  .village-button {
+    font-size: 16px;
+  }
+}

@@ -14,7 +14,7 @@ export const PATHS = {
   // 하단 탭 화면들
   home: "/home", // 내 상점(메인)
   storage: "/storage", // 보관함
-  village: "/village", // 마을
+  village: "/village", // V-01 마을
   chat: "/chat",
   mypage: "/mypage",
 
@@ -27,6 +27,10 @@ export const PATHS = {
   storageNew: "/storage/new", // P-02 식자재 등록: 사진 → P-03 정보 입력 (한 화면 안에서 단계가 바뀌어요)
   storageEdit: "/storage/:id/edit", // P-06 식자재 수정 (주소를 만들 때는 storageEditPath(id))
   // P-01 보관함 위의 P-04 등록 완료 · P-05 상세 · P-07 삭제 확인은 팝업·시트라 주소가 없어요
+  villageShops: "/village/shops", // V-06 이웃 상점 전체 보기
+  villageShop: "/village/shops/:id", // V-02 이웃 상점 (주소를 만들 때는 villageShopPath(id))
+  // V-03 상품 상세 · V-04 PICK 확인 · V-05 PICK 보냄은 이웃 상점 위 시트·팝업이라 주소가 없어요
+  trades: "/mypage/trades", // 거래 내역 (마이페이지, 아직 자리만 있어요)
   notifications: "/notifications", // N-01 알림함
   collection: "/collection", // K-01 식자재 도감
 };
@@ -34,4 +38,9 @@ export const PATHS = {
 /** P-06 식자재 수정 주소 만들기: storageEditPath("f-2") → "/storage/f-2/edit" */
 export function storageEditPath(id) {
   return PATHS.storageEdit.replace(":id", encodeURIComponent(id));
+}
+
+/** V-02 이웃 상점 주소 만들기: villageShopPath("s-1") → "/village/shops/s-1" */
+export function villageShopPath(id) {
+  return PATHS.villageShop.replace(":id", encodeURIComponent(id));
 }
