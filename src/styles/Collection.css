@@ -1,0 +1,683 @@
+/* 컬렉션 K-01~06: 식자재 도감 · 업적 (피그마 최종UI 291:2898 ~ 291:3260) */
+
+/* ---------- 화면 틀 (K-01 · K-03) ---------- */
+.collection {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.collection__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 24px 32px;
+}
+
+/* 스크롤 영역 안에서 칩 줄·목록이 눌려 줄어들지 않게 */
+.collection__content > * {
+  flex: none;
+}
+
+.collection-status {
+  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ---------- 도감 / 업적 탭 (피그마 180 : 168) ---------- */
+.collection-tabs {
+  display: grid;
+  grid-template-columns: 180fr 168fr;
+  gap: 8px;
+}
+
+.collection-tabs__tab {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-ivory);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.collection-tabs__tab--active {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+/* ---------- 칩 (분류 · 업적 필터) ---------- */
+.collection-chips {
+  display: flex;
+  gap: 6px;
+  margin: 4px -24px 0;
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.collection-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-chip {
+  flex: none;
+  height: 40px;
+  padding: 0 12px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.collection-chip--active {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-gray-100);
+  font-weight: 700;
+}
+
+/* ---------- K-01 수집률 ---------- */
+.collection-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.collection-progress__count {
+  flex: none;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.collection-progress__bar {
+  flex: 1;
+  min-width: 0;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-200);
+}
+
+.collection-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+}
+
+.collection-progress__percent {
+  flex: none;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+/* ---------- K-01 도감 칸 (3열, 110 × 124) ---------- */
+.collection-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.collection-card {
+  position: relative;
+  height: 124px;
+}
+
+.collection-card__button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 23px 4px 0;
+  border: 3px solid var(--color-ivory);
+  border-radius: 16px;
+  background: var(--color-white);
+  text-align: center;
+}
+
+.collection-card__no {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.collection-card__new {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+}
+
+.collection-card__icon {
+  width: 54px;
+  height: 54px;
+  flex: none;
+}
+
+.collection-card__name {
+  margin-top: 8px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.16px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 아직 모르는 칸 */
+.collection-card--locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+  border: 2px solid var(--color-ivory);
+  border-radius: 16px;
+  background: var(--color-ivory);
+}
+
+.collection-card--locked .collection-card__no {
+  top: 6px;
+  left: 8px;
+  color: var(--color-gray-400);
+}
+
+.collection-card__question {
+  color: var(--color-gray-300);
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.32px;
+  line-height: 1.5;
+}
+
+.collection-card--locked .collection-card__name {
+  margin-top: 10px;
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.14px;
+}
+
+/* ---------- K-03 업적 ---------- */
+.achievement-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.achievement-summary__text {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.achievement-summary .collection-chips {
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.achievement-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--color-ivory);
+  border-radius: 16px;
+  background: var(--color-white);
+  text-align: left;
+}
+
+.achievement-row--done {
+  border-color: var(--color-main);
+}
+
+.achievement-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.achievement-row__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.achievement-row--done .achievement-row__title {
+  color: var(--color-main);
+}
+
+.achievement-row__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.achievement-bar {
+  width: 100%;
+  max-width: 150px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-200);
+}
+
+.achievement-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-main);
+}
+
+.achievement-row__sub {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.achievement-footnote {
+  margin-top: 8px;
+  color: var(--color-gray-400);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 보상 배지: 노랑(꾸미기) · 라임(포인트) · 연한(아직) */
+.reward-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: #f0f2ed;
+  color: #6a6d62;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.reward-badge--yellow {
+  background: var(--color-sub);
+}
+
+.reward-badge--lime {
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+/* 메달 그림 (배지 + 트로피/자물쇠) */
+.achievement-medal {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 50px;
+}
+
+.achievement-medal__badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 46px;
+}
+
+.achievement-medal__icon {
+  position: absolute;
+  top: 14.6px;
+  left: 10.6px;
+  width: 20.7px;
+  height: 20.7px;
+}
+
+.achievement-medal--large {
+  width: 84px;
+  height: 92px;
+}
+
+.achievement-medal--large .achievement-medal__badge {
+  width: 84px;
+  height: 92px;
+}
+
+.achievement-medal--large .achievement-medal__icon {
+  top: 29px;
+  left: 21px;
+  width: 42px;
+  height: 42px;
+}
+
+/* ---------- 팝업 (K-02 · K-04 · K-05 · K-06) ---------- */
+.collection-popup {
+  width: 100%;
+  max-width: 354px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--color-white);
+  text-align: center;
+}
+
+.collection-popup__no {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+}
+
+.collection-popup__icon {
+  width: 74px;
+  height: 74px;
+  margin: 4px 0;
+}
+
+.collection-popup__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.collection-popup__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.collection-popup__headline {
+  color: var(--color-red);
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.collection-popup__label {
+  color: var(--color-gray-600);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.collection-popup__pill {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-200);
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.collection-popup__desc {
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.collection-popup__condition {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.5;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.collection-popup__condition strong {
+  font-weight: 800;
+}
+
+.collection-popup__bar {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-200);
+}
+
+.collection-popup__rows {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0;
+  padding: 0 8px;
+}
+
+.collection-popup__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  line-height: 1.6;
+}
+
+.collection-popup__row dt {
+  flex: none;
+  color: var(--color-gray-600);
+}
+
+.collection-popup__row dd {
+  min-width: 0;
+  color: var(--color-black);
+  font-weight: 700;
+  text-align: right;
+  word-break: keep-all;
+}
+
+/* K-05 수집률 줄 (팝업 안이라 조금 작게) */
+.collection-popup .collection-progress {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.collection-popup .collection-progress__count {
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.collection-popup .collection-progress__bar {
+  height: 10px;
+}
+
+.collection-popup .collection-card {
+  width: 96px;
+  list-style: none;
+}
+
+.collection-popup__actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.collection-button {
+  flex: 1;
+  min-width: 0;
+  height: 55px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.collection-button--main {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--color-main);
+  box-shadow: 0 4px 0 var(--color-main-dark);
+  color: var(--color-white);
+}
+
+.collection-popup__actions .collection-button--main {
+  margin-top: 0;
+}
+
+.collection-button--outline {
+  border: 3px solid var(--color-main);
+  background: var(--color-white);
+  box-shadow: 0 4px 0 var(--color-main-dark);
+  color: var(--color-main);
+}
+
+/* 작은 화면 */
+@media (max-width: 374px) {
+  .collection__content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .collection-chips {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .collection-chip {
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .achievement-row {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .achievement-row__title {
+    font-size: 17px;
+  }
+
+  .collection-popup {
+    padding: 24px 20px 20px;
+  }
+
+  .collection-button {
+    font-size: 18px;
+  }
+}

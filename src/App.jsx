@@ -30,6 +30,7 @@ import SettingsPage from "./pages/mypage/SettingsPage.jsx";
 import NotificationSettingsPage from "./pages/mypage/NotificationSettingsPage.jsx";
 import VillageChangePage from "./pages/mypage/VillageChangePage.jsx";
 import WithdrawPage from "./pages/mypage/WithdrawPage.jsx";
+import CollectionPage from "./pages/collection/CollectionPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -82,7 +83,7 @@ function App() {
             <Route path={PATHS.settingsVillage} element={<VillageChangePage />} />
             <Route path={PATHS.withdraw} element={<WithdrawPage />} />
             <Route path={PATHS.notifications} element={<NotificationsPage />} />
-            <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
+            <Route path={PATHS.collection} element={<CollectionPage />} />
             <Route path={PATHS.achievements} element={<PlaceholderPage title="업적" />} />
           </Route>
 
