@@ -16,6 +16,16 @@ function AuthProvider({ children }) {
     setSession(next);
   }, []);
 
+  // 내 정보 일부만 바꿀 때 (M-02 캐릭터 수정 → 탭바·내 상점 판다 색이 바로 바뀌어요)
+  const updateUser = useCallback((changes) => {
+    setSession((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, user: { ...prev.user, ...changes } };
+      saveSession(next);
+      return next;
+    });
+  }, []);
+
   const signOut = useCallback(() => {
     // TODO(API 연결): 백엔드에 로그아웃 API가 있으면 여기서 같이 불러요
     clearSession();
@@ -31,8 +41,8 @@ function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user: session?.user ?? null, isLoggedIn: !!session, signIn, signOut }),
-    [session, signIn, signOut]
+    () => ({ user: session?.user ?? null, isLoggedIn: !!session, signIn, signOut, updateUser }),
+    [session, signIn, signOut, updateUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

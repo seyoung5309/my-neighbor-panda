@@ -39,6 +39,11 @@ let nextId = 10;
 
 const byExpiry = (a, b) => a.expiresAt.localeCompare(b.expiresAt);
 
+/** 가짜 API끼리: 보관함 식자재 종류 수 (마이페이지 "내 보관함 13개"). 실제 서버는 마이페이지 응답에 숫자로 줘요 */
+export function countStorageItems() {
+  return items.length;
+}
+
 /**
  * P-01 보관함 목록 (소비기한 빠른 순)
  * @returns {Promise<StorageItem[]>}

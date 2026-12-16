@@ -216,3 +216,20 @@ export function openRoomFromPick({ pickId, nickname, level, color, product }) {
   }
   return id;
 }
+
+/**
+ * 가짜 API끼리 쓰는 거래 목록 (마이페이지 거래 내역 · 탈퇴 안내가 읽어요).
+ * 실제 서버에서는 GET /trades 가 이 역할을 해서 이 함수는 없어져요.
+ * @returns {Array<{ roomId: string, partner: ChatPartner, product: ChatProduct, status: "trading" | "done", role: "seller" | "buyer", openedMinutesAgo: number, minutesAgo: number }>}
+ */
+export function listTrades() {
+  return Object.entries(ROOMS).map(([roomId, room]) => ({
+    roomId,
+    partner: structuredClone(room.partner),
+    product: structuredClone(room.product),
+    status: room.status,
+    role: room.role,
+    openedMinutesAgo: room.openedMinutesAgo,
+    minutesAgo: room.minutesAgo,
+  }));
+}

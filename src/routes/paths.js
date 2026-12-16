@@ -31,7 +31,13 @@ export const PATHS = {
   villageShop: "/village/shops/:id", // V-02 이웃 상점 (주소를 만들 때는 villageShopPath(id))
   // V-03 상품 상세 · V-04 PICK 확인 · V-05 PICK 보냄은 이웃 상점 위 시트·팝업이라 주소가 없어요
   chatRoom: "/chat/:id", // C-02 채팅방 (주소를 만들 때는 chatRoomPath(id)). C-03 거래 완료 · C-04 순환 보상은 이 위 팝업이에요
-  trades: "/mypage/trades", // 거래 내역 (마이페이지, 아직 자리만 있어요)
+  // 마이페이지 M-02~08 (M-01은 탭 mypage). M-07 로그아웃 확인은 설정 위 팝업이라 주소가 없어요
+  mypageCharacter: "/mypage/character", // M-02 캐릭터 수정
+  trades: "/mypage/trades", // M-03 거래 내역
+  settings: "/mypage/settings", // M-04 설정
+  settingsVillage: "/mypage/settings/village", // M-05 마을 변경
+  settingsNotifications: "/mypage/settings/notifications", // M-06 알림 설정
+  withdraw: "/mypage/settings/withdraw", // M-08 회원 탈퇴
   notifications: "/notifications", // N-01 알림함
   collection: "/collection", // K-01 식자재 도감
 };

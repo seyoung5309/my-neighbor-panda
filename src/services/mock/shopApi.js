@@ -17,6 +17,11 @@ const PREVIEW_LEVEL_UP = new URLSearchParams(window.location.search).has("levelu
 const MY_POINT = PREVIEW_LEVEL_UP ? 62 : 36;
 let levelUpSeen = false; // 레벨업 팝업에서 확인을 눌렀는지 (서버가 기억하는 값 흉내)
 
+/** 가짜 API끼리: 내 누적 포인트 (마이페이지 레벨 · 탈퇴 안내가 읽어요) */
+export function getMyPoint() {
+  return MY_POINT;
+}
+
 /**
  * 내 상점 정보
  * @returns {Promise<{
