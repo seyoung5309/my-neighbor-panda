@@ -3,11 +3,9 @@
 // 화면은 아래 반환 모양만 알고 있어요. 상점 단계 이름·그림은 프론트(constants/shopLevels.js)가 level로 찾아요.
 
 import { addDays } from "../../utils/date";
+import { getBalance } from "./walletStore";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// 내 마일리지 (내 상점 getMyShop의 coins와 같은 값이어야 해요)
-let myCoins = 120;
 
 /**
  * @typedef {{
@@ -51,7 +49,7 @@ export async function getMyVillage() {
     name: "망원동 마을",
     neighborCount: 23,
     storeCount: 18,
-    coins: myCoins,
+    coins: getBalance(), // 내 상점 · 채팅과 같은 지갑
     myLevel: 1,
     mapShops: byNew.slice(0, 4),
     newShops: byNew.filter((s) => s.newCount > 0).slice(0, 3),
@@ -140,7 +138,7 @@ export async function getNeighborShop(shopId) {
 /** V-04 내 마일리지 (PICK 보내기 전 잔액 확인) */
 export async function getMyCoins() {
   await wait(150);
-  return { coins: myCoins };
+  return { coins: getBalance() };
 }
 
 /**
@@ -153,7 +151,7 @@ export async function sendPick(productId) {
   const product = Object.values(PRODUCTS).flat().find((p) => p.id === productId);
   if (!product || product.status !== "waiting") throw new Error("지금은 PICK할 수 없는 상품이에요.");
   if (product.myPick) throw new Error("이미 PICK을 보낸 상품이에요.");
-  if (product.price > myCoins) throw new Error("마일리지가 부족해요.");
+  if (product.price > getBalance()) throw new Error("마일리지가 부족해요.");
   product.myPick = true;
   console.log("[mock] PICK 보내기", { productId });
   return { pickId: `pick-${productId}` };

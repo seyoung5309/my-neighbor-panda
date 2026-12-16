@@ -188,7 +188,7 @@ function ChatRoomPage() {
               )}
             </div>
           ))}
-          {room.status === "done" && <p className="chat-messages__note">거래가 완료됐어요</p>}
+          {room.status === "done" && <p className="chat-messages__note">{settledText(room)}</p>}
         </div>
 
         <div className="chat-input-area">
@@ -264,6 +264,15 @@ function ChatRoomPage() {
       </main>
     </MobileLayout>
   );
+}
+
+/** 완료된 거래의 마일리지 결과: 판매자는 받고, 구매자는 냈어요 */
+function settledText(room) {
+  const { price } = room.product;
+  if (price === 0) return "나눔으로 거래가 완료됐어요";
+  return room.role === "seller"
+    ? `거래가 완료되어 ${price}\u00a0M을 받았어요`
+    : `거래가 완료되어 ${price}\u00a0M을 냈어요`;
 }
 
 function BackButton({ onClick }) {

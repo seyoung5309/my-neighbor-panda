@@ -11,6 +11,7 @@ import fridgeIcon from "../../assets/icons/fridge.svg";
 import villageIcon from "../../assets/icons/village.svg";
 import sproutIcon from "../../assets/icons/sprout.svg";
 import trophyIcon from "../../assets/icons/trophy.svg";
+import coinIcon from "../../assets/icons/coin.svg";
 import "../../styles/Notifications.css";
 
 // 알림 종류 → 아이콘, 누르면 갈 화면 (피그마 N-01)
@@ -20,6 +21,7 @@ const TYPES = {
   expiry: { icon: fridgeIcon, to: () => PATHS.storage },
   accepted: { icon: chatIcon, to: (n) => (n.roomId ? chatRoomPath(n.roomId) : PATHS.chat) },
   rejected: { icon: villageIcon, to: (n) => (n.shopId ? villageShopPath(n.shopId) : PATHS.village) },
+  completed: { icon: coinIcon, to: (n) => (n.roomId ? chatRoomPath(n.roomId) : PATHS.chat) },
   levelup: { icon: sproutIcon, to: () => PATHS.shop.growth },
   achievement: { icon: trophyIcon, to: () => PATHS.collection },
 };

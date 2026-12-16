@@ -6,6 +6,7 @@ import { loadSession } from "../authStorage";
 import { DEFAULT_APRON, DEFAULT_CHEEK } from "../../constants/pandaColors";
 import { getDisplayableStorageItems, returnFromDisplay, takeOutForDisplay } from "./storageApi";
 import { openRoomFromPick } from "./chatApi";
+import { getBalance } from "./walletStore";
 import { findFood } from "../../constants/foods";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -35,7 +36,7 @@ export async function getMyShop() {
     // 가짜 API는 닉네임으로 상점 이름을 만들어요 (실제 서버가 주는 이름을 그대로 보여줘요)
     shopName: `${loadSession()?.user?.nickname ?? "서현이"}네 상점`,
     point: MY_POINT,
-    coins: 120,
+    coins: getBalance(), // 마을 · 채팅과 같은 지갑 (거래 완료하면 늘어나요)
     // 내 판다 색: 실제 서버는 회원가입 때 저장한 색을 줘요. 가짜 API는 로그인 정보에서 꺼내요
     cheekColor: loadSession()?.user?.cheekColor ?? DEFAULT_CHEEK,
     apronColor: loadSession()?.user?.apronColor ?? DEFAULT_APRON,

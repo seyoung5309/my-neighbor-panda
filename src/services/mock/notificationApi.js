@@ -10,17 +10,18 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
  * - expiry: 보관함 식자재 소비기한 임박 → 보관함
  * - accepted: 내가 보낸 PICK이 수락됨 → 그 채팅방 (roomId)
  * - rejected: 내가 보낸 PICK이 거절됨 → 그 이웃 상점 (shopId)
+ * - completed: 판매자가 거래를 완료해서 내 마일리지가 빠졌어요 (구매자에게) → 그 채팅방 (roomId)
  * - levelup: 상점 단계가 올라갔어요 → 상점 성장 정보
  * - achievement: 업적 달성 → 식자재 도감
  *
  * @typedef {{
  *   id: string,
- *   type: "pick" | "message" | "expiry" | "accepted" | "rejected" | "levelup" | "achievement",
+ *   type: "pick" | "message" | "expiry" | "accepted" | "rejected" | "completed" | "levelup" | "achievement",
  *   title: string,          // "PICK 받음"
  *   body: string,           // "토마토할머니가 계란 4개를 PICK했어요"
  *   minutesAgo: number,
  *   read: boolean,
- *   roomId?: string,        // message · accepted
+ *   roomId?: string,        // message · accepted · completed
  *   shopId?: string         // rejected
  * }} Notification
  */
@@ -67,6 +68,15 @@ const NOTIFICATIONS = [
     minutesAgo: 60 * 26,
     read: true,
     shopId: "s-2",
+  },
+  {
+    id: "n-8",
+    type: "completed",
+    title: "거래 완료",
+    body: "누렁이가 사과 2개 거래를 완료했어요 · -10\u00a0M",
+    minutesAgo: 1,
+    read: true,
+    roomId: "room-v-2",
   },
   {
     id: "n-6",

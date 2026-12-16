@@ -3,6 +3,7 @@
 // 화면은 아래 반환 모양만 알고 있어요. (실시간 수신은 백엔드와 방식을 정해야 해요: 웹소켓 또는 몇 초마다 다시 불러오기)
 
 import { DEFAULT_APRON, DEFAULT_CHEEK, PANDA_COLORS } from "../../constants/pandaColors";
+import { changeBalance, getBalance } from "./walletStore";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -16,10 +17,8 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
  * @typedef {{ id: string, from: "me" | "partner", text?: string, imageUrl?: string }} ChatMessage
  */
 
-// 내 마일리지 (채팅 목록 오른쪽 위). 실제로는 로그인한 사용자 정보에서 와요
-let myCoins = 120;
-
 // 가짜 채팅방들. role: 이 거래에서 나는 판매자(seller)인지 구매자(buyer)인지
+// partnerCoins: 상대 마일리지 (실제로는 서버만 알아요. 거래 완료 때 구매자 잔액이 모자라는 경우를 흉내 내요)
 // room-p-1은 내 상점 매대의 계란에 토마토할머니가 보낸 PICK(p-1)을 수락해서 열린 방이에요 (shopApi.js와 맞춰 둬요)
 const ROOMS = {
   "room-p-1": {
@@ -27,6 +26,7 @@ const ROOMS = {
     product: { food: "egg", name: "계란", quantity: 4, unit: "개", price: 20 },
     status: "trading",
     role: "seller",
+    partnerCoins: 80,
     openedMinutesAgo: 60,
     minutesAgo: 0,
     unread: 1,
@@ -42,6 +42,7 @@ const ROOMS = {
     product: { food: "apple", name: "사과", quantity: 2, unit: "개", price: 0 },
     status: "trading",
     role: "buyer",
+    partnerCoins: 80,
     openedMinutesAgo: 30,
     minutesAgo: 12,
     unread: 0,
@@ -56,6 +57,7 @@ const ROOMS = {
     product: { food: "apple", name: "사과", quantity: 2, unit: "개", price: 10 },
     status: "done",
     role: "buyer",
+    partnerCoins: 80,
     openedMinutesAgo: 60 * 30,
     minutesAgo: 0.5,
     unread: 0,
@@ -69,6 +71,7 @@ const ROOMS = {
     product: { food: "apple", name: "사과", quantity: 2, unit: "개", price: 0 },
     status: "done",
     role: "seller",
+    partnerCoins: 80,
     openedMinutesAgo: 60 * 50,
     minutesAgo: 0.2,
     unread: 0,
@@ -105,7 +108,7 @@ export async function getChatRooms() {
     }))
     // 거래 중인 방을 위에, 그 안에서는 최근 대화 순
     .sort((a, b) => (a.status === b.status ? a.minutesAgo - b.minutesAgo : a.status === "trading" ? -1 : 1));
-  return structuredClone({ coins: myCoins, rooms });
+  return structuredClone({ coins: getBalance(), rooms });
 }
 
 function lastMessageText(room) {
@@ -128,7 +131,9 @@ export async function getChatRoom(id) {
   const room = ROOMS[id];
   if (!room) throw new Error("채팅방을 찾을 수 없어요");
   room.unread = 0;
-  return structuredClone({ id, ...room });
+  const { partnerCoins, ...visible } = room; // 상대 잔액은 화면에 주지 않아요
+  void partnerCoins;
+  return structuredClone({ id, ...visible });
 }
 
 /**
@@ -155,11 +160,14 @@ export async function sendMessage(roomId, { text, imageFile }) {
 }
 
 /**
- * C-03 거래 완료 (판매자만). 상품이 매대에서 사라지고, 마일리지가 오가고, 두 사람 모두 성장 포인트를 받아요.
+ * C-03 거래 완료 (판매자만).
+ * 서버가 한 번에 처리해요: 상품을 매대에서 빼고 → 구매자 마일리지를 빼서 판매자에게 넣고 → 두 사람에게 성장 포인트.
+ * 구매자 잔액이 모자라면 아무것도 바꾸지 않고 400 + message로 거절해요 (PICK 보낼 때는 잔액만 확인해서, 그 사이 다른 데 썼을 수 있어요).
  * @returns {Promise<{
  *   point: number,                  // 이번에 받은 성장 포인트 (+10)
  *   before: number, after: number,  // 내 누적 포인트 전 → 후 (게이지는 shopLevels.js로 계산)
- *   coins: number,                  // 오간 마일리지 (판매자는 받음, 구매자는 냄). 나눔이면 0
+ *   coins: number,                  // 이번에 받은 마일리지 (= 상품 가격). 나눔이면 0
+ *   balance: number,                // 받은 뒤 내 마일리지 잔액
  *   levelUp: { level: number } | null,       // 이번 거래로 단계가 올랐으면
  *   collection: { food: string } | null,     // 처음 순환한 품목이라 도감에 등록됐으면
  *   achievement: { title: string } | null    // 업적을 달성했으면
@@ -171,11 +179,16 @@ export async function completeTrade(roomId) {
   if (!room) throw new Error("채팅방을 찾을 수 없어요");
   if (room.role !== "seller") throw new Error("판매자만 거래를 완료할 수 있어요");
   if (room.status === "done") throw new Error("이미 완료된 거래예요");
+  const price = room.product.price;
+  if (price > room.partnerCoins) {
+    throw new Error(`${room.partner.nickname}님의 마일리지가 부족해서 완료할 수 없어요. 채팅으로 이야기해 보세요.`);
+  }
+  // 구매자 → 판매자(나)로 마일리지 이동
+  room.partnerCoins -= price;
+  const balance = price > 0 ? changeBalance(price, `${room.product.name} ${room.product.quantity}${room.product.unit} 거래 완료`) : getBalance();
   room.status = "done";
-  const coins = room.product.price;
-  myCoins += coins;
-  console.log("[mock] 거래 완료", { roomId });
-  return { point: 10, before: 36, after: 46, coins, levelUp: null, collection: null, achievement: null };
+  console.log("[mock] 거래 완료", { roomId, price, balance });
+  return { point: 10, before: 36, after: 46, coins: price, balance, levelUp: null, collection: null, achievement: null };
 }
 
 /**
@@ -194,6 +207,7 @@ export function openRoomFromPick({ pickId, nickname, level, color, product }) {
       product,
       status: "trading",
       role: "seller",
+      partnerCoins: 80,
       openedMinutesAgo: 0,
       minutesAgo: 0,
       unread: 0,
