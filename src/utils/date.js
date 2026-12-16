@@ -38,3 +38,9 @@ export function formatMonthDay(dateString) {
   const date = parse(dateString);
   return `${date.getMonth() + 1}월 ${date.getDate()}일`;
 }
+
+/** "2026-12-10" → "2026. 12. 10" (피그마 입력칸 모양) */
+export function formatDotDate(dateString) {
+  const [y, m, d] = dateString.split("-");
+  return `${y}. ${m}. ${d}`;
+}
