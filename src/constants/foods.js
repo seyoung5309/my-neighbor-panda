@@ -7,6 +7,7 @@ import carrot from "../assets/foods/carrot.svg";
 import mushroom from "../assets/foods/mushroom.svg";
 import cheese from "../assets/foods/cheese.svg";
 import pork from "../assets/foods/pork.svg";
+import fish from "../assets/foods/fish.svg";
 
 // 식자재 종류별 이름, 그림, 내 매대 카드 배경색 (피그마 "내 매대" 카드 기준)
 // 새 식자재 그림이 생기면 여기에 한 줄씩 추가해요.
@@ -21,6 +22,7 @@ export const FOODS = {
   mushroom: { name: "버섯", icon: mushroom, background: "#FBF8F5" },
   cheese: { name: "치즈", icon: cheese, background: "#FBF8F5" },
   pork: { name: "돼지고기", icon: pork, background: "#FBF8F5" },
+  fish: { name: "고등어", icon: fish, background: "#FBF8F5" },
 };
 
 export function findFood(key) {

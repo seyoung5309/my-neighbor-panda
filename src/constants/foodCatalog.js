@@ -17,7 +17,7 @@ export const SUB_CATEGORIES = {
 
 export const STORAGE_METHODS = ["냉장", "냉동", "실온"];
 
-// 도감 품목. 이름이 이 목록과 같으면 "도감 No.03 연결" 배지가 붙고 그림·분류가 자동으로 채워져요.
+// 도감 품목 (번호는 피그마 K-01 식자재 도감 순서). 이름이 이 목록과 같으면 "도감 No.03 연결" 배지가 붙고 그림·분류가 자동으로 채워져요.
 // group이 같은 품목끼리 "품목 고르기" 칩으로 보여줘요 (계란 · 메추리알 · 오리알)
 // food: constants/foods.js 그림 key
 export const FOOD_CATALOG = [
@@ -29,11 +29,12 @@ export const FOOD_CATALOG = [
   { no: 4, name: "우유", food: "milk", group: "milk", category: "유제품", sub: "우유" },
   { no: null, name: "저지방 우유", food: "milk", group: "milk", category: "유제품", sub: "우유" },
   { no: null, name: "두유", food: "milk", group: "milk", category: "유제품", sub: "우유" },
-  { no: 5, name: "토마토", food: "tomato", group: "tomato", category: "신선", sub: "채소" },
-  { no: 6, name: "당근", food: "carrot", group: "carrot", category: "신선", sub: "채소" },
+  { no: 5, name: "당근", food: "carrot", group: "carrot", category: "신선", sub: "채소" },
+  { no: 6, name: "토마토", food: "tomato", group: "tomato", category: "신선", sub: "채소" },
   { no: 7, name: "버섯", food: "mushroom", group: "mushroom", category: "신선", sub: "버섯" },
-  { no: 8, name: "치즈", food: "cheese", group: "cheese", category: "유제품", sub: "치즈" },
-  { no: 9, name: "돼지고기", food: "pork", group: "pork", category: "축산", sub: "돼지고기" },
+  { no: 8, name: "고등어", food: "fish", group: "fish", category: "수산", sub: "생선" },
+  { no: 9, name: "치즈", food: "cheese", group: "cheese", category: "유제품", sub: "치즈" },
+  { no: 10, name: "돼지고기", food: "pork", group: "pork", category: "축산", sub: "돼지고기" },
 ];
 
 /** 이름과 똑같은 도감 품목 (없으면 null) */

@@ -4,6 +4,7 @@
 
 import { DEFAULT_APRON, DEFAULT_CHEEK, PANDA_COLORS } from "../../constants/pandaColors";
 import { changeBalance, getBalance } from "./walletStore";
+import { recordTrade } from "./collectionApi";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -183,7 +184,8 @@ export async function sendMessage(roomId, { text, imageFile }) {
 
 /**
  * C-03 거래 완료 (판매자만).
- * 서버가 한 번에 처리해요: 상품을 매대에서 빼고 → 구매자 마일리지를 빼서 판매자에게 넣고 → 두 사람에게 성장 포인트.
+ * 서버가 한 번에 처리해요: 상품을 매대에서 빼고 → 구매자 마일리지를 빼서 판매자에게 넣고 → 두 사람에게 성장 포인트
+ * → 도감 등록 · 업적 달성 확인.
  * 구매자 잔액이 모자라면 아무것도 바꾸지 않고 400 + message로 거절해요 (PICK 보낼 때는 잔액만 확인해서, 그 사이 다른 데 썼을 수 있어요).
  * @returns {Promise<{
  *   point: number,                  // 이번에 받은 성장 포인트 (+10)
@@ -191,8 +193,8 @@ export async function sendMessage(roomId, { text, imageFile }) {
  *   coins: number,                  // 이번에 받은 마일리지 (= 상품 가격). 나눔이면 0
  *   balance: number,                // 받은 뒤 내 마일리지 잔액
  *   levelUp: { level: number } | null,       // 이번 거래로 단계가 올랐으면
- *   collection: { food: string } | null,     // 처음 순환한 품목이라 도감에 등록됐으면
- *   achievement: { title: string } | null    // 업적을 달성했으면
+ *   collection: { no, name, food, registered, total, partner } | null,  // 처음 순환한 품목이라 도감에 등록됐으면 (K-05)
+ *   achievement: { id, title, description, reward: { label, point } } | null  // 업적을 달성했으면 (K-06)
  * }>}
  */
 export async function completeTrade(roomId) {
@@ -209,8 +211,10 @@ export async function completeTrade(roomId) {
   room.partnerCoins -= price;
   const balance = price > 0 ? changeBalance(price, `${room.product.name} ${room.product.quantity}${room.product.unit} 거래 완료`) : getBalance();
   room.status = "done";
-  console.log("[mock] 거래 완료", { roomId, price, balance });
-  return { point: 10, before: 36, after: 46, coins: price, balance, levelUp: null, collection: null, achievement: null };
+  // 도감 · 업적 계산 (실제 서버에서는 이 API 응답에 같이 담겨 와요)
+  const { collection, achievement } = recordTrade({ food: room.product.food, price, partner: room.partner.nickname });
+  console.log("[mock] 거래 완료", { roomId, price, balance, collection, achievement });
+  return { point: 10, before: 36, after: 46, coins: price, balance, levelUp: null, collection, achievement };
 }
 
 /**

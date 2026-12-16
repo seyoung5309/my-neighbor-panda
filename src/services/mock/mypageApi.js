@@ -7,6 +7,7 @@ import { getBalance } from "./walletStore";
 import { countStorageItems } from "./storageApi";
 import { getMyPoint } from "./shopApi";
 import { listTrades } from "./chatApi";
+import { getCollectionSummary } from "./collectionApi";
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -26,10 +27,6 @@ export function getMyVillageName() {
   return myVillage.name;
 }
 
-// 도감 · 업적 숫자 (컬렉션 화면이 생기면 그쪽 가짜 API와 맞춰요)
-const COLLECTION = { registered: 9, total: 48 };
-const ACHIEVEMENTS = { done: 2, total: 12 };
-const STATS = { cycleCount: 23, shareCount: 9 };
 
 /**
  * M-01 마이페이지
@@ -38,8 +35,8 @@ const STATS = { cycleCount: 23, shareCount: 9 };
  *   villageName: string, point: number,          // 단계·이름은 shopLevels.js로 계산 ("Lv.1 땅바닥")
  *   cycleCount: number,                          // 식량 순환 (거래·나눔 완료 수)
  *   shareCount: number,                          // 나눔 횟수
- *   collection: { registered: number, total: number },   // 도감 9/48
- *   achievements: { done: number, total: number },       // 업적 2/12
+ *   collection: { registered: number, total: number },   // 도감 9/48 (컬렉션 K-01과 같은 숫자)
+ *   achievements: { done: number, total: number },       // 업적 2/5 (컬렉션 K-03과 같은 숫자)
  *   tradingCount: number,                        // 진행 중 거래 수 ("진행 중 2")
  *   storageCount: number                         // 보관함 식자재 수 ("13개")
  * }>}
@@ -53,9 +50,7 @@ export async function getMyPage() {
     apronColor: user.apronColor ?? DEFAULT_APRON,
     villageName: myVillage.name,
     point: getMyPoint(),
-    ...STATS,
-    collection: { ...COLLECTION },
-    achievements: { ...ACHIEVEMENTS },
+    ...getCollectionSummary(),
     tradingCount: listTrades().filter((t) => t.status === "trading").length,
     storageCount: countStorageItems(),
   };
@@ -197,12 +192,13 @@ export async function getWithdrawInfo() {
   await wait();
   const trading = listTrades().filter((t) => t.status === "trading");
   const first = trading[0];
+  const summary = getCollectionSummary();
   return {
     point: getMyPoint(),
     storageCount: countStorageItems(),
     coins: getBalance(),
-    collectionCount: COLLECTION.registered,
-    achievementCount: ACHIEVEMENTS.done,
+    collectionCount: summary.collection.registered,
+    achievementCount: summary.achievements.done,
     trading: {
       count: trading.length,
       item: first ? `${first.product.name} ${first.product.quantity}${first.product.unit}` : null,
