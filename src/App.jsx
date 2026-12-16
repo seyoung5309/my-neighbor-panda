@@ -23,6 +23,7 @@ import NeighborShopPage from "./pages/village/NeighborShopPage.jsx";
 import ChatListPage from "./pages/chat/ChatListPage.jsx";
 import ChatRoomPage from "./pages/chat/ChatRoomPage.jsx";
 import NotificationsPage from "./pages/notifications/NotificationsPage.jsx";
+import MyPage from "./pages/mypage/MyPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -58,7 +59,7 @@ function App() {
               {/* V-02 이웃 상점은 피그마에서 탭바가 보여서 탭 화면 안에 둬요 (마을 탭이 켜져요) */}
               <Route path={PATHS.villageShop} element={<NeighborShopPage />} />
               <Route path={PATHS.chat} element={<ChatListPage />} />
-              <Route path={PATHS.mypage} element={<PlaceholderPage title="마이페이지" tab />} />
+              <Route path={PATHS.mypage} element={<MyPage />} />
             </Route>
 
             {/* 탭 화면에서 이동하는 화면 (탭바 없음) */}
@@ -71,6 +72,7 @@ function App() {
             <Route path={PATHS.trades} element={<PlaceholderPage title="거래 내역" />} />
             <Route path={PATHS.notifications} element={<NotificationsPage />} />
             <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
+            <Route path={PATHS.achievements} element={<PlaceholderPage title="업적" />} />
           </Route>
 
           {/* 개발용: 공통 컴포넌트 미리보기 */}

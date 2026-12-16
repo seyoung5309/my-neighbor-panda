@@ -40,6 +40,7 @@ export const PATHS = {
   withdraw: "/mypage/settings/withdraw", // M-08 회원 탈퇴
   notifications: "/notifications", // N-01 알림함
   collection: "/collection", // K-01 식자재 도감
+  achievements: "/collection/achievements", // K-03 업적
 };
 
 /** P-06 식자재 수정 주소 만들기: storageEditPath("f-2") → "/storage/f-2/edit" */
