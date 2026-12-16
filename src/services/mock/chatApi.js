@@ -77,6 +77,28 @@ const ROOMS = {
     unread: 0,
     messages: [{ id: "m-1", from: "partner", text: "감사합니다! 좋은 하루 보내세요" }],
   },
+  "room-v-4": {
+    partner: { nickname: "동네빵집", cheekColor: "orange", apronColor: "yellow", level: 5 },
+    product: { food: "milk", name: "우유", quantity: 1, unit: "개", price: 10 },
+    status: "done",
+    role: "seller",
+    partnerCoins: 80,
+    openedMinutesAgo: 60 * 30,
+    minutesAgo: 60 * 24,
+    unread: 0,
+    messages: [{ id: "m-1", from: "partner", text: "우유 잘 받았어요. 고마워요!" }],
+  },
+  "room-v-5": {
+    partner: { nickname: "김장왕", cheekColor: "red", apronColor: "green", level: 3 },
+    product: { food: "carrot", name: "당근", quantity: 3, unit: "개", price: 0 },
+    status: "done",
+    role: "seller",
+    partnerCoins: 80,
+    openedMinutesAgo: 60 * 24 * 4,
+    minutesAgo: 60 * 24 * 3,
+    unread: 0,
+    messages: [{ id: "m-1", from: "partner", text: "당근으로 김치 담글게요 :)" }],
+  },
 };
 
 /**

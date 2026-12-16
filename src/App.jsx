@@ -25,6 +25,7 @@ import ChatRoomPage from "./pages/chat/ChatRoomPage.jsx";
 import NotificationsPage from "./pages/notifications/NotificationsPage.jsx";
 import MyPage from "./pages/mypage/MyPage.jsx";
 import CharacterEditPage from "./pages/mypage/CharacterEditPage.jsx";
+import TradesPage from "./pages/mypage/TradesPage.jsx";
 import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
@@ -71,7 +72,7 @@ function App() {
             <Route path={PATHS.villageShops} element={<VillageShopsPage />} />
             <Route path={PATHS.chatRoom} element={<ChatRoomPage />} />
             <Route path={PATHS.mypageCharacter} element={<CharacterEditPage />} />
-            <Route path={PATHS.trades} element={<PlaceholderPage title="거래 내역" />} />
+            <Route path={PATHS.trades} element={<TradesPage />} />
             <Route path={PATHS.notifications} element={<NotificationsPage />} />
             <Route path={PATHS.collection} element={<PlaceholderPage title="식자재 도감" />} />
             <Route path={PATHS.achievements} element={<PlaceholderPage title="업적" />} />

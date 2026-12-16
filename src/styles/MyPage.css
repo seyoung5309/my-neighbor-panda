@@ -202,3 +202,171 @@
     font-size: 14px;
   }
 }
+
+/* ---------- 탭 칩 (M-03) ---------- */
+.chip {
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+}
+
+.chip--active {
+  border-color: var(--color-main);
+  background: var(--color-main);
+  color: var(--color-white);
+}
+
+/* ---------- M-03 거래 내역 ---------- */
+.trades {
+  flex: none;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.trades__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 24px 32px;
+}
+
+.trades__tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.trades__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trades__group-title {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.trades__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trade-row {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--color-gray-100);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: inherit;
+  text-decoration: none;
+}
+
+.trade-row__food {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--color-ivory);
+}
+
+.trade-row__food img {
+  width: 32px;
+  height: 32px;
+}
+
+.trade-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trade-row__title {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.18px;
+  line-height: 1.5;
+}
+
+.trade-row__nowrap {
+  white-space: nowrap;
+}
+
+.trade-row__sub {
+  /* 좁으면 "· 오늘 PICK 수락" 앞에서 줄이 바뀌어요 */
+  word-break: keep-all;
+  color: var(--color-gray-600);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+}
+
+.trade-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.trade-badge--trading {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.trade-badge--done {
+  background: #f0f2ed;
+  color: #6a6d62;
+}
+
+@media (max-width: 370px) {
+  .trades__content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .trade-row {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .trade-row__food {
+    width: 40px;
+    height: 40px;
+  }
+
+  .trade-row__title {
+    font-size: 16px;
+  }
+}
