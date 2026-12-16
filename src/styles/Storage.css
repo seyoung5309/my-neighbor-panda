@@ -933,123 +933,21 @@ fieldset.pantry-form__group > legend {
   cursor: default;
 }
 
-.calendar-sheet__month {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 4px;
-  border-radius: var(--radius-pill);
-  background: var(--color-ivory);
-}
-
-.calendar-sheet__month-label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  color: var(--color-black);
-  font-family: var(--font-title);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.18px;
-}
-
-.calendar-sheet__month-label:hover {
-  background: #f1fad3;
-}
-
-/* 연월 옆 작은 화살표: 아래(닫힘) / 위(연도·월 고르는 중) */
-.calendar-sheet__caret {
-  display: flex;
-  color: var(--color-gray-400);
-  transform: rotate(-90deg) scale(0.8);
-  transition: transform 0.15s;
-}
-
-.calendar-sheet__caret--open {
-  transform: rotate(90deg) scale(0.8);
-}
-
-.calendar-sheet__nav {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-pill);
-  background: var(--color-white);
-  color: var(--color-gray-600);
-}
-
-.calendar-sheet__nav--next svg {
-  transform: scaleX(-1);
-}
-
-/* 7칸 달력: 칸 크기는 화면 폭에 맞춰 줄어요 (최대 44px) */
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  justify-items: center;
-  row-gap: min(4px, 0.5dvh);
-}
-
-.calendar-grid__weekday {
-  padding-bottom: 4px;
-  color: var(--color-gray-400);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.calendar-grid__weekday--sun {
+.calendar-sheet__hint {
+  min-height: 21px;
+  margin-top: calc(min(16px, 1.8dvh) * -0.5);
   color: var(--color-red);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  line-height: 1.5;
+  text-align: center;
 }
 
-.calendar-grid__day {
-  width: min(44px, 11vw, 5.4dvh);
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid transparent;
-  border-radius: var(--radius-pill);
-  color: var(--color-black);
-  font-family: var(--font-title);
-  font-size: 16px;
-  font-weight: 700;
-  transition: background 0.15s;
-}
-
-.calendar-grid__day:hover:not(:disabled) {
-  background: #f1fad3;
-}
-
-.calendar-grid__day--today {
-  border-color: var(--color-main);
-}
-
-.calendar-grid__day--selected,
-.calendar-grid__day--selected:hover:not(:disabled) {
-  border-color: var(--color-main);
-  background: var(--color-main);
-  color: var(--color-white);
-}
-
-.calendar-grid__day:disabled {
-  color: var(--color-gray-200);
-  cursor: default;
-}
-
-/* 연도·월 휠: 위아래로 밀어서 가운데 칸을 골라요 (한 칸 40px × 5칸) */
-.wheel-picker {
-  --wheel-item: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: min(16px, 1.8dvh);
-}
-
+/* 연도·월·일 휠: 위아래로 밀어서 가운데 칸을 골라요 (한 칸 40px × 5칸) */
 .wheel-picker__columns {
+  --wheel-item: 40px;
+  flex-shrink: 0;
   position: relative;
   display: flex;
   gap: 8px;
@@ -1102,6 +1000,10 @@ fieldset.pantry-form__group > legend {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.18px;
+}
+
+.wheel-picker__item--dim {
+  color: var(--color-gray-200);
 }
 
 .wheel-picker__item--selected {
