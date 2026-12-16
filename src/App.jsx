@@ -31,10 +31,10 @@ import NotificationSettingsPage from "./pages/mypage/NotificationSettingsPage.js
 import VillageChangePage from "./pages/mypage/VillageChangePage.jsx";
 import WithdrawPage from "./pages/mypage/WithdrawPage.jsx";
 import CollectionPage from "./pages/collection/CollectionPage.jsx";
-import PlaceholderPage from "./pages/placeholder/PlaceholderPage.jsx";
+import AchievementsPage from "./pages/collection/AchievementsPage.jsx";
 import ComponentsPreview from "./pages/placeholder/ComponentsPreview.jsx";
 
-// 각 화면을 만들면 PlaceholderPage를 실제 페이지 컴포넌트로 바꿔 주세요.
+// 새 화면을 만들면 여기에 Route를 추가해요 (만들기 전 자리표시는 pages/placeholder/PlaceholderPage).
 function App() {
   return (
     <AuthProvider>
@@ -84,7 +84,7 @@ function App() {
             <Route path={PATHS.withdraw} element={<WithdrawPage />} />
             <Route path={PATHS.notifications} element={<NotificationsPage />} />
             <Route path={PATHS.collection} element={<CollectionPage />} />
-            <Route path={PATHS.achievements} element={<PlaceholderPage title="업적" />} />
+            <Route path={PATHS.achievements} element={<AchievementsPage />} />
           </Route>
 
           {/* 개발용: 공통 컴포넌트 미리보기 */}
