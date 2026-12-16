@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Button, TopBar } from "../../components/common";
 import PandaAvatar from "../../components/signup/PandaAvatar";
 import PandaCharacter from "../../components/signup/PandaCharacter";
-import { getNeighborShop } from "../../services/mock/villageApi";
+import { getNeighborShop, markShopSeen } from "../../services/mock/villageApi";
 import { findLevel } from "../../constants/shopLevels";
 import { findColor } from "../../constants/pandaColors";
 import { findFood } from "../../constants/foods";
@@ -37,6 +37,10 @@ function NeighborShopPage() {
         if (cancelled) return;
         setShop(data);
         setStatus("done");
+        // 상점을 열었으니 새 상품을 본 것으로 처리해요 → 마을로 돌아가면 이 상점의 NEW가 사라져요
+        // 실패해도 화면에는 영향이 없어서 기다리지 않아요
+        // TODO(API 연결): markShopSeen을 실제 백엔드 호출로 바꿔요
+        markShopSeen(id).catch(() => {});
       })
       .catch(() => {
         if (!cancelled) setStatus("error");

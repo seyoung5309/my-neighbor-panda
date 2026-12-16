@@ -13,7 +13,8 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
  *   name: string,          // 상점 이름 ("토마토할머니네")
  *   level: number,         // 상점 단계 1~7
  *   items: string[],       // 매대에 있는 상품 이름 (목록 줄에 "계란, 토마토, 버섯"으로 보여요)
- *   newCount: number,      // 내가 아직 안 본 새 상품 수 (0이면 NEW 배지 없음)
+ *   newCount: number,      // 내가 아직 안 본 새 상품 수 (0이면 NEW 배지 없음, 상점을 열면 0이 돼요)
+ *   recentCount: number,   // 최근에 새로 올라온 상품 수 (내가 봤는지와 상관없음. 0보다 크면 "새 상품이 올라온 상점"에 나와요)
  *   productCount: number,  // 매대 상품 수
  *   newAt: string | null,  // 마지막으로 새 상품이 올라온 때 (새 상품순 정렬)
  * }} VillageShop
@@ -21,13 +22,13 @@ const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** @type {VillageShop[]} */
 const SHOPS = [
-  { id: "s-1", name: "토마토할머니네", level: 4, items: ["계란", "토마토", "우유", "버섯"], newCount: 3, productCount: 4, newAt: "2026-12-16T09:10:00" },
-  { id: "s-2", name: "동네빵집", level: 5, items: ["식빵", "우유"], newCount: 1, productCount: 2, newAt: "2026-12-16T08:40:00" },
-  { id: "s-3", name: "초록이네", level: 3, items: ["사과"], newCount: 1, productCount: 1, newAt: "2026-12-16T07:05:00" },
-  { id: "s-4", name: "고양이네", level: 2, items: ["귤", "감자"], newCount: 0, productCount: 2, newAt: "2026-12-15T18:20:00" },
-  { id: "s-5", name: "새싹이네", level: 1, items: ["상추"], newCount: 0, productCount: 1, newAt: "2026-12-15T12:00:00" },
-  { id: "s-6", name: "햇살반찬", level: 3, items: ["김치", "나물"], newCount: 0, productCount: 3, newAt: "2026-12-14T19:30:00" },
-  { id: "s-7", name: "별이네", level: 2, items: ["당근"], newCount: 0, productCount: 1, newAt: "2026-12-14T10:00:00" },
+  { id: "s-1", name: "토마토할머니네", level: 4, items: ["계란", "토마토", "우유", "버섯"], newCount: 3, recentCount: 3, productCount: 4, newAt: "2026-12-16T09:10:00" },
+  { id: "s-2", name: "동네빵집", level: 5, items: ["식빵", "우유"], newCount: 1, recentCount: 1, productCount: 2, newAt: "2026-12-16T08:40:00" },
+  { id: "s-3", name: "초록이네", level: 3, items: ["사과"], newCount: 1, recentCount: 1, productCount: 1, newAt: "2026-12-16T07:05:00" },
+  { id: "s-4", name: "고양이네", level: 2, items: ["귤", "감자"], newCount: 0, recentCount: 0, productCount: 2, newAt: "2026-12-15T18:20:00" },
+  { id: "s-5", name: "새싹이네", level: 1, items: ["상추"], newCount: 0, recentCount: 0, productCount: 1, newAt: "2026-12-15T12:00:00" },
+  { id: "s-6", name: "햇살반찬", level: 3, items: ["김치", "나물"], newCount: 0, recentCount: 0, productCount: 3, newAt: "2026-12-14T19:30:00" },
+  { id: "s-7", name: "별이네", level: 2, items: ["당근"], newCount: 0, recentCount: 0, productCount: 1, newAt: "2026-12-14T10:00:00" },
 ];
 
 /**
@@ -38,7 +39,7 @@ const SHOPS = [
  *   coins: number,                // 내 마일리지
  *   myLevel: number,              // 내 상점 단계 (지도 가운데 "내 상점" 그림)
  *   mapShops: VillageShop[],      // 지도에 보여줄 이웃 상점 (앞에서 4곳만 그려요)
- *   newShops: VillageShop[],      // 새 상품이 올라온 상점 (새 상품순, 최대 3곳)
+ *   newShops: VillageShop[],      // 최근 새 상품이 올라온 상점 (recentCount > 0, 새 상품순, 최대 3곳)
  * }>}
  */
 export async function getMyVillage() {
@@ -52,7 +53,8 @@ export async function getMyVillage() {
     coins: getBalance(), // 내 상점 · 채팅과 같은 지갑
     myLevel: 1,
     mapShops: byNew.slice(0, 4),
-    newShops: byNew.filter((s) => s.newCount > 0).slice(0, 3),
+    // 내가 열어 본 상점도 빼지 않아요 (NEW 배지만 사라지고 "상품 n개"로 보여요)
+    newShops: byNew.filter((s) => s.recentCount > 0).slice(0, 3),
   });
 }
 
@@ -133,6 +135,19 @@ export async function getNeighborShop(shopId) {
   };
   const products = [...(PRODUCTS[shopId] ?? [])].sort((a, b) => a.expiresAt.localeCompare(b.expiresAt));
   return structuredClone({ id: shop.id, name: shop.name, level: shop.level, ...owner, products });
+}
+
+/**
+ * V-02 이웃 상점을 열었다고 알려요. 그 상점의 새 상품을 다 본 것으로 쳐서 newCount가 0이 돼요.
+ * 그래서 마을 지도 · 새 상품 목록 · 전체 보기에서 그 상점의 NEW 배지가 사라져요 (목록에서 빠지지는 않아요).
+ * 지도 자리(newAt 최근 순)는 그대로예요. 그 상점에 새 상품이 또 올라오면 NEW가 다시 붙어요.
+ * @returns {Promise<{ shopId: string }>}
+ */
+export async function markShopSeen(shopId) {
+  await wait(100);
+  const shop = SHOPS.find((s) => s.id === shopId);
+  if (shop) shop.newCount = 0;
+  return { shopId };
 }
 
 /** V-04 내 마일리지 (PICK 보내기 전 잔액 확인) */
